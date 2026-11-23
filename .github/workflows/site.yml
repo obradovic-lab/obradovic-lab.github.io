@@ -111,6 +111,9 @@ jobs:
 
   build:
     needs: [sync-publications, add-news]
+    permissions:
+      contents: read
+      pages: read      # lets "Configure GitHub Pages" read the site address
     outputs:
       deployable: ${{ steps.pages.outcome == 'success' }}
     if: >-
@@ -142,7 +145,7 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Note that publishing is off
         if: steps.pages.outcome == 'failure'
-        run: echo "::warning::GitHub Pages is not enabled for this repository, so the site was built and checked but not published. Turn it on under Settings -> Pages -> Source -> GitHub Actions."
+        run: echo "::warning::Could not read the GitHub Pages settings (see the step above), so the site was built and checked but not published. Check that Settings -> Pages -> Source is set to GitHub Actions."
       - name: Build
         env:
           JEKYLL_ENV: production
