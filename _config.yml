@@ -1,0 +1,103 @@
+title: Obradovic Lab
+description: >-
+  The Obradovic Lab at Columbia University develops approaches for analysis of
+  transcriptional, TCR-Seq and spatial data to understand resistance to
+  checkpoint inhibitors.
+lang: en
+affiliation: Columbia University
+email: azo2104@cumc.columbia.edu
+
+# Set by the deploy workflow from the GitHub Pages settings. Leave empty here.
+url: ""
+baseurl: ""
+
+# Publications are pulled nightly from these ORCID records by
+# scripts/update_publications.py. Add a DOI under extra_dois if a paper is
+# missing from ORCID. Per-paper fixes go in _data/publication_overrides.yml.
+publications:
+  orcid:
+    - 0000-0002-8009-0186
+  # Papers that are not on the ORCID record (carried over from the previous site).
+  extra_dois:
+    - "10.1200/PO-26-00138"
+    - "10.1038/s41588-026-02550-w"
+    - "10.1158/1538-7445.AM2026-CT017"
+    - "10.1158/1538-7445.AM2026-7419"
+    - "10.1158/1538-7445.AM2026-4938"
+    - "10.1016/j.xcrm.2026.102638"
+    - "10.64898/2025.12.27.696673"
+    - "10.1182/blood-2025-3558"
+    - "10.1158/1538-7445.AM2025-3442"
+    - "10.1158/1538-7445.AM2025-7479"
+    - "10.1101/2024.09.09.24313308"
+    - "10.1158/1557-3265.TARGETEDTHERAP-B028"
+    - "10.1158/1078-0432.CCR-24-0060"
+    - "10.1073/pnas.2322203121"
+    - "10.1158/1538-7445.AM2024-5460"
+    - "10.1158/1538-7445.AM2024-1127"
+    - "10.1158/1538-7445.AM2024-6516"
+    - "10.1016/j.ebiom.2024.105028"
+    - "10.1038/s41598-024-51889-9"
+    - "10.1084/jem.20230930"
+    - "10.1016/j.yjpso.2023.100095"
+    - "10.1016/j.ccell.2023.10.006"
+    - "10.1136/jitc-2023-006782"
+    - "10.1016/j.ccell.2023.04.003"
+    - "10.1126/science.adg5585"
+    - "10.1101/2023.01.01.522340"
+    - "10.1016/j.eururo.2022.09.004"
+    - "10.1158/1078-0432.CCR-21-3570"
+    - "10.1002/path.5830"
+    - "10.1126/sciimmunol.aah3732"
+    - "10.1111/ajt.14251"
+    - "10.1172/jci.insight.121256"
+    - "10.1172/jci.insight.124086"
+    - "10.1016/j.stem.2018.11.007"
+    - "10.1172/JCI124358"
+    - "10.1186/s40425-019-0758-y"
+    - "10.1111/ajt.15533"
+    - "10.1158/1078-0432.CCR-19-3372"
+    - "10.1158/1078-0432.CCR-20-1610"
+    - "10.1101/2021.05.20.445002"
+    - "10.1136/jitc-2020-001649"
+    - "10.1172/JCI141698"
+    - "10.1111/ajt.16333"
+    - "10.1158/2326-6066.CIR-20-0637"
+    - "10.1016/j.cell.2021.04.038"
+    - "10.1038/s43018-021-00227-3"
+    - "10.1016/j.simpa.2021.100142"
+    - "10.1101/2022.02.22.481404"
+    - "10.1101/2022.02.28.482410"
+    - "10.1101/2022.05.06.490968"
+
+collections:
+  members:
+    output: true
+    permalink: /team/:name/
+  news:
+    output: false
+
+defaults:
+  - scope: { path: "", type: members }
+    values: { layout: member }
+  - scope: { path: "" }
+    values: { layout: page }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - tests/
+  - vendor/
+  - node_modules/
+  - .github/
+  - .jekyll-cache/
+  - _deploy.yml

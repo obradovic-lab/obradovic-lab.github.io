@@ -1,0 +1,4114 @@
+[
+ {
+  "doi": "10.1200/po-26-00138",
+  "title": "Targeting of MEK and Autophagy in Pancreatic Adenocarcinoma and Analysis of Treatment Sensitivity in Preclinical and Clinical Models: MEKiAUTO",
+  "authors": [
+   {
+    "given": "Brian W.",
+    "family": "Labadie"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Alexander G.",
+    "family": "Raufi"
+   },
+   {
+    "given": "Urszula N.",
+    "family": "Wasko"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Tomassoni"
+   },
+   {
+    "given": "Liner",
+    "family": "Ge"
+   },
+   {
+    "given": "Michael",
+    "family": "May"
+   },
+   {
+    "given": "Manan",
+    "family": "Vij"
+   },
+   {
+    "given": "Li",
+    "family": "Li"
+   },
+   {
+    "given": "Isabelle",
+    "family": "Ross"
+   },
+   {
+    "given": "Sarah S.",
+    "family": "Sedycius"
+   },
+   {
+    "given": "Naomi",
+    "family": "Sender"
+   },
+   {
+    "given": "Nickolas",
+    "family": "Dreher"
+   },
+   {
+    "given": "Linda",
+    "family": "Wu"
+   },
+   {
+    "given": "Sinan",
+    "family": "Abuzaid"
+   },
+   {
+    "given": "Alina",
+    "family": "Iuga"
+   },
+   {
+    "given": "Parin",
+    "family": "Shah"
+   },
+   {
+    "given": "Julia D.",
+    "family": "Wulfkuhle"
+   },
+   {
+    "given": "Susan",
+    "family": "Bates"
+   },
+   {
+    "given": "Winston",
+    "family": "Wong"
+   },
+   {
+    "given": "Ilenia",
+    "family": "Pellicciotta"
+   },
+   {
+    "given": "Alex K.",
+    "family": "Lyashchenko"
+   },
+   {
+    "given": "Howard",
+    "family": "Safran"
+   },
+   {
+    "given": "Benjamin",
+    "family": "Izar"
+   },
+   {
+    "given": "Emanuel F.",
+    "family": "Petricoin"
+   },
+   {
+    "given": "Serge",
+    "family": "Cremers"
+   },
+   {
+    "given": "Aik Choon",
+    "family": "Tan"
+   },
+   {
+    "given": "Shing",
+    "family": "Lee"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Kenneth P.",
+    "family": "Olive"
+   },
+   {
+    "given": "Gulam A.",
+    "family": "Manji"
+   }
+  ],
+  "venue": "JCO Precision Oncology",
+  "date": "2026-06-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1200/po-26-00138",
+  "year": 2026
+ },
+ {
+  "doi": "10.1038/s41588-026-02550-w",
+  "title": "Systematic design of combination therapy by targeting master regulators of coexisting diffuse midline glioma cell states",
+  "authors": [
+   {
+    "given": "Ester",
+    "family": "Calvo Fernández"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Tomassoni"
+   },
+   {
+    "given": "Xu",
+    "family": "Zhang"
+   },
+   {
+    "given": "Junqiang",
+    "family": "Wang"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Pasquale",
+    "family": "Laise"
+   },
+   {
+    "given": "Aaron T.",
+    "family": "Griffin"
+   },
+   {
+    "given": "Lukas",
+    "family": "Vlahos"
+   },
+   {
+    "given": "Hanna E.",
+    "family": "Minns"
+   },
+   {
+    "given": "Diana V.",
+    "family": "Morales"
+   },
+   {
+    "given": "Christian",
+    "family": "Simmons"
+   },
+   {
+    "given": "Matthew",
+    "family": "Gallitto"
+   },
+   {
+    "given": "Hong-Jian",
+    "family": "Wei"
+   },
+   {
+    "given": "Timothy J.",
+    "family": "Martins"
+   },
+   {
+    "given": "Pamela S.",
+    "family": "Becker"
+   },
+   {
+    "given": "John R.",
+    "family": "Crawford"
+   },
+   {
+    "given": "Theophilos",
+    "family": "Tzaridis"
+   },
+   {
+    "given": "Robert J.",
+    "family": "Wechsler-Reya"
+   },
+   {
+    "given": "James",
+    "family": "Garvin"
+   },
+   {
+    "given": "Robyn D.",
+    "family": "Gartrell"
+   },
+   {
+    "given": "Luca",
+    "family": "Szalontay"
+   },
+   {
+    "given": "Stergios",
+    "family": "Zacharoulis"
+   },
+   {
+    "given": "Cheng-Chia",
+    "family": "Wu"
+   },
+   {
+    "given": "Zhiguo",
+    "family": "Zhang"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Jovana",
+    "family": "Pavisic"
+   }
+  ],
+  "venue": "Nature Genetics",
+  "date": "2026-04-22",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1038/s41588-026-02550-w",
+  "year": 2026
+ },
+ {
+  "doi": "10.1158/1538-7445.am2026-ct017",
+  "title": "Abstract CT017: Neoadjuvant IL-1β and PD-1 inhibition in localized clear-cell renal cell carcinoma: Clinical and correlative analyses of the phase 1b SPARC-1 trial",
+  "authors": [
+   {
+    "given": "Patrick J.",
+    "family": "McCann"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "David H.",
+    "family": "Aggen"
+   },
+   {
+    "given": "Catherine S.",
+    "family": "Spina"
+   },
+   {
+    "given": "Chelsea L.",
+    "family": "Rahiman"
+   },
+   {
+    "given": "Kaitlyn R.",
+    "family": "Campbell"
+   },
+   {
+    "given": "Caroline",
+    "family": "Laplaca"
+   },
+   {
+    "given": "Peyton C.",
+    "family": "Johnston"
+   },
+   {
+    "given": "Amanda",
+    "family": "Kim"
+   },
+   {
+    "given": "Katherine",
+    "family": "Gomez"
+   },
+   {
+    "given": "Kriti Bagri",
+    "family": "Manjrekar"
+   },
+   {
+    "given": "Mark N.",
+    "family": "Stein"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Karie",
+    "family": "Runcie"
+   },
+   {
+    "given": "Matthew",
+    "family": "Dallos"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2026-04-17",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2026-ct017",
+  "year": 2026
+ },
+ {
+  "doi": "10.1158/1538-7445.am2026-7419",
+  "title": "Abstract 7419: Comprehensive profiling of primary and metastatic prostate tumors reveals distinct tumor and fibroblast cell states associated with androgen resistance",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Kwangmin",
+    "family": "Yoo"
+   },
+   {
+    "given": "Chang",
+    "family": "Liu"
+   },
+   {
+    "given": "Patrick",
+    "family": "McCann"
+   },
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Samir",
+    "family": "Zaidi"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2026-04-03",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2026-7419",
+  "year": 2026
+ },
+ {
+  "doi": "10.1158/1538-7445.am2026-4938",
+  "title": "Abstract 4938: Elucidation and pharmacologic targeting of master regulator proteins representing mechanistic determinants of macrophage state and immunoevasive potential",
+  "authors": [
+   {
+    "given": "Gaetano",
+    "family": "Viscido"
+   },
+   {
+    "given": "Mikko",
+    "family": "Turunen"
+   },
+   {
+    "given": "Zhouzerui",
+    "family": "Liu"
+   },
+   {
+    "given": "Justyn",
+    "family": "Chang"
+   },
+   {
+    "given": "Meghna S.",
+    "family": "Raman"
+   },
+   {
+    "given": "Leo B.",
+    "family": "Dupire"
+   },
+   {
+    "given": "Hanrui",
+    "family": "Zhang"
+   },
+   {
+    "given": "Tim",
+    "family": "Olsen"
+   },
+   {
+    "given": "Jeremy",
+    "family": "Worley"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2026-04-03",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2026-4938",
+  "year": 2026
+ },
+ {
+  "doi": "10.64898/2026.03.04.26347529",
+  "title": "Physician-scientist hiring practices at US universities before and after the COVID-19 pandemic",
+  "authors": [
+   {
+    "given": "Evan",
+    "family": "Noch"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Snigdha",
+    "family": "Jain"
+   },
+   {
+    "given": "Jennifer M",
+    "family": "Kwan"
+   }
+  ],
+  "venue": "medRxiv",
+  "date": "2026-03-12",
+  "crossref_type": "posted-content",
+  "preprint_of": [],
+  "orcid_type": "preprint",
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2026.03.04.26347529",
+  "year": 2026
+ },
+ {
+  "doi": "10.1016/j.xcrm.2026.102638",
+  "title": "Neoadjuvant Fc-enhanced anti-CTLA-4 targets Tregs to augment androgen deprivation in high-risk prostate cancer: A randomized phase I trial",
+  "authors": [
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Patrick",
+    "family": "McCann"
+   },
+   {
+    "given": "Matthew",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Alexander L.E.",
+    "family": "Wang"
+   },
+   {
+    "given": "Neha",
+    "family": "Shaikh"
+   },
+   {
+    "given": "Parin",
+    "family": "Shah"
+   },
+   {
+    "given": "Samuel S.",
+    "family": "Pan"
+   },
+   {
+    "given": "Caroline J.",
+    "family": "Laplaca"
+   },
+   {
+    "given": "Renu K.",
+    "family": "Virk"
+   },
+   {
+    "given": "Jessica C.",
+    "family": "Hill"
+   },
+   {
+    "given": "Collin",
+    "family": "Jugler"
+   },
+   {
+    "given": "Grace",
+    "family": "DeFranco"
+   },
+   {
+    "given": "Nilika",
+    "family": "Bhattacharya"
+   },
+   {
+    "given": "Kade R.",
+    "family": "Copple"
+   },
+   {
+    "given": "Phuong",
+    "family": "Nguyen"
+   },
+   {
+    "given": "Howard I.",
+    "family": "Scher"
+   },
+   {
+    "given": "Guarionex Joel",
+    "family": "DeCastro"
+   },
+   {
+    "given": "Christopher B.",
+    "family": "Anderson"
+   },
+   {
+    "given": "James M.",
+    "family": "McKiernan"
+   },
+   {
+    "given": "Catherine S.",
+    "family": "Spina"
+   },
+   {
+    "given": "Mark N.",
+    "family": "Stein"
+   },
+   {
+    "given": "Karie",
+    "family": "Runcie"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   }
+  ],
+  "venue": "Cell Reports Medicine",
+  "date": "2026-03-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.xcrm.2026.102638",
+  "year": 2026
+ },
+ {
+  "doi": "10.64898/2025.12.27.696673",
+  "title": "TMPO promotes cellular dissemination and metastasis in circulating tumor cells",
+  "authors": [
+   {
+    "given": "Arianna",
+    "family": "Giacobbe"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Jinqiu",
+    "family": "Lu"
+   },
+   {
+    "given": "Soonbum",
+    "family": "Park"
+   },
+   {
+    "given": "Carlos",
+    "family": "Pedraz-Valdunciel"
+   },
+   {
+    "given": "Giuseppe Nicolo’",
+    "family": "Fanelli"
+   },
+   {
+    "given": "Aunika",
+    "family": "Zheng"
+   },
+   {
+    "given": "Jaime Y.",
+    "family": "Kim"
+   },
+   {
+    "given": "Maya Stella",
+    "family": "Dixon"
+   },
+   {
+    "given": "Jung Seung",
+    "family": "Nam"
+   },
+   {
+    "given": "Florencia",
+    "family": "Picech"
+   },
+   {
+    "given": "Caroline",
+    "family": "Laplaca"
+   },
+   {
+    "given": "Renu K.",
+    "family": "Virk"
+   },
+   {
+    "given": "Matteo",
+    "family": "Di Bernardo"
+   },
+   {
+    "given": "Alexander",
+    "family": "Chui"
+   },
+   {
+    "given": "Juan M.",
+    "family": "Arriaga"
+   },
+   {
+    "given": "Stephanie",
+    "family": "Afari"
+   },
+   {
+    "given": "Francisca",
+    "family": "Nunes de Almeida"
+   },
+   {
+    "given": "Min",
+    "family": "Zou"
+   },
+   {
+    "given": "Helen",
+    "family": "Garcia"
+   },
+   {
+    "given": "Brian D.",
+    "family": "Robinson"
+   },
+   {
+    "given": "Hongshan",
+    "family": "Guo"
+   },
+   {
+    "given": "Shyamala",
+    "family": "Maheswaran"
+   },
+   {
+    "given": "Daniel A.",
+    "family": "Haber"
+   },
+   {
+    "given": "David T.",
+    "family": "Miyamoto"
+   },
+   {
+    "given": "David M.",
+    "family": "Nanus"
+   },
+   {
+    "given": "Scott T.",
+    "family": "Tagawa"
+   },
+   {
+    "given": "Tian",
+    "family": "Zheng"
+   },
+   {
+    "given": "Massimo",
+    "family": "Loda"
+   },
+   {
+    "given": "Iok In Christine",
+    "family": "Chio"
+   },
+   {
+    "given": "Michael",
+    "family": "Shen"
+   },
+   {
+    "given": "Paraskevi",
+    "family": "Giannakakou"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Peter A.",
+    "family": "Sims"
+   },
+   {
+    "given": "Cory",
+    "family": "Abate-Shen"
+   }
+  ],
+  "venue": "bioRxiv",
+  "date": "2025-12-27",
+  "crossref_type": "posted-content",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "preprint",
+  "url": "https://doi.org/10.64898/2025.12.27.696673",
+  "year": 2025
+ },
+ {
+  "doi": "10.1182/blood-2025-3558",
+  "title": "Ruxolitinib increases immunogenicity and primes the tumor microenvironment for immune checkpoint blockade in 9p24.1 amplified lymphomas",
+  "authors": [
+   {
+    "given": "Seda",
+    "family": "Tolu"
+   },
+   {
+    "given": "Ted",
+    "family": "Piorczynski"
+   },
+   {
+    "given": "Manuel",
+    "family": "Pazos"
+   },
+   {
+    "given": "Brian",
+    "family": "Estrella"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Hua-Jay",
+    "family": "Cherng"
+   },
+   {
+    "given": "Barbara",
+    "family": "Pro"
+   },
+   {
+    "given": "Jennifer",
+    "family": "Amengual"
+   }
+  ],
+  "venue": "Blood",
+  "date": "2025-11-03",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1182/blood-2025-3558",
+  "year": 2025
+ },
+ {
+  "doi": "10.1158/1538-7445.am2025-7479",
+  "title": "Abstract 7479: Single-cell OncoTreat: Novel therapeutic candidates by high resolution inference and validation of drug sensitivities in heterogeneous cholangiocarcinoma tumors",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Tomassoni"
+   },
+   {
+    "given": "Daoqi",
+    "family": "You"
+   },
+   {
+    "given": "Charles",
+    "family": "Drake"
+   },
+   {
+    "given": "Filemon",
+    "family": "Dela Cruz"
+   },
+   {
+    "given": "Andrew",
+    "family": "Kung"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2025-04-21",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2025-7479",
+  "year": 2025
+ },
+ {
+  "doi": "10.1158/1538-7445.am2025-3442",
+  "title": "Abstract 3442: Multi-omics comparison of early vs late-onset colorectal cancer reveals distinct tumor phenotype of early-onset patients",
+  "authors": [
+   {
+    "given": "David",
+    "family": "Cohen"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Luka",
+    "family": "Jovanovic"
+   },
+   {
+    "given": "Soobeom",
+    "family": "Lee"
+   },
+   {
+    "given": "Dechokyab",
+    "family": "De"
+   },
+   {
+    "given": "Casidhe-Nicole",
+    "family": "Bethancourt"
+   },
+   {
+    "given": "Caitlin",
+    "family": "Rogers"
+   },
+   {
+    "given": "Yosuke",
+    "family": "Mitani"
+   },
+   {
+    "given": "Tianxia",
+    "family": "Li"
+   },
+   {
+    "given": "Viktoria",
+    "family": "Jakubikova"
+   },
+   {
+    "given": "Yoanna",
+    "family": "Pumpalova"
+   },
+   {
+    "given": "Beatrice",
+    "family": "Dionigi"
+   },
+   {
+    "given": "Sanja",
+    "family": "Vickovic"
+   },
+   {
+    "given": "Joel",
+    "family": "Gabre"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2025-04-21",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2025-3442",
+  "year": 2025
+ },
+ {
+  "doi": "10.1158/1557-3265.targetedtherap-b028",
+  "title": "Abstract B028: Multimodal approach to characterization of metabolism and immune modulation with insights from spatial metabolomics and transcriptomics",
+  "authors": [
+   {
+    "given": "Chelsea L.",
+    "family": "Rahiman"
+   },
+   {
+    "given": "Roberto",
+    "family": "Ribas"
+   },
+   {
+    "given": "Manan",
+    "family": "Vij"
+   },
+   {
+    "given": "Julia",
+    "family": "An"
+   },
+   {
+    "given": "Patrick J.",
+    "family": "McCann"
+   },
+   {
+    "given": "Jason",
+    "family": "Cham"
+   },
+   {
+    "given": "Chang",
+    "family": "Liu"
+   },
+   {
+    "given": "Parin",
+    "family": "Shah"
+   },
+   {
+    "given": "Rosa",
+    "family": "Martin"
+   },
+   {
+    "given": "Ariel",
+    "family": "Chen"
+   },
+   {
+    "given": "Simon",
+    "family": "Cheng"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Ramon C.",
+    "family": "Sun"
+   },
+   {
+    "given": "Catherine S.",
+    "family": "Spina"
+   }
+  ],
+  "venue": "Clinical Cancer Research",
+  "date": "2025-01-26",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1557-3265.targetedtherap-b028",
+  "year": 2025
+ },
+ {
+  "doi": "10.1158/1078-0432.ccr-24-0060",
+  "title": "Androgen Deprivation Therapy Drives a Distinct Immune Phenotype in Localized Prostate Cancer",
+  "authors": [
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Patrick",
+    "family": "McCann"
+   },
+   {
+    "given": "Nivedita",
+    "family": "Chowdhury"
+   },
+   {
+    "given": "Aditya",
+    "family": "Pratapa"
+   },
+   {
+    "given": "David H.",
+    "family": "Aggen"
+   },
+   {
+    "given": "Christopher",
+    "family": "Gaffney"
+   },
+   {
+    "given": "Karen A.",
+    "family": "Autio"
+   },
+   {
+    "given": "Renu K.",
+    "family": "Virk"
+   },
+   {
+    "given": "Angelo M.",
+    "family": "De Marzo"
+   },
+   {
+    "given": "Emmanuel S.",
+    "family": "Antonarakis"
+   },
+   {
+    "given": "Howard I.",
+    "family": "Scher"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Dana E.",
+    "family": "Rathkopf"
+   }
+  ],
+  "venue": "Clinical Cancer Research",
+  "date": "2024-09-13",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1158/1078-0432.ccr-24-0060",
+  "year": 2024
+ },
+ {
+  "doi": "10.1101/2024.09.09.24313308",
+  "title": "Fc-enhanced anti-CTLA-4 depletes tumor-infiltrating regulatory T cells to augment immune effects of androgen ablation in high-risk prostate cancer",
+  "authors": [
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Patrick",
+    "family": "McCann"
+   },
+   {
+    "given": "Matthew",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Alexander L. E.",
+    "family": "Wang"
+   },
+   {
+    "given": "Neha",
+    "family": "Shaikh"
+   },
+   {
+    "given": "Parin",
+    "family": "Shah"
+   },
+   {
+    "given": "Samuel S.",
+    "family": "Pan"
+   },
+   {
+    "given": "Caroline J.",
+    "family": "Laplaca"
+   },
+   {
+    "given": "Renu K.",
+    "family": "Virk"
+   },
+   {
+    "given": "Jessica C.",
+    "family": "Hill"
+   },
+   {
+    "given": "Collin",
+    "family": "Jugler"
+   },
+   {
+    "given": "Grace",
+    "family": "DeFranco"
+   },
+   {
+    "given": "Nilika",
+    "family": "Bhattacharya"
+   },
+   {
+    "given": "Kade R.",
+    "family": "Copple"
+   },
+   {
+    "given": "Howard I.",
+    "family": "Scher"
+   },
+   {
+    "given": "Guarionex Joel",
+    "family": "DeCastro"
+   },
+   {
+    "given": "Christopher B.",
+    "family": "Anderson"
+   },
+   {
+    "given": "James M.",
+    "family": "McKiernan"
+   },
+   {
+    "given": "Catherine S.",
+    "family": "Spina"
+   },
+   {
+    "given": "Mark N.",
+    "family": "Stein"
+   },
+   {
+    "given": "Karie",
+    "family": "Runcie"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   }
+  ],
+  "venue": "medRxiv",
+  "date": "2024-09-11",
+  "crossref_type": "posted-content",
+  "preprint_of": [],
+  "orcid_type": "preprint",
+  "type": "preprint",
+  "url": "https://doi.org/10.1101/2024.09.09.24313308",
+  "year": 2024
+ },
+ {
+  "doi": "10.1073/pnas.2322203121",
+  "title": "Single-cell analysis of treatment-resistant prostate cancer: Implications of cell state changes for cell surface antigen–targeted therapies",
+  "authors": [
+   {
+    "given": "Samir",
+    "family": "Zaidi"
+   },
+   {
+    "given": "Jooyoung",
+    "family": "Park"
+   },
+   {
+    "given": "Joseph M.",
+    "family": "Chan"
+   },
+   {
+    "given": "Martine P.",
+    "family": "Roudier"
+   },
+   {
+    "given": "Jimmy L.",
+    "family": "Zhao"
+   },
+   {
+    "given": "Anuradha",
+    "family": "Gopalan"
+   },
+   {
+    "given": "Kristine M.",
+    "family": "Wadosky"
+   },
+   {
+    "given": "Radhika A.",
+    "family": "Patel"
+   },
+   {
+    "given": "Erolcan",
+    "family": "Sayar"
+   },
+   {
+    "given": "Wouter R.",
+    "family": "Karthaus"
+   },
+   {
+    "given": "D. Henry",
+    "family": "Kates"
+   },
+   {
+    "given": "Ojasvi",
+    "family": "Chaudhary"
+   },
+   {
+    "given": "Tianhao",
+    "family": "Xu"
+   },
+   {
+    "given": "Ignas",
+    "family": "Masilionis"
+   },
+   {
+    "given": "Linas",
+    "family": "Mazutis"
+   },
+   {
+    "given": "Ronan",
+    "family": "Chaligné"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Irina",
+    "family": "Linkov"
+   },
+   {
+    "given": "Afsar",
+    "family": "Barlas"
+   },
+   {
+    "given": "Achim A.",
+    "family": "Jungbluth"
+   },
+   {
+    "given": "Natasha",
+    "family": "Rekhtman"
+   },
+   {
+    "given": "Joachim",
+    "family": "Silber"
+   },
+   {
+    "given": "Katia",
+    "family": "Manova-Todorova"
+   },
+   {
+    "given": "Philip A.",
+    "family": "Watson"
+   },
+   {
+    "given": "Lawrence D.",
+    "family": "True"
+   },
+   {
+    "given": "Colm",
+    "family": "Morrissey"
+   },
+   {
+    "given": "Howard I.",
+    "family": "Scher"
+   },
+   {
+    "given": "Dana E.",
+    "family": "Rathkopf"
+   },
+   {
+    "given": "Michael J.",
+    "family": "Morris"
+   },
+   {
+    "given": "David W.",
+    "family": "Goodrich"
+   },
+   {
+    "given": "Jungmin",
+    "family": "Choi"
+   },
+   {
+    "given": "Peter S.",
+    "family": "Nelson"
+   },
+   {
+    "given": "Michael C.",
+    "family": "Haffner"
+   },
+   {
+    "given": "Charles L.",
+    "family": "Sawyers"
+   }
+  ],
+  "venue": "Proceedings of the National Academy of Sciences",
+  "date": "2024-07-05",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1073/pnas.2322203121",
+  "year": 2024
+ },
+ {
+  "doi": "10.1158/1538-7445.am2024-6516",
+  "title": "Abstract 6516: Single-cell protein activity inference reveals lymphocytic immune infiltration in diffuse intrinsic pontine glioma induced by focused ultrasound",
+  "authors": [
+   {
+    "given": "Erin",
+    "family": "White"
+   },
+   {
+    "given": "Hong-Jian",
+    "family": "Wei"
+   },
+   {
+    "given": "Ester Calvo",
+    "family": "Fernández"
+   },
+   {
+    "given": "Hanna",
+    "family": "Minns"
+   },
+   {
+    "given": "Jovana",
+    "family": "Pavisic"
+   },
+   {
+    "given": "Robyn",
+    "family": "Gartrell"
+   },
+   {
+    "given": "Cheng-Chia",
+    "family": "Wu"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2024-03-22",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2024-6516",
+  "year": 2024
+ },
+ {
+  "doi": "10.1158/1538-7445.am2024-5460",
+  "title": "Abstract 5460: Discovery and validation of effective combination therapies targeting cell state-specific master regulator vulnerabilities by network-based protein activity inference in diffuse midline glioma",
+  "authors": [
+   {
+    "given": "Ester Calvo",
+    "family": "Fernandez"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Tomassoni"
+   },
+   {
+    "given": "Xu",
+    "family": "Zhang"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Pasquale",
+    "family": "Laise"
+   },
+   {
+    "given": "Aaron T.",
+    "family": "Griffin"
+   },
+   {
+    "given": "Lukas",
+    "family": "Vlahos"
+   },
+   {
+    "given": "Junqiang",
+    "family": "Wang"
+   },
+   {
+    "given": "Hanna E.",
+    "family": "Minns"
+   },
+   {
+    "given": "Diana V.",
+    "family": "Morales"
+   },
+   {
+    "given": "Christian",
+    "family": "Simmons"
+   },
+   {
+    "given": "Matthew",
+    "family": "Gallito"
+   },
+   {
+    "given": "Hong-Jian",
+    "family": "Wei"
+   },
+   {
+    "given": "Zhiguo",
+    "family": "Zhang"
+   },
+   {
+    "given": "Robyn",
+    "family": "Gartrell"
+   },
+   {
+    "given": "Luca",
+    "family": "Szalontay"
+   },
+   {
+    "given": "Stergios",
+    "family": "Zacharoulis"
+   },
+   {
+    "given": "Cheng-Chia",
+    "family": "Wu"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Jovana",
+    "family": "Pavisic"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2024-03-22",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2024-5460",
+  "year": 2024
+ },
+ {
+  "doi": "10.1158/1538-7445.am2024-1127",
+  "title": "Abstract 1127: Single cell network-based analyses reveal dose-dependent increase in myeloid suppressive cell sub-populations in response to radiation therapy",
+  "authors": [
+   {
+    "given": "Aparna",
+    "family": "Krishnan"
+   },
+   {
+    "given": "Shruti",
+    "family": "Bansal"
+   },
+   {
+    "given": "Samanta",
+    "family": "Sarti"
+   },
+   {
+    "given": "Michael D.",
+    "family": "Kissner"
+   },
+   {
+    "given": "Charles",
+    "family": "Karan"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Catherine S.",
+    "family": "Spina"
+   }
+  ],
+  "venue": "Cancer Research",
+  "date": "2024-03-22",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "abstract",
+  "url": "https://doi.org/10.1158/1538-7445.am2024-1127",
+  "year": 2024
+ },
+ {
+  "doi": "10.1016/j.ebiom.2024.105028",
+  "title": "Dynamic establishment of recipient resident memory T cell repertoire after human intestinal transplantation",
+  "authors": [
+   {
+    "given": "Wenyu",
+    "family": "Jiao"
+   },
+   {
+    "given": "Mercedes",
+    "family": "Martinez"
+   },
+   {
+    "given": "Constanza Bay",
+    "family": "Muntnich"
+   },
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Christopher",
+    "family": "Parks"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Guangyao",
+    "family": "Tian"
+   },
+   {
+    "given": "Zicheng",
+    "family": "Wang"
+   },
+   {
+    "given": "Katherine D.",
+    "family": "Long"
+   },
+   {
+    "given": "Elizabeth",
+    "family": "Waffarn"
+   },
+   {
+    "given": "Kristjana",
+    "family": "Frangaj"
+   },
+   {
+    "given": "Rebecca",
+    "family": "Jones"
+   },
+   {
+    "given": "Alaka",
+    "family": "Gorur"
+   },
+   {
+    "given": "Brittany",
+    "family": "Shonts"
+   },
+   {
+    "given": "Kortney",
+    "family": "Rogers"
+   },
+   {
+    "given": "Guoyue",
+    "family": "Lv"
+   },
+   {
+    "given": "Monica",
+    "family": "Velasco"
+   },
+   {
+    "given": "Shilpa",
+    "family": "Ravella"
+   },
+   {
+    "given": "Joshua",
+    "family": "Weiner"
+   },
+   {
+    "given": "Tomoaki",
+    "family": "Kato"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "eBioMedicine",
+  "date": "2024-03-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.ebiom.2024.105028",
+  "year": 2024
+ },
+ {
+  "doi": "10.1038/s41598-024-51889-9",
+  "title": "Immunomodulatory response to neoadjuvant nivolumab in non-metastatic clear cell renal cell carcinoma",
+  "authors": [
+   {
+    "given": "Nirmish",
+    "family": "Singla"
+   },
+   {
+    "given": "Thomas R.",
+    "family": "Nirschl"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Eugene",
+    "family": "Shenderov"
+   },
+   {
+    "given": "Kara",
+    "family": "Lombardo"
+   },
+   {
+    "given": "Xiaopu",
+    "family": "Liu"
+   },
+   {
+    "given": "Alice",
+    "family": "Pons"
+   },
+   {
+    "given": "Jelani C.",
+    "family": "Zarif"
+   },
+   {
+    "given": "Steven P.",
+    "family": "Rowe"
+   },
+   {
+    "given": "Bruce J.",
+    "family": "Trock"
+   },
+   {
+    "given": "Hans J.",
+    "family": "Hammers"
+   },
+   {
+    "given": "Trinity J.",
+    "family": "Bivalacqua"
+   },
+   {
+    "given": "Phillip M.",
+    "family": "Pierorazio"
+   },
+   {
+    "given": "Julie S.",
+    "family": "Deutsch"
+   },
+   {
+    "given": "Tamara L.",
+    "family": "Lotan"
+   },
+   {
+    "given": "Janis M.",
+    "family": "Taube"
+   },
+   {
+    "given": "Yasser M. A.",
+    "family": "Ged"
+   },
+   {
+    "given": "Michael A.",
+    "family": "Gorin"
+   },
+   {
+    "given": "Mohamad E.",
+    "family": "Allaf"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Scientific Reports",
+  "date": "2024-01-17",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1038/s41598-024-51889-9",
+  "year": 2024
+ },
+ {
+  "doi": "10.1084/jem.20230930",
+  "title": "Plasticity of intragraft alloreactive T cell clones in human gut correlates with transplant outcomes",
+  "authors": [
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   },
+   {
+    "given": "Zicheng",
+    "family": "Wang"
+   },
+   {
+    "given": "Mercedes",
+    "family": "Martinez"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Wenyu",
+    "family": "Jiao"
+   },
+   {
+    "given": "Kristjana",
+    "family": "Frangaj"
+   },
+   {
+    "given": "Rebecca",
+    "family": "Jones"
+   },
+   {
+    "given": "Xinzheng V.",
+    "family": "Guo"
+   },
+   {
+    "given": "Ya",
+    "family": "Zhang"
+   },
+   {
+    "given": "Wan-I",
+    "family": "Kuo"
+   },
+   {
+    "given": "Huaibin M.",
+    "family": "Ko"
+   },
+   {
+    "given": "Alina",
+    "family": "Iuga"
+   },
+   {
+    "given": "Constanza",
+    "family": "Bay Muntnich"
+   },
+   {
+    "given": "Adriana",
+    "family": "Prada Rey"
+   },
+   {
+    "given": "Kortney",
+    "family": "Rogers"
+   },
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Wenji",
+    "family": "Ma"
+   },
+   {
+    "given": "Michelle",
+    "family": "Miron"
+   },
+   {
+    "given": "Donna L.",
+    "family": "Farber"
+   },
+   {
+    "given": "Joshua",
+    "family": "Weiner"
+   },
+   {
+    "given": "Tomoaki",
+    "family": "Kato"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "Journal of Experimental Medicine",
+  "date": "2023-12-13",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1084/jem.20230930",
+  "year": 2023
+ },
+ {
+  "doi": "10.1016/j.yjpso.2023.100095",
+  "title": "Characterization of gene expression and biological pathways in Wilms tumor",
+  "authors": [
+   {
+    "given": "Claire D.",
+    "family": "Gerall"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Madison C.",
+    "family": "Betcher"
+   },
+   {
+    "given": "Larisa",
+    "family": "Debelenko"
+   },
+   {
+    "given": "Alice",
+    "family": "Lee"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Erica M.",
+    "family": "Fallon"
+   }
+  ],
+  "venue": "Journal of Pediatric Surgery Open",
+  "date": "2023-12-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.yjpso.2023.100095",
+  "year": 2023
+ },
+ {
+  "doi": "10.1016/j.ccell.2023.10.006",
+  "title": "Anti-PD-1 immunotherapy with androgen deprivation therapy induces robust immune infiltration in metastatic castration-sensitive prostate cancer",
+  "authors": [
+   {
+    "given": "Jessica E.",
+    "family": "Hawley"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Emerson A.",
+    "family": "Lim"
+   },
+   {
+    "given": "Karie",
+    "family": "Runcie"
+   },
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "James",
+    "family": "McKiernan"
+   },
+   {
+    "given": "Christopher B.",
+    "family": "Anderson"
+   },
+   {
+    "given": "Guarionex J.",
+    "family": "Decastro"
+   },
+   {
+    "given": "Joshua",
+    "family": "Weintraub"
+   },
+   {
+    "given": "Renu",
+    "family": "Virk"
+   },
+   {
+    "given": "Israel",
+    "family": "Lowy"
+   },
+   {
+    "given": "Jianhua",
+    "family": "Hu"
+   },
+   {
+    "given": "Matthew G.",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Xinzheng V.",
+    "family": "Guo"
+   },
+   {
+    "given": "Ya",
+    "family": "Zhang"
+   },
+   {
+    "given": "Michael C.",
+    "family": "Haffner"
+   },
+   {
+    "given": "Jeremy",
+    "family": "Worley"
+   },
+   {
+    "given": "Mark N.",
+    "family": "Stein"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Cancer Cell",
+  "date": "2023-11-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.ccell.2023.10.006",
+  "year": 2023
+ },
+ {
+  "doi": "10.1136/jitc-2023-006782",
+  "title": "KLRG1 marks tumor-infiltrating CD4 T cell subsets associated with tumor progression and immunotherapy response",
+  "authors": [
+   {
+    "given": "Casey R",
+    "family": "Ager"
+   },
+   {
+    "given": "Mingxuan",
+    "family": "Zhang"
+   },
+   {
+    "given": "Matthew",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Shruti",
+    "family": "Bansal"
+   },
+   {
+    "given": "Somnath",
+    "family": "Tagore"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Collin",
+    "family": "Jugler"
+   },
+   {
+    "given": "Meri",
+    "family": "Rogava"
+   },
+   {
+    "given": "Johannes C",
+    "family": "Melms"
+   },
+   {
+    "given": "Patrick",
+    "family": "McCann"
+   },
+   {
+    "given": "Catherine",
+    "family": "Spina"
+   },
+   {
+    "given": "Charles G",
+    "family": "Drake"
+   },
+   {
+    "given": "Matthew C",
+    "family": "Dallos"
+   },
+   {
+    "given": "Benjamin",
+    "family": "Izar"
+   }
+  ],
+  "venue": "Journal for ImmunoTherapy of Cancer",
+  "date": "2023-09-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1136/jitc-2023-006782",
+  "year": 2023
+ },
+ {
+  "doi": "10.1016/j.ccell.2023.04.003",
+  "title": "Systematic elucidation and pharmacological targeting of tumor-infiltrating regulatory T cell master regulators",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Casey",
+    "family": "Ager"
+   },
+   {
+    "given": "Mikko",
+    "family": "Turunen"
+   },
+   {
+    "given": "Thomas",
+    "family": "Nirschl"
+   },
+   {
+    "given": "Mohsen",
+    "family": "Khosravi-Maharlooei"
+   },
+   {
+    "given": "Alina",
+    "family": "Iuga"
+   },
+   {
+    "given": "Christopher M.",
+    "family": "Jackson"
+   },
+   {
+    "given": "Srinivasan",
+    "family": "Yegnasubramanian"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Tomassoni"
+   },
+   {
+    "given": "Ester Calvo",
+    "family": "Fernandez"
+   },
+   {
+    "given": "Patrick",
+    "family": "McCann"
+   },
+   {
+    "given": "Meri",
+    "family": "Rogava"
+   },
+   {
+    "given": "Angelo M.",
+    "family": "DeMarzo"
+   },
+   {
+    "given": "Christina M.",
+    "family": "Kochel"
+   },
+   {
+    "given": "Mohamad",
+    "family": "Allaf"
+   },
+   {
+    "given": "Trinity",
+    "family": "Bivalacqua"
+   },
+   {
+    "given": "Michael",
+    "family": "Lim"
+   },
+   {
+    "given": "Ronald",
+    "family": "Realubit"
+   },
+   {
+    "given": "Charles",
+    "family": "Karan"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   }
+  ],
+  "venue": "Cancer Cell",
+  "date": "2023-05-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.ccell.2023.04.003",
+  "year": 2023
+ },
+ {
+  "doi": "10.1158/2159-8290.cd-22-0882",
+  "title": "Li–Fraumeni Syndrome–Associated Dimer-Forming Mutant p53 Promotes Transactivation-Independent Mitochondrial Cell Death",
+  "authors": [
+   {
+    "given": "Joshua H.",
+    "family": "Choe"
+   },
+   {
+    "given": "Tatsuya",
+    "family": "Kawase"
+   },
+   {
+    "given": "An",
+    "family": "Xu"
+   },
+   {
+    "given": "Asja",
+    "family": "Guzman"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Ana Maria",
+    "family": "Low-Calle"
+   },
+   {
+    "given": "Bita",
+    "family": "Alaghebandan"
+   },
+   {
+    "given": "Ananya",
+    "family": "Raghavan"
+   },
+   {
+    "given": "Kaitlin",
+    "family": "Long"
+   },
+   {
+    "given": "Paul M.",
+    "family": "Hwang"
+   },
+   {
+    "given": "Joshua D.",
+    "family": "Schiffman"
+   },
+   {
+    "given": "Yan",
+    "family": "Zhu"
+   },
+   {
+    "given": "Ruiying",
+    "family": "Zhao"
+   },
+   {
+    "given": "Dung-Fang",
+    "family": "Lee"
+   },
+   {
+    "given": "Chen",
+    "family": "Katz"
+   },
+   {
+    "given": "Carol",
+    "family": "Prives"
+   }
+  ],
+  "venue": "Cancer Discovery",
+  "date": "2023-04-17",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1158/2159-8290.cd-22-0882",
+  "year": 2023
+ },
+ {
+  "doi": "10.1016/j.eururo.2022.09.004",
+  "title": "B7-H3 as a Therapeutic Target in Advanced Prostate Cancer",
+  "authors": [
+   {
+    "given": "Christina",
+    "family": "Guo"
+   },
+   {
+    "given": "Ines",
+    "family": "Figueiredo"
+   },
+   {
+    "given": "Bora",
+    "family": "Gurel"
+   },
+   {
+    "given": "Antje",
+    "family": "Neeb"
+   },
+   {
+    "given": "George",
+    "family": "Seed"
+   },
+   {
+    "given": "Mateus",
+    "family": "Crespo"
+   },
+   {
+    "given": "Suzanne",
+    "family": "Carreira"
+   },
+   {
+    "given": "Jan",
+    "family": "Rekowski"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Buroni"
+   },
+   {
+    "given": "Jon",
+    "family": "Welti"
+   },
+   {
+    "given": "Denisa",
+    "family": "Bogdan"
+   },
+   {
+    "given": "Lewis",
+    "family": "Gallagher"
+   },
+   {
+    "given": "Adam",
+    "family": "Sharp"
+   },
+   {
+    "given": "Maria D.",
+    "family": "Fenor de la Maza"
+   },
+   {
+    "given": "Pasquale",
+    "family": "Rescigno"
+   },
+   {
+    "given": "Daniel",
+    "family": "Westaby"
+   },
+   {
+    "given": "Khobe",
+    "family": "Chandran"
+   },
+   {
+    "given": "Ruth",
+    "family": "Riisnaes"
+   },
+   {
+    "given": "Ana",
+    "family": "Ferreira"
+   },
+   {
+    "given": "Susana",
+    "family": "Miranda"
+   },
+   {
+    "given": "Bianca",
+    "family": "Calì"
+   },
+   {
+    "given": "Andrea",
+    "family": "Alimonti"
+   },
+   {
+    "given": "Silvia",
+    "family": "Bressan"
+   },
+   {
+    "given": "Alana H.T.",
+    "family": "Nguyen"
+   },
+   {
+    "given": "Michael M.",
+    "family": "Shen"
+   },
+   {
+    "given": "Jessica E.",
+    "family": "Hawley"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Claudia",
+    "family": "Bertan"
+   },
+   {
+    "given": "Chloe",
+    "family": "Baker"
+   },
+   {
+    "given": "Nina",
+    "family": "Tunariu"
+   },
+   {
+    "given": "Wei",
+    "family": "Yuan"
+   },
+   {
+    "given": "Johann S.",
+    "family": "de Bono"
+   }
+  ],
+  "venue": "European Urology",
+  "date": "2023-03-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.eururo.2022.09.004",
+  "year": 2023
+ },
+ {
+  "doi": "10.1126/science.adg5585",
+  "title": "Precision immunotherapy",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   }
+  ],
+  "venue": "Science",
+  "date": "2023-02-17",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1126/science.adg5585",
+  "year": 2023
+ },
+ {
+  "doi": "10.1101/2022.05.06.490968",
+  "title": "Single-Cell RNAseq Analysis Reveals Robust, Anti-PD-1-Mediated Increase of Immune Infiltrate in Metastatic Castration-Sensitive Prostate Cancer",
+  "authors": [
+   {
+    "given": "Jessica E.",
+    "family": "Hawley"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Emerson A.",
+    "family": "Lim"
+   },
+   {
+    "given": "Karie",
+    "family": "Runcie"
+   },
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "James",
+    "family": "McKiernan"
+   },
+   {
+    "given": "Christopher B.",
+    "family": "Anderson"
+   },
+   {
+    "given": "Joel",
+    "family": "Decastro"
+   },
+   {
+    "given": "Joshua",
+    "family": "Weintraub"
+   },
+   {
+    "given": "Renu",
+    "family": "Virk"
+   },
+   {
+    "given": "Israel",
+    "family": "Lowy"
+   },
+   {
+    "given": "Jianhua",
+    "family": "Hu"
+   },
+   {
+    "given": "Matthew G.",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Xinzheng V.",
+    "family": "Guo"
+   },
+   {
+    "given": "Ya",
+    "family": "Zhang"
+   },
+   {
+    "given": "Jeremy",
+    "family": "Worley"
+   },
+   {
+    "given": "Mark N.",
+    "family": "Stein"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "bioRxiv",
+  "date": "2022-05-09",
+  "crossref_type": "posted-content",
+  "preprint_of": [],
+  "orcid_type": "preprint",
+  "type": "preprint",
+  "url": "https://doi.org/10.1101/2022.05.06.490968",
+  "year": 2022
+ },
+ {
+  "doi": "10.1158/1078-0432.ccr-21-3570",
+  "title": "Immunostimulatory Cancer-Associated Fibroblast Subpopulations Can Predict Immunotherapy Response in Head and Neck Cancer",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Diana",
+    "family": "Graves"
+   },
+   {
+    "given": "Michael",
+    "family": "Korrer"
+   },
+   {
+    "given": "Yu",
+    "family": "Wang"
+   },
+   {
+    "given": "Sohini",
+    "family": "Roy"
+   },
+   {
+    "given": "Abdullah",
+    "family": "Naveed"
+   },
+   {
+    "given": "Yaomin",
+    "family": "Xu"
+   },
+   {
+    "given": "Adam",
+    "family": "Luginbuhl"
+   },
+   {
+    "given": "Joseph",
+    "family": "Curry"
+   },
+   {
+    "given": "Michael",
+    "family": "Gibson"
+   },
+   {
+    "given": "Kamran",
+    "family": "Idrees"
+   },
+   {
+    "given": "Paula",
+    "family": "Hurley"
+   },
+   {
+    "given": "Peng",
+    "family": "Jiang"
+   },
+   {
+    "given": "X. Shirley",
+    "family": "Liu"
+   },
+   {
+    "given": "Ravindra",
+    "family": "Uppaluri"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Young J.",
+    "family": "Kim"
+   }
+  ],
+  "venue": "Clinical Cancer Research",
+  "date": "2022-03-09",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1158/1078-0432.ccr-21-3570",
+  "year": 2022
+ },
+ {
+  "doi": "10.1101/2022.02.28.482410",
+  "title": "Case Study of Single-cell Protein Activity Based Drug Prediction for Precision Treatment of Cholangiocarcinoma",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Lorenzo",
+    "family": "Tomassoni"
+   },
+   {
+    "given": "Daoqi",
+    "family": "Yu"
+   },
+   {
+    "given": "Kristina",
+    "family": "Guillan"
+   },
+   {
+    "given": "Katie",
+    "family": "Souto"
+   },
+   {
+    "given": "Elise",
+    "family": "Fraser"
+   },
+   {
+    "given": "Susan",
+    "family": "Bates"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Yvonne",
+    "family": "Saenger"
+   },
+   {
+    "given": "Filemon Dela",
+    "family": "Cruz"
+   },
+   {
+    "given": "Andrew",
+    "family": "Kung"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   }
+  ],
+  "venue": "bioRxiv",
+  "date": "2022-03-02",
+  "crossref_type": "posted-content",
+  "preprint_of": [],
+  "orcid_type": "preprint",
+  "type": "preprint",
+  "url": "https://doi.org/10.1101/2022.02.28.482410",
+  "year": 2022
+ },
+ {
+  "doi": "10.1002/path.5830",
+  "title": "BCG invokes superior STING‐mediated innate immune response over radiotherapy in a carcinogen murine model of urothelial cancer",
+  "authors": [
+   {
+    "given": "Kara A",
+    "family": "Lombardo"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Alok Kumar",
+    "family": "Singh"
+   },
+   {
+    "given": "James L",
+    "family": "Liu"
+   },
+   {
+    "given": "Gregory",
+    "family": "Joice"
+   },
+   {
+    "given": "Max",
+    "family": "Kates"
+   },
+   {
+    "given": "William",
+    "family": "Bishai"
+   },
+   {
+    "given": "David",
+    "family": "McConkey"
+   },
+   {
+    "given": "Alcides",
+    "family": "Chaux"
+   },
+   {
+    "given": "Marie‐Lisa",
+    "family": "Eich"
+   },
+   {
+    "given": "M Katayoon",
+    "family": "Rezaei"
+   },
+   {
+    "given": "George J",
+    "family": "Netto"
+   },
+   {
+    "given": "Charles G",
+    "family": "Drake"
+   },
+   {
+    "given": "Phuoc",
+    "family": "Tran"
+   },
+   {
+    "given": "Andres",
+    "family": "Matoso"
+   },
+   {
+    "given": "Trinity J",
+    "family": "Bivalacqua"
+   }
+  ],
+  "venue": "The Journal of Pathology",
+  "date": "2021-12-10",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1002/path.5830",
+  "year": 2021
+ },
+ {
+  "doi": "10.1016/j.simpa.2021.100142",
+  "title": "Integrated analysis toolset for defining and tracking alloreactive T-cell clones after human solid organ and hematopoietic stem cell transplantation",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   },
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   }
+  ],
+  "venue": "Software Impacts",
+  "date": "2021-11-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.simpa.2021.100142",
+  "year": 2021
+ },
+ {
+  "doi": "10.1038/s43018-021-00227-3",
+  "title": "Castration-mediated IL-8 promotes myeloid infiltration and prostate cancer progression",
+  "authors": [
+   {
+    "given": "Zoila A.",
+    "family": "Lopez-Bujanda"
+   },
+   {
+    "given": "Michael C.",
+    "family": "Haffner"
+   },
+   {
+    "given": "Matthew G.",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Nivedita",
+    "family": "Chowdhury"
+   },
+   {
+    "given": "Nicholas J.",
+    "family": "Venturini"
+   },
+   {
+    "given": "Radhika A.",
+    "family": "Patel"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Corey S.",
+    "family": "Hansen"
+   },
+   {
+    "given": "Joanna",
+    "family": "Jacków"
+   },
+   {
+    "given": "Janielle P.",
+    "family": "Maynard"
+   },
+   {
+    "given": "Karen S.",
+    "family": "Sfanos"
+   },
+   {
+    "given": "Cory",
+    "family": "Abate-Shen"
+   },
+   {
+    "given": "Charles J.",
+    "family": "Bieberich"
+   },
+   {
+    "given": "Paula J.",
+    "family": "Hurley"
+   },
+   {
+    "given": "Mark J.",
+    "family": "Selby"
+   },
+   {
+    "given": "Alan J.",
+    "family": "Korman"
+   },
+   {
+    "given": "Angela M.",
+    "family": "Christiano"
+   },
+   {
+    "given": "Angelo M.",
+    "family": "De Marzo"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Nature Cancer",
+  "date": "2021-07-19",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1038/s43018-021-00227-3",
+  "year": 2021
+ },
+ {
+  "doi": "10.1136/jitc-2020-001649",
+  "title": "TGM4: an immunogenic prostate-restricted antigen",
+  "authors": [
+   {
+    "given": "Zoila A",
+    "family": "Lopez-Bujanda"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Thomas R",
+    "family": "Nirschl"
+   },
+   {
+    "given": "Laura",
+    "family": "Crowley"
+   },
+   {
+    "given": "Rodney",
+    "family": "Macedo"
+   },
+   {
+    "given": "Alexandros",
+    "family": "Papachristodoulou"
+   },
+   {
+    "given": "Timothy",
+    "family": "O’Donnell"
+   },
+   {
+    "given": "Uri",
+    "family": "Laserson"
+   },
+   {
+    "given": "Jelani C",
+    "family": "Zarif"
+   },
+   {
+    "given": "Ran",
+    "family": "Reshef"
+   },
+   {
+    "given": "Tiezheng",
+    "family": "Yuan"
+   },
+   {
+    "given": "Mithil K",
+    "family": "Soni"
+   },
+   {
+    "given": "Emmanuel S",
+    "family": "Antonarakis"
+   },
+   {
+    "given": "Michael C",
+    "family": "Haffner"
+   },
+   {
+    "given": "H Benjamin",
+    "family": "Larman"
+   },
+   {
+    "given": "Michael M",
+    "family": "Shen"
+   },
+   {
+    "given": "Pawel",
+    "family": "Muranski"
+   },
+   {
+    "given": "Charles G",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Journal for ImmunoTherapy of Cancer",
+  "date": "2021-06-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1136/jitc-2020-001649",
+  "year": 2021
+ },
+ {
+  "doi": "10.1101/2021.05.20.445002",
+  "title": "Systematic, Protein Activity-based Characterization of Single Cell State",
+  "authors": [
+   {
+    "given": "Lukas",
+    "family": "Vlahos"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Jeremy",
+    "family": "Worley"
+   },
+   {
+    "given": "Xiangtian",
+    "family": "Tan"
+   },
+   {
+    "given": "Andrew",
+    "family": "Howe"
+   },
+   {
+    "given": "Pasquale",
+    "family": "Laise"
+   },
+   {
+    "given": "Alec",
+    "family": "Wang"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   }
+  ],
+  "venue": "bioRxiv",
+  "date": "2021-05-22",
+  "crossref_type": "posted-content",
+  "preprint_of": [],
+  "orcid_type": "preprint",
+  "type": "preprint",
+  "url": "https://doi.org/10.1101/2021.05.20.445002",
+  "year": 2021
+ },
+ {
+  "doi": "10.25251/skin.5.3.3",
+  "title": "Verrucous Carcinoma Arising Secondary to Diabetic Foot Lesions: A Systematic Review of the Literature",
+  "authors": [
+   {
+    "given": "Kayla",
+    "family": "Neville"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   }
+  ],
+  "venue": "SKIN The Journal of Cutaneous Medicine",
+  "date": "2021-05-17",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.25251/skin.5.3.3",
+  "year": 2021
+ },
+ {
+  "doi": "10.1016/j.cell.2021.04.038",
+  "title": "Single-cell protein activity analysis identifies recurrence-associated renal tumor macrophages",
+  "authors": [
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Nivedita",
+    "family": "Chowdhury"
+   },
+   {
+    "given": "Scott M.",
+    "family": "Haake"
+   },
+   {
+    "given": "Casey",
+    "family": "Ager"
+   },
+   {
+    "given": "Vinson",
+    "family": "Wang"
+   },
+   {
+    "given": "Lukas",
+    "family": "Vlahos"
+   },
+   {
+    "given": "Xinzheng V.",
+    "family": "Guo"
+   },
+   {
+    "given": "David H.",
+    "family": "Aggen"
+   },
+   {
+    "given": "W. Kimryn",
+    "family": "Rathmell"
+   },
+   {
+    "given": "Eric",
+    "family": "Jonasch"
+   },
+   {
+    "given": "Joyce E.",
+    "family": "Johnson"
+   },
+   {
+    "given": "Marc",
+    "family": "Roth"
+   },
+   {
+    "given": "Kathryn E.",
+    "family": "Beckermann"
+   },
+   {
+    "given": "Brian I.",
+    "family": "Rini"
+   },
+   {
+    "given": "James",
+    "family": "McKiernan"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Cell",
+  "date": "2021-05-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.cell.2021.04.038",
+  "year": 2021
+ },
+ {
+  "doi": "10.1172/jci141698",
+  "title": "Lymphohematopoietic graft-versus-host responses promote mixed chimerism in patients receiving intestinal transplantation",
+  "authors": [
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   },
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Brittany",
+    "family": "Shonts"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Zicheng",
+    "family": "Wang"
+   },
+   {
+    "given": "Kristjana",
+    "family": "Frangaj"
+   },
+   {
+    "given": "Wenzhao",
+    "family": "Meng"
+   },
+   {
+    "given": "Aaron M.",
+    "family": "Rosenfeld"
+   },
+   {
+    "given": "Elizabeth E.",
+    "family": "Waffarn"
+   },
+   {
+    "given": "Peter",
+    "family": "Liou"
+   },
+   {
+    "given": "Sai-ping",
+    "family": "Lau"
+   },
+   {
+    "given": "Thomas M.",
+    "family": "Savage"
+   },
+   {
+    "given": "Suxiao",
+    "family": "Yang"
+   },
+   {
+    "given": "Kortney",
+    "family": "Rogers"
+   },
+   {
+    "given": "Nichole M.",
+    "family": "Danzl"
+   },
+   {
+    "given": "Shilpa",
+    "family": "Ravella"
+   },
+   {
+    "given": "Prakash",
+    "family": "Satwani"
+   },
+   {
+    "given": "Alina",
+    "family": "Iuga"
+   },
+   {
+    "given": "Siu-hong",
+    "family": "Ho"
+   },
+   {
+    "given": "Adam",
+    "family": "Griesemer"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Eline T. Luning",
+    "family": "Prak"
+   },
+   {
+    "given": "Mercedes",
+    "family": "Martinez"
+   },
+   {
+    "given": "Tomoaki",
+    "family": "Kato"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "Journal of Clinical Investigation",
+  "date": "2021-04-15",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1172/jci141698",
+  "year": 2021
+ },
+ {
+  "doi": "10.1111/ajt.16333",
+  "title": "T cell repertoire analysis suggests a prominent bystander response in human cardiac allograft vasculopathy",
+  "authors": [
+   {
+    "given": "Marlena V.",
+    "family": "Habal"
+   },
+   {
+    "given": "April M.I.",
+    "family": "Miller"
+   },
+   {
+    "given": "Samhita",
+    "family": "Rao"
+   },
+   {
+    "given": "Sijie",
+    "family": "Lin"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Mohsen",
+    "family": "Khosravi-Maharlooei"
+   },
+   {
+    "given": "Sarah B.",
+    "family": "See"
+   },
+   {
+    "given": "Poulomi",
+    "family": "Roy"
+   },
+   {
+    "given": "Ronzon",
+    "family": "Shihab"
+   },
+   {
+    "given": "Siu-Hong",
+    "family": "Ho"
+   },
+   {
+    "given": "Charles C.",
+    "family": "Marboe"
+   },
+   {
+    "given": "Yoshifumi",
+    "family": "Naka"
+   },
+   {
+    "given": "Koji",
+    "family": "Takeda"
+   },
+   {
+    "given": "Susan",
+    "family": "Restaino"
+   },
+   {
+    "given": "Arnold",
+    "family": "Han"
+   },
+   {
+    "given": "Donna",
+    "family": "Mancini"
+   },
+   {
+    "given": "Michael",
+    "family": "Givertz"
+   },
+   {
+    "given": "Joren C.",
+    "family": "Madsen"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   },
+   {
+    "given": "Linda J.",
+    "family": "Addonizio"
+   },
+   {
+    "given": "Maryjane A.",
+    "family": "Farr"
+   },
+   {
+    "given": "Emmanuel",
+    "family": "Zorn"
+   }
+  ],
+  "venue": "American Journal of Transplantation",
+  "date": "2021-04-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1111/ajt.16333",
+  "year": 2021
+ },
+ {
+  "doi": "10.1158/2326-6066.cir-20-0637",
+  "title": "Longitudinal Immune Profiling Reveals Unique Myeloid and T-cell Phenotypes Associated with Spontaneous Immunoediting in a Prostate Tumor Model",
+  "authors": [
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Juan M.",
+    "family": "Arriaga"
+   },
+   {
+    "given": "Matthew G.",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Andrea",
+    "family": "Califano"
+   },
+   {
+    "given": "Cory",
+    "family": "Abate-Shen"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Cancer Immunology Research",
+  "date": "2021-02-26",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1158/2326-6066.cir-20-0637",
+  "year": 2021
+ },
+ {
+  "doi": "10.1158/1078-0432.ccr-20-1610",
+  "title": "Blocking IL1 Beta Promotes Tumor Regression and Remodeling of the Myeloid Compartment in a Renal Cell Carcinoma Model: Multidimensional Analyses",
+  "authors": [
+   {
+    "given": "David H.",
+    "family": "Aggen"
+   },
+   {
+    "given": "Casey R.",
+    "family": "Ager"
+   },
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Nivedita",
+    "family": "Chowdhury"
+   },
+   {
+    "given": "Ali",
+    "family": "Ghasemzadeh"
+   },
+   {
+    "given": "Wendy",
+    "family": "Mao"
+   },
+   {
+    "given": "Matthew G.",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Zoila A.",
+    "family": "Lopez-Bujanda"
+   },
+   {
+    "given": "Catherine S.",
+    "family": "Spina"
+   },
+   {
+    "given": "Jessica E.",
+    "family": "Hawley"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Cheng",
+    "family": "Zhang"
+   },
+   {
+    "given": "Vinson",
+    "family": "Wang"
+   },
+   {
+    "given": "Hu",
+    "family": "Li"
+   },
+   {
+    "given": "Xinzheng V.",
+    "family": "Guo"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Clinical Cancer Research",
+  "date": "2021-01-15",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": null,
+  "type": "journal",
+  "url": "https://doi.org/10.1158/1078-0432.ccr-20-1610",
+  "year": 2021
+ },
+ {
+  "doi": "10.1158/1078-0432.ccr-19-3372",
+  "title": "T-Cell Infiltration and Adaptive Treg Resistance in Response to Androgen Deprivation With or Without Vaccination in Localized Prostate Cancer",
+  "authors": [
+   {
+    "given": "Aleksandar Z.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Matthew C.",
+    "family": "Dallos"
+   },
+   {
+    "given": "Marianna L.",
+    "family": "Zahurak"
+   },
+   {
+    "given": "Alan W.",
+    "family": "Partin"
+   },
+   {
+    "given": "Edward M.",
+    "family": "Schaeffer"
+   },
+   {
+    "given": "Ashley E.",
+    "family": "Ross"
+   },
+   {
+    "given": "Mohamad E.",
+    "family": "Allaf"
+   },
+   {
+    "given": "Thomas R.",
+    "family": "Nirschl"
+   },
+   {
+    "given": "David",
+    "family": "Liu"
+   },
+   {
+    "given": "Carolyn G.",
+    "family": "Chapman"
+   },
+   {
+    "given": "Tanya",
+    "family": "O'Neal"
+   },
+   {
+    "given": "Haiyi",
+    "family": "Cao"
+   },
+   {
+    "given": "Jennifer N.",
+    "family": "Durham"
+   },
+   {
+    "given": "Gunes",
+    "family": "Guner"
+   },
+   {
+    "given": "Javier A.",
+    "family": "Baena-Del Valle"
+   },
+   {
+    "given": "Onur",
+    "family": "Ertunc"
+   },
+   {
+    "given": "Angelo M.",
+    "family": "De Marzo"
+   },
+   {
+    "given": "Emmanuel S.",
+    "family": "Antonarakis"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Clinical Cancer Research",
+  "date": "2020-07-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1158/1078-0432.ccr-19-3372",
+  "year": 2020
+ },
+ {
+  "doi": "10.1111/ajt.15592",
+  "title": "Deletion of donor-reactive T cell clones after human liver transplant",
+  "authors": [
+   {
+    "given": "Thomas M.",
+    "family": "Savage"
+   },
+   {
+    "given": "Brittany A.",
+    "family": "Shonts"
+   },
+   {
+    "given": "Saiping",
+    "family": "Lau"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Harlan",
+    "family": "Robins"
+   },
+   {
+    "given": "Abraham",
+    "family": "Shaked"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "American Journal of Transplantation",
+  "date": "2020-02-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1111/ajt.15592",
+  "year": 2020
+ },
+ {
+  "doi": "10.1111/ajt.15533",
+  "title": "Siplizumab selectively depletes effector memory T cells and promotes a relative expansion of alloreactive regulatory T cells in vitro",
+  "authors": [
+   {
+    "given": "Manuel A.",
+    "family": "Podestà"
+   },
+   {
+    "given": "Christian",
+    "family": "Binder"
+   },
+   {
+    "given": "Felix",
+    "family": "Sellberg"
+   },
+   {
+    "given": "Susan",
+    "family": "DeWolf"
+   },
+   {
+    "given": "Brittany",
+    "family": "Shonts"
+   },
+   {
+    "given": "Siu-Hong",
+    "family": "Ho"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Elizabeth",
+    "family": "Waffarn"
+   },
+   {
+    "given": "Nichole",
+    "family": "Danzl"
+   },
+   {
+    "given": "David",
+    "family": "Berglund"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "American Journal of Transplantation",
+  "date": "2020-01-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1111/ajt.15533",
+  "year": 2020
+ },
+ {
+  "doi": "10.1186/s40425-019-0758-y",
+  "title": "Immunogenicity of prostate cancer is augmented by BET bromodomain inhibition",
+  "authors": [
+   {
+    "given": "Wendy",
+    "family": "Mao"
+   },
+   {
+    "given": "Ali",
+    "family": "Ghasemzadeh"
+   },
+   {
+    "given": "Zachary T.",
+    "family": "Freeman"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Matthew G.",
+    "family": "Chaimowitz"
+   },
+   {
+    "given": "Thomas R.",
+    "family": "Nirschl"
+   },
+   {
+    "given": "Emily",
+    "family": "McKiernan"
+   },
+   {
+    "given": "Srinivasan",
+    "family": "Yegnasubramanian"
+   },
+   {
+    "given": "Charles G.",
+    "family": "Drake"
+   }
+  ],
+  "venue": "Journal for ImmunoTherapy of Cancer",
+  "date": "2019-10-25",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1186/s40425-019-0758-y",
+  "year": 2019
+ },
+ {
+  "doi": "10.1172/jci124358",
+  "title": "Cross-reactive public TCR sequences undergo positive selection in the human thymic repertoire",
+  "authors": [
+   {
+    "given": "Mohsen",
+    "family": "Khosravi-Maharlooei"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Aditya",
+    "family": "Misra"
+   },
+   {
+    "given": "Keshav",
+    "family": "Motwani"
+   },
+   {
+    "given": "Markus",
+    "family": "Holzl"
+   },
+   {
+    "given": "Howard R.",
+    "family": "Seay"
+   },
+   {
+    "given": "Susan",
+    "family": "DeWolf"
+   },
+   {
+    "given": "Grace",
+    "family": "Nauman"
+   },
+   {
+    "given": "Nichole",
+    "family": "Danzl"
+   },
+   {
+    "given": "Haowei",
+    "family": "Li"
+   },
+   {
+    "given": "Siu-hong",
+    "family": "Ho"
+   },
+   {
+    "given": "Robert",
+    "family": "Winchester"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Todd M.",
+    "family": "Brusko"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "Journal of Clinical Investigation",
+  "date": "2019-05-13",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1172/jci124358",
+  "year": 2019
+ },
+ {
+  "doi": "10.1016/j.stem.2018.11.007",
+  "title": "Human Intestinal Allografts Contain Functional Hematopoietic Stem and Progenitor Cells that Are Maintained by a Circulating Pool",
+  "authors": [
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   },
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Mercedes",
+    "family": "Martinez"
+   },
+   {
+    "given": "Brittany",
+    "family": "Shonts"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Hui",
+    "family": "Wang"
+   },
+   {
+    "given": "Sai-ping",
+    "family": "Lau"
+   },
+   {
+    "given": "Amy",
+    "family": "Xia"
+   },
+   {
+    "given": "Elizabeth E.",
+    "family": "Waffarn"
+   },
+   {
+    "given": "Kristjana",
+    "family": "Frangaj"
+   },
+   {
+    "given": "Thomas M.",
+    "family": "Savage"
+   },
+   {
+    "given": "Michael T.",
+    "family": "Simpson"
+   },
+   {
+    "given": "Suxiao",
+    "family": "Yang"
+   },
+   {
+    "given": "Xinzheng V.",
+    "family": "Guo"
+   },
+   {
+    "given": "Michelle",
+    "family": "Miron"
+   },
+   {
+    "given": "Takashi",
+    "family": "Senda"
+   },
+   {
+    "given": "Kortney",
+    "family": "Rogers"
+   },
+   {
+    "given": "Adeeb",
+    "family": "Rahman"
+   },
+   {
+    "given": "Siu-hong",
+    "family": "Ho"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Adam",
+    "family": "Griesemer"
+   },
+   {
+    "given": "Donna L.",
+    "family": "Farber"
+   },
+   {
+    "given": "Tomoaki",
+    "family": "Kato"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "Cell Stem Cell",
+  "date": "2019-02-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1016/j.stem.2018.11.007",
+  "year": 2019
+ },
+ {
+  "doi": "10.1172/jci.insight.124086",
+  "title": "Early expansion of donor-specific Tregs in tolerant kidney transplant recipients",
+  "authors": [
+   {
+    "given": "Thomas M.",
+    "family": "Savage"
+   },
+   {
+    "given": "Brittany A.",
+    "family": "Shonts"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Susan",
+    "family": "Dewolf"
+   },
+   {
+    "given": "Saiping",
+    "family": "Lau"
+   },
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Michael T.",
+    "family": "Simpson"
+   },
+   {
+    "given": "Erik",
+    "family": "Berglund"
+   },
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   },
+   {
+    "given": "Suxiao",
+    "family": "Yang"
+   },
+   {
+    "given": "Siu-Hong",
+    "family": "Ho"
+   },
+   {
+    "given": "Qizhi",
+    "family": "Tang"
+   },
+   {
+    "given": "Laurence A.",
+    "family": "Turka"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "JCI Insight",
+  "date": "2018-11-15",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1172/jci.insight.124086",
+  "year": 2018
+ },
+ {
+  "doi": "10.1172/jci.insight.121256",
+  "title": "Quantifying size and diversity of the human T cell alloresponse",
+  "authors": [
+   {
+    "given": "Susan",
+    "family": "DeWolf"
+   },
+   {
+    "given": "Boris",
+    "family": "Grinshpun"
+   },
+   {
+    "given": "Thomas",
+    "family": "Savage"
+   },
+   {
+    "given": "Sai Ping",
+    "family": "Lau"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Brittany",
+    "family": "Shonts"
+   },
+   {
+    "given": "Suxiao",
+    "family": "Yang"
+   },
+   {
+    "given": "Heather",
+    "family": "Morris"
+   },
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Robert",
+    "family": "Winchester"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   }
+  ],
+  "venue": "JCI Insight",
+  "date": "2018-08-09",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1172/jci.insight.121256",
+  "year": 2018
+ },
+ {
+  "doi": "10.1111/ajt.14251",
+  "title": "Origin of Enriched Regulatory T Cells in Patients Receiving Combined Kidney–Bone Marrow Transplantation to Induce Transplantation Tolerance",
+  "authors": [
+   {
+    "given": "B.",
+    "family": "Sprangers"
+   },
+   {
+    "given": "S.",
+    "family": "DeWolf"
+   },
+   {
+    "given": "T.M.",
+    "family": "Savage"
+   },
+   {
+    "given": "T.",
+    "family": "Morokata"
+   },
+   {
+    "given": "A.",
+    "family": "Obradovic"
+   },
+   {
+    "given": "S.A.",
+    "family": "LoCascio"
+   },
+   {
+    "given": "B.",
+    "family": "Shonts"
+   },
+   {
+    "given": "J.",
+    "family": "Zuber"
+   },
+   {
+    "given": "S.P.",
+    "family": "Lau"
+   },
+   {
+    "given": "R.",
+    "family": "Shah"
+   },
+   {
+    "given": "H.",
+    "family": "Morris"
+   },
+   {
+    "given": "V.",
+    "family": "Steshenko"
+   },
+   {
+    "given": "E.",
+    "family": "Zorn"
+   },
+   {
+    "given": "F.I.",
+    "family": "Preffer"
+   },
+   {
+    "given": "S.",
+    "family": "Olek"
+   },
+   {
+    "given": "D.M.",
+    "family": "Dombkowski"
+   },
+   {
+    "given": "L.A.",
+    "family": "Turka"
+   },
+   {
+    "given": "R.",
+    "family": "Colvin"
+   },
+   {
+    "given": "R.",
+    "family": "Winchester"
+   },
+   {
+    "given": "T.",
+    "family": "Kawai"
+   },
+   {
+    "given": "M.",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "American Journal of Transplantation",
+  "date": "2017-08-01",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1111/ajt.14251",
+  "year": 2017
+ },
+ {
+  "doi": "10.1126/sciimmunol.aah3732",
+  "title": "Bidirectional intragraft alloreactivity drives the repopulation of human intestinal allografts and correlates with clinical outcome",
+  "authors": [
+   {
+    "given": "Julien",
+    "family": "Zuber"
+   },
+   {
+    "given": "Brittany",
+    "family": "Shonts"
+   },
+   {
+    "given": "Sai-Ping",
+    "family": "Lau"
+   },
+   {
+    "given": "Aleksandar",
+    "family": "Obradovic"
+   },
+   {
+    "given": "Jianing",
+    "family": "Fu"
+   },
+   {
+    "given": "Suxiao",
+    "family": "Yang"
+   },
+   {
+    "given": "Marion",
+    "family": "Lambert"
+   },
+   {
+    "given": "Shana",
+    "family": "Coley"
+   },
+   {
+    "given": "Joshua",
+    "family": "Weiner"
+   },
+   {
+    "given": "Joseph",
+    "family": "Thome"
+   },
+   {
+    "given": "Susan",
+    "family": "DeWolf"
+   },
+   {
+    "given": "Donna L.",
+    "family": "Farber"
+   },
+   {
+    "given": "Yufeng",
+    "family": "Shen"
+   },
+   {
+    "given": "Sophie",
+    "family": "Caillat-Zucman"
+   },
+   {
+    "given": "Govind",
+    "family": "Bhagat"
+   },
+   {
+    "given": "Adam",
+    "family": "Griesemer"
+   },
+   {
+    "given": "Mercedes",
+    "family": "Martinez"
+   },
+   {
+    "given": "Tomoaki",
+    "family": "Kato"
+   },
+   {
+    "given": "Megan",
+    "family": "Sykes"
+   }
+  ],
+  "venue": "Science Immunology",
+  "date": "2016-10-21",
+  "crossref_type": "journal-article",
+  "preprint_of": [],
+  "orcid_type": "journal-article",
+  "type": "journal",
+  "url": "https://doi.org/10.1126/sciimmunol.aah3732",
+  "year": 2016
+ }
+]

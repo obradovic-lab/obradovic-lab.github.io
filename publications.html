@@ -1,0 +1,36 @@
+---
+title: Publications
+permalink: /publications/
+description: Publications from the Obradovic Lab at Columbia University, updated automatically from ORCID.
+scripts:
+  - /assets/js/publications.js
+---
+{%- assign pubs = site.data.publications %}
+{%- assign journal = pubs | where: "type", "journal" %}
+{%- assign preprints = pubs | where: "type", "preprint" %}
+{%- assign abstracts = pubs | where: "type", "abstract" %}
+
+<div class="pub-tools" data-pub-tools hidden>
+  <label class="visually-hidden" for="pub-search">Search publications</label>
+  <input type="search" id="pub-search" placeholder="Search titles, authors, journals" autocomplete="off">
+  <div class="chips" role="group" aria-label="Show">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>{{ pubs.size }}</span></button>
+    <button type="button" class="chip" data-filter="journal" aria-pressed="false">Journal articles <span>{{ journal.size }}</span></button>
+    <button type="button" class="chip" data-filter="preprint" aria-pressed="false">Preprints <span>{{ preprints.size }}</span></button>
+    <button type="button" class="chip" data-filter="abstract" aria-pressed="false">Conference abstracts <span>{{ abstracts.size }}</span></button>
+  </div>
+</div>
+<p class="pub-count" id="pub-count" aria-live="polite">{{ pubs.size }} publications. Lab members are shown in bold.</p>
+
+{%- assign years = pubs | group_by: "year" %}
+{%- for year in years %}
+<section class="section year" data-year>
+  <h2 class="section-label">{{ year.name }}</h2>
+  <ol class="pubs">
+    {%- for pub in year.items %}
+    {% include publication.html pub=pub %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+<p class="empty" id="pub-empty" hidden>No publications match. <button type="button" class="linklike" data-reset>Show all</button></p>

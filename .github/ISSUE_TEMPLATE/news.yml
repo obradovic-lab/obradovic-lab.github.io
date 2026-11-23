@@ -1,0 +1,32 @@
+name: News item
+description: Post a short news item on the website's home page.
+title: "News: "
+labels: ["news"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and press **Submit new issue**. The item appears on the home page within a few minutes and this issue closes itself.
+        New papers are posted automatically, so there is no need to add those here.
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When it happened, as YYYY-MM-DD.
+      placeholder: "2026-11-20"
+    validations:
+      required: true
+  - type: textarea
+    id: news
+    attributes:
+      label: News
+      description: One or two sentences. Markdown links like [text](https://...) work.
+      placeholder: "Erin White presented our work on tumor-immune interactions at the Columbia Cancer Research Symposium."
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (optional)
+      description: A page with more details. It is added as "Read more".
+      placeholder: "https://"

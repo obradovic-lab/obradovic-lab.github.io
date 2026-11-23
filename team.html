@@ -1,0 +1,57 @@
+---
+title: Team
+permalink: /team/
+description: Members and alumni of the Obradovic Lab at Columbia University.
+---
+{%- assign people = site.members | sort: "order" %}
+{%- assign pi = people | where: "role", "pi" | where: "status", "current" %}
+{%- assign members = people | where: "role", "member" | where: "status", "current" %}
+{%- assign alumni = people | where: "status", "alumni" %}
+
+<section class="section" aria-labelledby="pi-heading">
+  <h2 class="section-label" id="pi-heading">Principal investigator</h2>
+  <div>
+    {%- for p in pi %}
+    <a class="pi-card" href="{{ p.url | relative_url }}">
+      <img src="{{ p.photo | relative_url }}" alt="" width="480" height="600">
+      <span>
+        <span class="person-name">{{ p.name }}{% if p.degrees %}, {{ p.degrees }}{% endif %}</span>
+        <span class="person-role">{{ p.position | default: p.title }}</span>
+      </span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- if members.size > 0 %}
+<section class="section" aria-labelledby="members-heading">
+  <h2 class="section-label" id="members-heading">Members</h2>
+  <ul class="people">
+    {%- for p in members %}
+    <li>
+      <a class="person" href="{{ p.url | relative_url }}">
+        <img src="{{ p.photo | relative_url }}" alt="" width="480" height="600" loading="lazy">
+        <span class="person-name">{{ p.name }}</span>
+        <span class="person-role">{{ p.title }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if alumni.size > 0 %}
+<section class="section" aria-labelledby="alumni-heading">
+  <h2 class="section-label" id="alumni-heading">Alumni</h2>
+  <ul class="alumni">
+    {%- for p in alumni %}
+    <li>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}<span>{{ p.name }}</span>{% endif %}<span class="alumni-now">{{ p.now }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="join-heading">
+  <h2 class="section-label" id="join-heading">Join</h2>
+  <p>Our team is expanding! Please email <a href="mailto:{{ site.email }}">{{ site.email }}</a> for opportunities to join.</p>
+</section>

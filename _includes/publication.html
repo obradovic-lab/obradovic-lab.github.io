@@ -1,0 +1,9 @@
+{%- assign pub = include.pub -%}
+{%- capture type_label -%}{% if pub.type == "preprint" %}Preprint{% elsif pub.type == "abstract" %}Conference abstract{% endif %}{%- endcapture -%}
+<li class="pub" data-type="{{ pub.type }}" data-search="{{ pub.title | append: ' ' | append: pub.venue | append: ' ' | append: pub.year | downcase | escape }}{% for a in pub.authors %} {{ a.given | downcase | escape }} {{ a.family | downcase | escape }}{% endfor %}">
+  <a class="pub-title" href="{{ pub.url }}">{{ pub.title | escape }}</a>
+  {%- if pub.authors.size > 0 %}
+  <p class="pub-authors">{{ pub.authors | format_authors }}</p>
+  {%- endif %}
+  <p class="pub-meta"><span class="pub-venue">{{ pub.venue | escape }}</span>{% if type_label != "" %} · {{ type_label }}{% endif %} · <time datetime="{{ pub.date }}">{% if include.full_date %}{{ pub.date | date: "%b %Y" }}{% else %}{{ pub.year }}{% endif %}</time></p>
+</li>

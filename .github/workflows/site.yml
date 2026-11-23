@@ -1,0 +1,173 @@
+name: Build and deploy site
+
+# What runs when:
+#   every night            sync publications from ORCID, then build and deploy
+#   "Run workflow" button  same as nightly (optionally re-fetching every paper)
+#   news issue opened      turn the issue into a news item, then build and deploy
+#                          (reopening the issue retries after fixing the text)
+#   push                   build and check; deploy only from the default branch
+#   pull request           build and check only
+#
+# Everything is in one workflow on purpose: commits pushed by a workflow do not
+# start other workflows, so the sync and news jobs hand over to the build here.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"   # 06:17 UTC daily
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Re-fetch all paper details from Crossref"
+        type: boolean
+        default: false
+  issues:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync-publications:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Run tests
+        run: python -m unittest discover tests
+      - name: Update publications from ORCID and Crossref
+        run: python scripts/update_publications.py ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/publications.json _news
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update publications from ORCID"
+            git push
+          fi
+
+  add-news:
+    # Only people with write access to the repository can post news.
+    if: >-
+      github.event_name == 'issues' &&
+      contains(github.event.issue.labels.*.name, 'news') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Create news item
+        id: news
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if python scripts/news_from_issue.py > created.txt 2> error.txt; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Report a problem with the form
+        if: steps.news.outputs.ok == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          { echo "This news item could not be posted:"; echo; cat error.txt; echo; echo "Edit the issue text, then close and reopen the issue to try again."; } > comment.md
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          exit 1
+      - name: Commit news item and close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _news
+          git commit -m "Add news item from #$NUMBER"
+          git push
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --comment "Posted. The website will show it in a few minutes. To change or remove it, edit or delete \`$(cat created.txt)\`."
+
+  build:
+    needs: [sync-publications, add-news]
+    if: >-
+      always() &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      (github.event_name != 'issues' || needs.add-news.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # For runs that just pushed a commit, build the branch tip rather than the triggering commit.
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: pip install -r scripts/requirements.txt && python -m unittest discover tests
+      - name: Configure GitHub Pages
+        id: pages
+        if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Build
+        env:
+          JEKYLL_ENV: production
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          config=_config.yml
+          if [ -n "$ORIGIN" ]; then
+            printf 'url: "%s"\n' "$ORIGIN" > _deploy.yml
+            config=_config.yml,_deploy.yml
+          fi
+          bundle exec jekyll build --config "$config" --baseurl "$BASE_PATH"
+      - name: Check links and images
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          args=(--disable-external --no-enforce-https)
+          if [ -n "$BASE_PATH" ]; then args+=(--swap-urls "^${BASE_PATH}:"); fi
+          bundle exec htmlproofer _site "${args[@]}"
+      - name: Upload site
+        if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    if: needs.build.result == 'success' && github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

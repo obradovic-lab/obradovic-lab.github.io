@@ -1,0 +1,14 @@
+# Corrections for individual papers, keyed by DOI. Applied every time the
+# publication list is rebuilt. Available keys:
+#
+#   hide: true                     # leave the paper off the site
+#   type: journal | preprint | abstract
+#   title / venue / date (YYYY-MM-DD)
+#
+# Example:
+#   "10.1101/2022.02.22.481404":
+#     hide: true
+#
+# After changing a title, venue or date here, run the "Build and deploy site"
+# workflow once with "Re-fetch all paper details" ticked.
+{}

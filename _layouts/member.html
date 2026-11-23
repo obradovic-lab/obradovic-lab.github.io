@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- assign m = page -%}
+{%- assign links = m.links -%}
+<nav class="crumb" aria-label="Breadcrumb"><a href="{{ '/team/' | relative_url }}">Team</a> <span aria-hidden="true">/</span> {{ m.name }}</nav>
+
+<article class="profile">
+  <img class="portrait" src="{{ m.photo | relative_url }}" alt="Portrait of {{ m.name }}" width="480" height="600">
+  <div class="profile-text">
+    <h1>{{ m.name }}{% if m.degrees %}, {{ m.degrees }}{% endif %}</h1>
+    <p class="profile-title">{{ m.title }}{% if m.position %}<br>{{ m.position }}{% endif %}</p>
+    {%- assign bio = content | strip %}
+    {%- if bio != "" %}
+    <div class="bio">{{ content }}</div>
+    {%- endif %}
+    {%- if links %}
+    <ul class="profile-links">
+      {%- if links.website %}<li><a href="{{ links.website }}">Website</a></li>{% endif %}
+      {%- if links.linkedin %}<li><a href="{{ links.linkedin }}">LinkedIn</a></li>{% endif %}
+      {%- if links.orcid %}<li><a href="https://orcid.org/{{ links.orcid }}">ORCID</a></li>{% endif %}
+      {%- if links.scholar %}<li><a href="https://scholar.google.com/citations?user={{ links.scholar }}">Google Scholar</a></li>{% endif %}
+      {%- if links.github %}<li><a href="https://github.com/{{ links.github }}">GitHub</a></li>{% endif %}
+      {%- if links.email %}<li><a href="mailto:{{ links.email }}">{{ links.email }}</a></li>{% endif %}
+    </ul>
+    {%- endif %}
+  </div>
+</article>
+
+{%- assign pubs = site.data.publications | member_publications: m %}
+{%- if m.role == "pi" %}
+  {%- assign pubs = pubs | where: "type", "journal" %}
+  {%- assign heading = "Recent publications" %}
+  {%- assign limit = 6 %}
+{%- else %}
+  {%- assign heading = "Publications" %}
+  {%- assign limit = 100 %}
+{%- endif %}
+{%- if pubs.size > 0 %}
+<section class="section" aria-labelledby="pubs">
+  <h2 class="section-label" id="pubs">{{ heading }}</h2>
+  <div>
+    <ol class="pubs">
+      {%- for pub in pubs limit: limit %}
+      {% include publication.html pub=pub %}
+      {%- endfor %}
+    </ol>
+    {%- if pubs.size > limit or m.role == "pi" %}
+    <p><a class="more" href="{{ '/publications/' | relative_url }}">All publications →</a></p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
