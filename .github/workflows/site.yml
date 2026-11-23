@@ -111,6 +111,8 @@ jobs:
 
   build:
     needs: [sync-publications, add-news]
+    outputs:
+      deployable: ${{ steps.pages.outcome == 'success' }}
     if: >-
       always() &&
       !contains(needs.*.result, 'failure') &&
@@ -134,7 +136,13 @@ jobs:
       - name: Configure GitHub Pages
         id: pages
         if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
+        # Fails until Pages is turned on (Settings -> Pages -> Source: GitHub Actions).
+        # The site is still built and checked; only publishing is skipped.
+        continue-on-error: true
         uses: actions/configure-pages@v5
+      - name: Note that publishing is off
+        if: steps.pages.outcome == 'failure'
+        run: echo "::warning::GitHub Pages is not enabled for this repository, so the site was built and checked but not published. Turn it on under Settings -> Pages -> Source -> GitHub Actions.
       - name: Build
         env:
           JEKYLL_ENV: production
@@ -160,7 +168,7 @@ jobs:
 
   deploy:
     needs: build
-    if: needs.build.result == 'success' && github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
+    if: needs.build.result == 'success' && needs.build.outputs.deployable == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
