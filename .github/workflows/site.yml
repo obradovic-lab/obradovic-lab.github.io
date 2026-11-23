@@ -171,7 +171,9 @@ jobs:
 
   deploy:
     needs: build
-    if: needs.build.result == 'success' && needs.build.outputs.deployable == 'true'
+    # always() is needed because the sync and news jobs earlier in the chain are usually
+    # skipped, and GitHub would otherwise skip this job too.
+    if: always() && needs.build.result == 'success' && needs.build.outputs.deployable == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
