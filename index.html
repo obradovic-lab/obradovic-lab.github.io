@@ -8,17 +8,11 @@ layout: default
   <p class="lead">The Obradovic Lab focuses on development of novel approaches for analysis of transcriptional, TCR-Seq, and spatial data, at the bulk and single-cell level. We apply these tools across clinical trial data toward an improved understanding of the immunological mechanisms of resistance to checkpoint inhibitors, with an aim to infer and prioritize synergistic combination-therapies.</p>
 </section>
 
-{%- assign news = site.news | sort: "date" | reverse %}
-{%- capture base_href %}href="{{ site.baseurl }}/{% endcapture %}
 <section class="block" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
-  <ul class="news">
-    {%- for item in news limit: 6 %}
-    <li>
-      <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
-      <div>{{ item.content | markdownify | replace: 'href="/', base_href | remove: '<p>' | remove: '</p>' | strip }}</div>
-    </li>
-    {%- endfor %}
-  </ul>
-  <p><a class="more" href="{{ '/publications/' | relative_url }}">All publications →</a></p>
+  {% include news-list.html limit=6 %}
+  <p class="more-links">
+    {%- if site.news.size > 6 %}<a class="more" href="{{ '/news/' | relative_url }}">All news →</a>{% endif %}
+    <a class="more" href="{{ '/publications/' | relative_url }}">All publications →</a>
+  </p>
 </section>

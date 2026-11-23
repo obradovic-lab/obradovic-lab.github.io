@@ -20,7 +20,7 @@ links:
   orcid: 0000-0002-8009-0186
   scholar: kmR1_Z8AAAAJ
   github: aleksobrad
-  linkedin:
+  linkedin: https://www.linkedin.com/in/aleksandar-obradovic-6510ab121/
   website:
 ---
 Aleksandar Obradovic received his MD/PhD from Columbia University in 2023, graduating in the Department of Systems Biology under the joint mentorship of Dr. Andrea Califano and Dr. Charles Drake. Dr. Obradovic is currently an associate research scientist in the Columbia Department of Medicine, Division of Experimental Therapeutics, and a Fellow in the Division of Hematology/Oncology at NewYork-Presbyterian Hospital.

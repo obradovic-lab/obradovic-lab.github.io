@@ -22,6 +22,19 @@ All of these can be done in the GitHub web editor. Each saved change republishes
 **Post news.** Use the *News item* issue form (Issues → New issue → News item). Only people with write access to this repository can post. If the form is filled in wrong, the issue gets a comment explaining what to fix; edit the issue, then close and reopen it.
 To edit or remove a news item later, edit or delete its file in `_news/`.
 
+**Write a longer article.** For a story that deserves its own page (an award, a competition result, a big paper), add a file to `_articles/`, for example `_articles/award-2027.md`:
+
+```markdown
+---
+title: The headline
+date: 2027-03-02
+summary: One sentence shown under the headline.
+---
+The story, in Markdown. Link to people with [Name](/team/their-file-name/).
+```
+
+It is published at `/news/award-2027/`. Then post a short news item that links to it, for example `... [Read the story](/news/award-2027/)`.
+
 **Add a lab member.** Copy a file in `_members/` (for example `erin-white.md`) to `_members/firstname-lastname.md` and change the details. Put their photo in `assets/images/team/` (portrait, 4:5, about 480×600). The file name becomes their page address: `/team/firstname-lastname/`.
 
 ```yaml
@@ -85,6 +98,7 @@ bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --c
 | `index.html`, `publications.html`, `team.html`, `contact.html` | The four pages |
 | `_members/` | One file per person (current and alumni) |
 | `_news/` | One file per news item |
+| `_articles/` | Longer stories, each with its own page under `/news/` |
 | `_data/publications.json` | Generated nightly. Do not edit by hand; use the overrides file |
 | `_data/publication_overrides.yml` | Manual fixes for individual papers |
 | `_plugins/lab.rb` | Bolding lab members, shortening long author lists, alumni handling |

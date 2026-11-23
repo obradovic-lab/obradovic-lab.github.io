@@ -1,0 +1,15 @@
+{%- comment -%}
+  News items, newest first. Pass limit=N to show only the latest N.
+  Links in news text that start with "/" are pointed at this site's base path.
+{%- endcomment -%}
+{%- assign news = site.news | sort: "date" | reverse %}
+{%- assign limit = include.limit | default: news.size %}
+{%- capture base_href %}href="{{ site.baseurl }}/{% endcapture %}
+<ul class="news">
+  {%- for item in news limit: limit %}
+  <li>
+    <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
+    <div>{{ item.content | markdownify | replace: 'href="/', base_href | remove: '<p>' | remove: '</p>' | strip }}</div>
+  </li>
+  {%- endfor %}
+</ul>
