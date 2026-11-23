@@ -39,8 +39,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
@@ -71,8 +71,8 @@ jobs:
       contents: write
       issues: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
@@ -120,7 +120,7 @@ jobs:
       (github.event_name != 'issues' || needs.add-news.result == 'success')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # For runs that just pushed a commit, build the branch tip rather than the triggering commit.
           ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref }}
@@ -128,7 +128,7 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Run tests
@@ -159,7 +159,7 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          args=(--disable-external --no-enforce-https)
+          args=(--disable-external --no-enforce-https --check-internal-hash)
           if [ -n "$BASE_PATH" ]; then args+=(--swap-urls "^${BASE_PATH}:"); fi
           bundle exec htmlproofer _site "${args[@]}"
       - name: Upload site

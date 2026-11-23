@@ -75,7 +75,7 @@ bundle exec jekyll serve            # http://localhost:4000
 pip install -r scripts/requirements.txt
 python -m unittest discover tests   # tests for the publication and news scripts
 python scripts/update_publications.py   # refresh _data/publications.json now
-bundle exec jekyll build && bundle exec htmlproofer _site --disable-external
+bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --check-internal-hash
 ```
 
 ## Layout
