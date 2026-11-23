@@ -76,16 +76,10 @@ collections:
     permalink: /team/:name/
   news:
     output: false
-  # Longer stories that a news item links to. Each gets a page at /news/<file-name>/.
-  articles:
-    output: true
-    permalink: /news/:name/
 
 defaults:
   - scope: { path: "", type: members }
     values: { layout: member }
-  - scope: { path: "", type: articles }
-    values: { layout: article }
   - scope: { path: "" }
     values: { layout: page }
 

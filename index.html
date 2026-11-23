@@ -11,8 +11,5 @@ layout: default
 <section class="block" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
   {% include news-list.html limit=6 %}
-  <p class="more-links">
-    {%- if site.news.size > 6 %}<a class="more" href="{{ '/news/' | relative_url }}">All news →</a>{% endif %}
-    <a class="more" href="{{ '/publications/' | relative_url }}">All publications →</a>
-  </p>
+  <p><a class="more" href="{{ '/news/' | relative_url }}">All news →</a></p>
 </section>
