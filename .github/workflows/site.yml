@@ -142,7 +142,7 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Note that publishing is off
         if: steps.pages.outcome == 'failure'
-        run: echo "::warning::GitHub Pages is not enabled for this repository, so the site was built and checked but not published. Turn it on under Settings -> Pages -> Source -> GitHub Actions.
+        run: echo "::warning::GitHub Pages is not enabled for this repository, so the site was built and checked but not published. Turn it on under Settings -> Pages -> Source -> GitHub Actions."
       - name: Build
         env:
           JEKYLL_ENV: production
