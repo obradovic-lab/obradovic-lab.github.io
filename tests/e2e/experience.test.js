@@ -15,7 +15,13 @@ let server, browser;
 before(async () => {
   server = await serve(SITE_DIR, process.env.BASE_PATH || '');
   browser = await chromium.launch({ args: WEBGL_ARGS });
-});
+  // Test machines have no GPU, and the first software-rendered WebGL start-up can take a long
+  // time (shader compilation). Do it once here so that the individual tests are not timing it.
+  const page = await browser.newPage();
+  await page.goto(server.url);
+  await page.waitForSelector('#experience.is-ready', { timeout: 180000 });
+  await page.close();
+}, { timeout: 240000 });
 after(async () => {
   await browser.close();
   await server.close();
@@ -40,7 +46,7 @@ const waitForLevel = (page, name) => page.waitForFunction((n) => {
 // Markers drift with the camera, so they are clicked by event rather than by position.
 const selectMarker = (page, label) => page.locator('.xp-mark', { hasText: label }).first().dispatchEvent('click');
 const cardTitle = (page) => page.locator('.xp-card h2').textContent();
-const ready = (page) => page.waitForSelector('#experience.is-ready', { timeout: 30000 });
+const ready = (page) => page.waitForSelector('#experience.is-ready', { timeout: 60000 });
 
 test('home page shows the lab name and starts the experience without errors', async () => {
   const { page, problems } = await openHome();
