@@ -24,9 +24,16 @@
       </nav>
     </div>
   </header>
+  {%- if page.experience %}
+  {% include experience.html %}
+  {%- endif %}
   <main id="main" class="wrap">
     {{ content }}
   </main>
+  {%- if page.experience %}
+  <script src="{{ '/assets/vendor/three-0.128.0.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/experience.js' | relative_url }}" defer></script>
+  {%- endif %}
   {%- if page.scripts %}
   {%- for script in page.scripts %}
   <script src="{{ script | relative_url }}" defer></script>

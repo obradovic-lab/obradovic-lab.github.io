@@ -98,6 +98,8 @@ exclude:
   - tests/
   - vendor/
   - node_modules/
+  - package.json
+  - package-lock.json
   - .github/
   - .jekyll-cache/
   - _deploy.yml

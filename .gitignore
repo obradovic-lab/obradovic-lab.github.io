@@ -2,8 +2,9 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 .sass-cache/
-vendor/
+/vendor/
 .bundle/
 __pycache__/
 *.pyc
 _deploy.yml
+node_modules/

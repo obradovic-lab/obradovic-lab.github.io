@@ -58,6 +58,26 @@ Alumni are listed by name on the Team page. Their name links to `link`, and they
 
 **Fixing a paper.** Add an entry to `_data/publication_overrides.yml`, keyed by DOI, to hide a paper or correct its type, title, venue or date. If a paper is missing from ORCID, add its DOI under `publications.extra_dois` in `_config.yml`. Then run the workflow by hand (Actions → Build and deploy site → Run workflow), ticking *Re-fetch all paper details* if you changed a title, venue or date.
 
+## The home page experience
+
+The home page opens with an explorable 3D illustration of a tumor: the tissue, the same cells in expression space, and three routes deeper (a regulatory T cell's regulatory network, the synapse between a CD8⁺ T cell and a tumor cell, and a macrophage's neighbors). It is drawn entirely in code. No patient data is involved.
+
+| To change | Edit |
+|---|---|
+| The wording in the panels | `COPY` near the top of `assets/js/experience.js`. Every scientific statement is there, with its citation. |
+| Cell types, their colors, sizes and counts | `TYPES` and the `place(...)` calls in the same file |
+| Layout and styling of the overlays | The "Experience" section of `assets/css/main.scss` |
+| The lab name and subtitle over the scene | `_includes/experience.html` |
+
+Visitors without WebGL, and everyone until the script has loaded, see a still image instead (`assets/images/experience-poster.jpg`). After changing how the opening view looks, regenerate it:
+
+```sh
+npm ci && npx playwright install chromium   # first time only
+bundle exec jekyll build && npm run poster
+```
+
+The experience respects the "reduce motion" system setting (no idle camera drift, instant transitions), pauses when off screen or in a background tab, and lowers its resolution on devices that cannot keep up. Browser tests in `tests/e2e/` walk through every route, the phone layout and the no-WebGL fallback; they run on every push.
+
 ## Setup (once)
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
@@ -75,6 +95,9 @@ bundle exec jekyll serve            # http://localhost:4000
 pip install -r scripts/requirements.txt
 python -m unittest discover tests   # tests for the publication and news scripts
 python scripts/update_publications.py   # refresh _data/publications.json now
+
+npm ci && npx playwright install chromium
+bundle exec jekyll build && npm run test:e2e   # browser tests for the home page experience
 bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --check-internal-hash
 ```
 
@@ -90,4 +113,5 @@ bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --c
 | `_plugins/lab.rb` | Bolding lab members, shortening long author lists, alumni handling |
 | `scripts/` | Publication sync and news-form scripts (with tests in `tests/`) |
 | `.github/workflows/site.yml` | Nightly sync, news posting, build checks and deployment |
-| `assets/` | Stylesheet, publication filters, Inter font (OFL), team photos |
+| `assets/` | Stylesheet, publication filters, the home page experience (`js/experience.js`, with three.js in `vendor/`, MIT), Inter font (OFL), team photos |
+| `tests/e2e/`, `package.json` | Browser tests for the experience (Playwright) |

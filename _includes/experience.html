@@ -1,0 +1,32 @@
+{%- comment -%}
+  Home page experience: an explorable, illustrative tumor microenvironment.
+  The poster image is what shows before the script runs, and stays if WebGL is unavailable.
+  Behaviour lives in assets/js/experience.js; styles under "Experience" in assets/css/main.scss.
+{%- endcomment -%}
+<section class="xp" id="experience" data-look="light" data-level="loading" aria-label="Interactive illustration of a tumor microenvironment">
+  <div class="xp-stage">
+    <img class="xp-poster" src="{{ '/assets/images/experience-poster.jpg' | relative_url }}" alt="Illustration of a tumor: a nest of tumor cells, with immune cells gathered at its edge beside fibroblasts and a capillary." width="1600" height="860">
+    <div class="xp-scrim" aria-hidden="true"></div>
+    <div class="xp-title">
+      <p class="affiliation">{{ site.affiliation }}</p>
+      <h1>{{ site.title }}</h1>
+      <p class="subtitle">Systems Biology and Precision Immuno-Oncology</p>
+    </div>
+    <nav class="xp-crumb" aria-label="Where you are" hidden></nav>
+    <div class="xp-tools" hidden>
+      <div class="xp-seg" data-seg="space" role="group" aria-label="Arrange cells by">
+        <button type="button" data-value="0" aria-pressed="true">Tissue</button>
+        <button type="button" data-value="1" aria-pressed="false">Expression space</button>
+      </div>
+      <div class="xp-seg" data-seg="look" role="group" aria-label="Rendering style">
+        <button type="button" data-value="light" aria-pressed="true">Illustration</button>
+        <button type="button" data-value="dark" aria-pressed="false">Fluorescence</button>
+      </div>
+    </div>
+    <div class="xp-layer"></div>
+    <div class="xp-tip" hidden></div>
+    <p class="xp-help" hidden>Drag to look around · Point at a cell · Select a marker</p>
+    <div class="xp-fade" aria-hidden="true"></div>
+  </div>
+  <div class="xp-card" aria-live="polite" hidden></div>
+</section>

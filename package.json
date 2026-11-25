@@ -1,0 +1,12 @@
+{
+  "name": "obradovic-website",
+  "private": true,
+  "description": "Browser tests and tooling for the lab website. The site itself is built with Jekyll.",
+  "scripts": {
+    "test:e2e": "node --test tests/e2e/*.test.js",
+    "poster": "node scripts/make-poster.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

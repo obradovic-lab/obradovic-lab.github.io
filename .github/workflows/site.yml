@@ -5,7 +5,7 @@ name: Build and deploy site
 #   "Run workflow" button  same as nightly (optionally re-fetching every paper)
 #   news issue opened      turn the issue into a news item, then build and deploy
 #                          (reopening the issue retries after fixing the text)
-#   push                   build and check; deploy only from the default branch
+#   push                   build, check and run the browser tests; deploy only from the default branch
 #   pull request           build and check only
 #
 # Everything is in one workflow on purpose: commits pushed by a workflow do not
@@ -165,6 +165,20 @@ jobs:
           args=(--disable-external --no-enforce-https --check-internal-hash)
           if [ -n "$BASE_PATH" ]; then args+=(--swap-urls "^${BASE_PATH}:"); fi
           bundle exec htmlproofer _site "${args[@]}"
+      - name: Set up Node
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Browser tests for the home page experience
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:e2e
       - name: Upload site
         if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
