@@ -22,7 +22,7 @@ All of these can be done in the GitHub web editor. Each saved change republishes
 **Post news.** Use the *News item* issue form (Issues → New issue → News item). Only people with write access to this repository can post. If the form is filled in wrong, the issue gets a comment explaining what to fix; edit the issue, then close and reopen it.
 To edit or remove a news item later, edit or delete its file in `_news/`.
 
-**Add a lab member.** Copy a file in `_members/` (for example `erin-white.md`) to `_members/firstname-lastname.md` and change the details. Put their photo in `assets/images/team/` (portrait, 4:5, about 480×600). The file name becomes their page address: `/team/firstname-lastname/`.
+**Add a lab member.** Copy a file in `_members/` (for example `erin-white.md`) to `_members/firstname-lastname.md` and change the details. Put their photo in `assets/images/team/` (portrait, 4:5, about 480×600); if `photo:` is left empty, their initials are shown instead. The file name becomes their page address: `/team/firstname-lastname/`.
 
 ```yaml
 ---

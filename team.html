@@ -30,7 +30,11 @@ description: Members and alumni of the Obradovic Lab at Columbia University.
     {%- for p in members %}
     <li>
       <a class="person" href="{{ p.url | relative_url }}">
+        {%- if p.photo %}
         <img src="{{ p.photo | relative_url }}" alt="" width="480" height="600" loading="lazy">
+        {%- else %}
+        <span class="no-photo" aria-hidden="true">{{ p.name | split: " " | first | slice: 0 }}{{ p.name | split: " " | last | slice: 0 }}</span>
+        {%- endif %}
         <span class="person-name">{{ p.name }}</span>
         <span class="person-role">{{ p.title }}</span>
       </a>

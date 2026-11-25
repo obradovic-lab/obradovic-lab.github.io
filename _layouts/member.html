@@ -6,7 +6,11 @@ layout: default
 <nav class="crumb" aria-label="Breadcrumb"><a href="{{ '/team/' | relative_url }}">Team</a> <span aria-hidden="true">/</span> {{ m.name }}</nav>
 
 <article class="profile">
+  {%- if m.photo %}
   <img class="portrait" src="{{ m.photo | relative_url }}" alt="Portrait of {{ m.name }}" width="480" height="600">
+  {%- else %}
+  <span class="portrait no-photo" aria-hidden="true">{{ m.name | split: " " | first | slice: 0 }}{{ m.name | split: " " | last | slice: 0 }}</span>
+  {%- endif %}
   <div class="profile-text">
     <h1>{{ m.name }}{% if m.degrees %}, {{ m.degrees }}{% endif %}</h1>
     <p class="profile-title">{{ m.title }}{% if m.position %}<br>{{ m.position }}{% endif %}</p>

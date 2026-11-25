@@ -155,6 +155,10 @@ main { padding-bottom: 72px; }
 .person { display: block; color: var(--fg); }
 .person:hover { text-decoration: none; }
 .person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--soft); }
+.no-photo {
+  display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5;
+  background: var(--soft); color: var(--muted); font-size: 28px; font-weight: 500; letter-spacing: 0.04em;
+}
 .person-name { display: block; font-weight: 500; font-size: 15px; margin-top: 10px; }
 .person-role { display: block; color: var(--muted); font-size: 13.5px; }
 .person:hover .person-name, .pi-card:hover .person-name { color: var(--accent); }
