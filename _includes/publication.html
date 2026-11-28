@@ -1,9 +1,25 @@
 {%- assign pub = include.pub -%}
 {%- capture type_label -%}{% if pub.type == "preprint" %}Preprint{% elsif pub.type == "abstract" %}Conference abstract{% endif %}{%- endcapture -%}
-<li class="pub" data-type="{{ pub.type }}" data-search="{{ pub.title | append: ' ' | append: pub.venue | append: ' ' | append: pub.year | downcase | escape }}{% for a in pub.authors %} {{ a.given | downcase | escape }} {{ a.family | downcase | escape }}{% endfor %}">
-  <a class="pub-title" href="{{ pub.url }}">{{ pub.title | escape }}</a>
-  {%- if pub.authors.size > 0 %}
-  <p class="pub-authors">{{ pub.authors | format_authors }}</p>
+{%- comment %} A figure added by hand (_data/figures_manual.yml) wins over one fetched automatically (_data/figures.json). {% endcomment -%}
+{%- assign fig = nil -%}
+{%- assign manual = site.data.figures_manual[pub.doi] -%}
+{%- assign fetched = site.data.figures[pub.doi] -%}
+{%- if manual.image %}{% assign fig = manual %}{% elsif fetched.status == "ok" %}{% assign fig = fetched %}{% endif -%}
+<li class="pub{% if fig %} has-figure{% endif %}" data-type="{{ pub.type }}" data-search="{{ pub.title | append: ' ' | append: pub.venue | append: ' ' | append: pub.year | downcase | escape }}{% for a in pub.authors %} {{ a.given | downcase | escape }} {{ a.family | downcase | escape }}{% endfor %}">
+  <div class="pub-body">
+    <a class="pub-title" href="{{ pub.url }}">{{ pub.title | escape }}</a>
+    {%- if pub.authors.size > 0 %}
+    <p class="pub-authors">{{ pub.authors | format_authors }}</p>
+    {%- endif %}
+    <p class="pub-meta"><span class="pub-venue">{{ pub.venue | escape }}</span>{% if type_label != "" %} · {{ type_label }}{% endif %} · <time datetime="{{ pub.date }}">{% if include.full_date %}{{ pub.date | date: "%b %Y" }}{% else %}{{ pub.year }}{% endif %}</time></p>
+    {%- if fig %}
+    {%- assign fig_label = fig.label | default: "Figure" %}
+    <p class="pub-credit">{% if fig.credit %}{{ fig.credit | escape }}{% else %}{{ fig_label | escape }} from the article{% if fig.license %} · <a href="{{ fig.license_url }}" rel="license">{{ fig.license | escape }}</a>{% endif %}{% endif %}</p>
+    {%- endif %}
+  </div>
+  {%- if fig %}
+  <a class="pub-figure" href="{{ fig.image | relative_url }}" data-figure data-label="{{ fig_label | escape }}" data-title="{{ pub.title | escape }}" data-paper="{{ pub.url }}" data-credit="{% if fig.credit %}{{ fig.credit | escape }}{% elsif fig.license %}{{ fig.license | escape }}{% endif %}"{% if fig.license_url and fig.credit == nil %} data-license-url="{{ fig.license_url }}"{% endif %} aria-label="{{ fig_label | escape }} from: {{ pub.title | escape }}">
+    <img src="{{ fig.thumb | default: fig.image | relative_url }}" alt="" loading="lazy"{% if fig.thumb_width %} width="{{ fig.thumb_width }}" height="{{ fig.thumb_height }}"{% endif %}>
+  </a>
   {%- endif %}
-  <p class="pub-meta"><span class="pub-venue">{{ pub.venue | escape }}</span>{% if type_label != "" %} · {{ type_label }}{% endif %} · <time datetime="{{ pub.date }}">{% if include.full_date %}{{ pub.date | date: "%b %Y" }}{% else %}{{ pub.year }}{% endif %}</time></p>
 </li>

@@ -1,0 +1,302 @@
+{
+ "10.1002/path.5830": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.ccell.2023.04.003": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.ccell.2023.10.006": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.cell.2021.04.038": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.ebiom.2024.105028": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1016-j-ebiom-2024-105028.jpg",
+  "thumb": "/assets/images/papers/10-1016-j-ebiom-2024-105028-thumb.jpg",
+  "width": 740,
+  "height": 705,
+  "thumb_width": 480,
+  "thumb_height": 457,
+  "label": "Figure 1",
+  "license": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC10944178",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.eururo.2022.09.004": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1016-j-eururo-2022-09-004.jpg",
+  "thumb": "/assets/images/papers/10-1016-j-eururo-2022-09-004-thumb.jpg",
+  "width": 800,
+  "height": 1047,
+  "thumb_width": 480,
+  "thumb_height": 628,
+  "label": "Figure 1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC7617982",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.simpa.2021.100142": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.stem.2018.11.007": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.xcrm.2026.102638": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1016-j-xcrm-2026-102638.jpg",
+  "thumb": "/assets/images/papers/10-1016-j-xcrm-2026-102638-thumb.jpg",
+  "width": 664,
+  "height": 664,
+  "thumb_width": 480,
+  "thumb_height": 480,
+  "label": "Graphical abstract",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC13006393",
+  "checked": "2026-11-28"
+ },
+ "10.1016/j.yjpso.2023.100095": {
+  "status": "none",
+  "reason": "not in Europe PMC",
+  "checked": "2026-11-28"
+ },
+ "10.1038/s41588-026-02550-w": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1038-s41588-026-02550-w.jpg",
+  "thumb": "/assets/images/papers/10-1038-s41588-026-02550-w-thumb.jpg",
+  "width": 720,
+  "height": 700,
+  "thumb_width": 480,
+  "thumb_height": 467,
+  "label": "Figure 1",
+  "license": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC13175895",
+  "checked": "2026-11-28"
+ },
+ "10.1038/s41598-024-51889-9": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1038-s41598-024-51889-9.jpg",
+  "thumb": "/assets/images/papers/10-1038-s41598-024-51889-9-thumb.jpg",
+  "width": 796,
+  "height": 566,
+  "thumb_width": 480,
+  "thumb_height": 341,
+  "label": "Figure 1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC10792074",
+  "checked": "2026-11-28"
+ },
+ "10.1038/s43018-021-00227-3": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1073/pnas.2322203121": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1073-pnas-2322203121.jpg",
+  "thumb": "/assets/images/papers/10-1073-pnas-2322203121-thumb.jpg",
+  "width": 1600,
+  "height": 1541,
+  "thumb_width": 480,
+  "thumb_height": 462,
+  "label": "Figure 1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC11252802",
+  "checked": "2026-11-28"
+ },
+ "10.1084/jem.20230930": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1084-jem-20230930.jpg",
+  "thumb": "/assets/images/papers/10-1084-jem-20230930-thumb.jpg",
+  "width": 787,
+  "height": 896,
+  "thumb_width": 480,
+  "thumb_height": 546,
+  "label": "Figure 1",
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC10720543",
+  "checked": "2026-11-28"
+ },
+ "10.1101/2021.05.20.445002": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1101/2022.02.28.482410": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1101/2022.05.06.490968": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1101/2024.09.09.24313308": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1111/ajt.14251": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1111/ajt.15533": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1111/ajt.15592": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1111/ajt.16333": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1126/science.adg5585": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1126/sciimmunol.aah3732": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1136/jitc-2020-001649": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1136-jitc-2020-001649.jpg",
+  "thumb": "/assets/images/papers/10-1136-jitc-2020-001649-thumb.jpg",
+  "width": 792,
+  "height": 1044,
+  "thumb_width": 480,
+  "thumb_height": 633,
+  "label": "Figure 1",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC8246381",
+  "checked": "2026-11-28"
+ },
+ "10.1136/jitc-2023-006782": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1136-jitc-2023-006782.jpg",
+  "thumb": "/assets/images/papers/10-1136-jitc-2023-006782-thumb.jpg",
+  "width": 686,
+  "height": 615,
+  "thumb_width": 480,
+  "thumb_height": 430,
+  "label": "Figure 1",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC10476134",
+  "checked": "2026-11-28"
+ },
+ "10.1158/1078-0432.ccr-19-3372": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1158/1078-0432.ccr-20-1610": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1158/1078-0432.ccr-21-3570": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1158/1078-0432.ccr-24-0060": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1158/2159-8290.cd-22-0882": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1158/2326-6066.cir-20-0637": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1172/jci.insight.121256": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1172/jci.insight.124086": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1172/jci124358": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1172/jci141698": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.1186/s40425-019-0758-y": {
+  "status": "ok",
+  "image": "/assets/images/papers/10-1186-s40425-019-0758-y.jpg",
+  "thumb": "/assets/images/papers/10-1186-s40425-019-0758-y-thumb.jpg",
+  "width": 773,
+  "height": 1240,
+  "thumb_width": 480,
+  "thumb_height": 770,
+  "label": "Figure 1",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://europepmc.org/article/PMC/PMC6814994",
+  "checked": "2026-11-28"
+ },
+ "10.1200/po-26-00138": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.25251/skin.5.3.3": {
+  "status": "none",
+  "reason": "not in Europe PMC",
+  "checked": "2026-11-28"
+ },
+ "10.64898/2025.12.27.696673": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ },
+ "10.64898/2026.03.04.26347529": {
+  "status": "none",
+  "reason": "no open-access copy",
+  "checked": "2026-11-28"
+ }
+}

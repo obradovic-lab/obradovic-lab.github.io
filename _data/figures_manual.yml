@@ -1,0 +1,10 @@
+# Figures added by hand, keyed by DOI. Use this for papers whose license does not
+# let the site fetch a figure automatically, once the publisher allows showing it.
+# An entry here takes priority over the automatic figure for the same paper.
+#
+#   "10.1016/j.cell.2021.04.038":
+#     image: /assets/images/papers/manual/cell-2021.jpg     # put the file there yourself
+#     thumb: /assets/images/papers/manual/cell-2021-thumb.jpg   # optional smaller copy
+#     label: Graphical abstract                             # or "Figure 1"
+#     credit: "Graphical abstract · © 2021 Elsevier Inc., shown with permission"
+{}

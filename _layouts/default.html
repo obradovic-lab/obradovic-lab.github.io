@@ -37,6 +37,9 @@
   <script src="{{ '/assets/vendor/three-0.128.0.min.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/experience.js' | relative_url }}" defer></script>
   {%- endif %}
+  {%- if page.figures or page.layout == "member" %}
+  <script src="{{ '/assets/js/figures.js' | relative_url }}" defer></script>
+  {%- endif %}
   {%- if page.scripts %}
   {%- for script in page.scripts %}
   <script src="{{ script | relative_url }}" defer></script>

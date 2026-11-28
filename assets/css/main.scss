@@ -119,6 +119,24 @@ main { padding-bottom: 72px; }
 /* Publications */
 .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
 .pub { line-height: 1.5; }
+.pub[hidden] { display: none; }
+.pub.has-figure { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 24px; align-items: start; }
+.pub-figure { display: block; border: 1px solid var(--line); background: #fff; aspect-ratio: 4 / 3; padding: 4px; cursor: zoom-in; }
+.pub-figure:hover { border-color: var(--muted); }
+.pub-figure img { width: 100%; height: 100%; object-fit: contain; }      // whole figure, never cropped
+.pub-credit { color: var(--muted); font-size: 12.5px; margin: 5px 0 0; }
+.pub-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.figure-dialog {
+  border: 0; padding: 0; width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: var(--bg); color: var(--fg);
+  &::backdrop { background: rgba(17, 20, 24, 0.72); }
+  form { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 10px 12px 0; }
+  figure { margin: 0; padding: 6px 24px 22px; }
+  img { display: block; margin: 0 auto; max-width: 100%; max-height: calc(100vh - 210px); object-fit: contain; }
+  figcaption { max-width: 760px; margin: 16px auto 0; font-size: 14.5px; }
+  .figure-credit { color: var(--muted); font-size: 13px; }
+}
+.figure-close { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.figure-close:hover { border-color: var(--muted); }
 .pub-title { color: var(--fg); font-weight: 500; font-size: 15.5px; }
 .pub-title:hover { color: var(--accent); }
 .pub-authors { color: var(--muted); font-size: 14px; margin: 3px 0 0; }
@@ -319,6 +337,7 @@ main { padding-bottom: 72px; }
   .profile { grid-template-columns: 1fr; gap: 20px; }
   .portrait { max-width: 220px; }
   .news li { grid-template-columns: 1fr; gap: 2px; }
+  .pub.has-figure { grid-template-columns: minmax(0, 1fr) 92px; gap: 6px 14px; }
   .intro { padding-top: 40px; }
   .page-head { padding-top: 40px; }
 }

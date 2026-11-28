@@ -11,6 +11,7 @@ Most of it updates itself. The table below says what needs a person.
 | Paper types | Each paper is sorted into journal article, preprint or conference abstract from its DOI and Crossref data. Supplementary files, corrections and preprints that were later published are left out. | Nothing, unless a paper is wrong: see *Fixing a paper* below. |
 | News: new papers | When the nightly run finds a new journal article from the last six months, it posts "New paper in *Journal*: …" on the home page. | Nothing. |
 | News: everything else | Posted from a short form on GitHub. | Open [a new issue → News item](../../issues/new/choose), fill in the date and one or two sentences, and submit. |
+| Paper figures | The nightly run asks Europe PMC for each paper's open-access copy and license. Where a Creative Commons license allows it, it saves the graphical abstract or Figure 1 and shows it beside the paper, with the license credited. | Nothing for open-access papers. For the others see *Adding a figure by hand* below. |
 | Lab members in bold | Author names are matched against `author_names` in each person's file. | Add a new spelling to `author_names` if one is missed. |
 | Each person's papers | Their profile page lists every paper with their name on it, using the same matching. | Nothing. |
 | Broken links | Every build checks all internal links and images. If something is broken, the build fails and the live site stays as it was. | Fix what the failed run reports. |
@@ -57,6 +58,8 @@ link: https://www.linkedin.com/in/...
 Alumni are listed by name on the Team page. Their name links to `link`, and they no longer get their own page.
 
 **Fixing a paper.** Add an entry to `_data/publication_overrides.yml`, keyed by DOI, to hide a paper or correct its type, title, venue or date. If a paper is missing from ORCID, add its DOI under `publications.extra_dois` in `_config.yml`. Then run the workflow by hand (Actions → Build and deploy site → Run workflow), ticking *Re-fetch all paper details* if you changed a title, venue or date.
+
+**Adding a figure by hand.** Most subscription journals keep the rights to a paper's figures, so the site does not fetch those automatically and the paper is listed text-only. If the journal lets authors show a figure on their lab website (check the author agreement or ask the journal), put the image in `assets/images/papers/manual/` and add the paper to `_data/figures_manual.yml` with a credit line. The file has an example.
 
 ## The home page experience
 
@@ -111,6 +114,8 @@ bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --c
 | `_news/` | One file per news item |
 | `_data/publications.json` | Generated nightly. Do not edit by hand; use the overrides file |
 | `_data/publication_overrides.yml` | Manual fixes for individual papers |
+| `_data/figures.json`, `assets/images/papers/` | Generated: one figure per openly licensed paper. Do not edit by hand |
+| `_data/figures_manual.yml` | Figures added by hand, with their credit |
 | `_plugins/lab.rb` | Bolding lab members, shortening long author lists, alumni handling |
 | `scripts/` | Publication sync and news-form scripts (with tests in `tests/`) |
 | `.github/workflows/site.yml` | Nightly sync, news posting, build checks and deployment |
