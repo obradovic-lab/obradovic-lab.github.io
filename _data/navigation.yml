@@ -1,6 +1,10 @@
 # Main menu, in order. The lab name in the header always links to Home.
+- title: News
+  url: /news/
 - title: Publications
   url: /publications/
+- title: Awards
+  url: /awards/
 - title: Team
   url: /team/
 - title: Contact

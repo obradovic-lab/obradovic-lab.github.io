@@ -1,6 +1,6 @@
 # Obradovic Lab website
 
-The lab's website: Home, Publications, Team (with a page for each current member) and Contact.
+The lab's website: Home, News, Publications, Awards, Team (with a page for each current member) and Contact.
 It is built with [Jekyll](https://jekyllrb.com) and published with GitHub Pages.
 
 Most of it updates itself. The table below says what needs a person.
@@ -22,6 +22,8 @@ All of these can be done in the GitHub web editor. Each saved change republishes
 
 **Post news.** Use the *News item* issue form (Issues → New issue → News item). Only people with write access to this repository can post. If the form is filled in wrong, the issue gets a comment explaining what to fix; edit the issue, then close and reopen it.
 To edit or remove a news item later, edit or delete its file in `_news/`.
+
+**Add an award or grant.** Copy an entry in `_data/awards.yml` and change it. The file has two lists, awards and honors and research funding, each shown newest first in the order written.
 
 **Add a lab member.** Copy a file in `_members/` (for example `erin-white.md`) to `_members/firstname-lastname.md` and change the details. Put their photo in `assets/images/team/` (portrait, 4:5, about 480×600); if `photo:` is left empty, their initials are shown instead. The file name becomes their page address: `/team/firstname-lastname/`.
 
@@ -122,7 +124,9 @@ bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --c
 
 | Path | Contents |
 |---|---|
-| `index.html`, `publications.html`, `team.html`, `contact.html` | The four pages |
+| `index.html`, `news.html`, `publications.html`, `awards.html`, `team.html`, `contact.html` | The pages |
+| `_data/navigation.yml` | The menu, in order |
+| `_data/awards.yml` | Awards, honors and research funding |
 | `_members/` | One file per person (current and alumni) |
 | `_news/` | One file per news item |
 | `_data/publications.json` | Generated nightly. Do not edit by hand; use the overrides file |

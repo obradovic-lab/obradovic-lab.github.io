@@ -1,0 +1,32 @@
+---
+title: Awards
+permalink: /awards/
+description: Awards, honors and research funding of the Obradovic Lab at Columbia University.
+---
+{%- assign groups = "awards,funding" | split: "," %}
+{%- for key in groups %}
+{%- assign items = site.data.awards[key] %}
+{%- assign heading = "Awards and honors" %}{% if key == "funding" %}{% assign heading = "Research funding" %}{% endif %}
+{%- if items and items.size > 0 %}
+<section class="section" aria-labelledby="{{ key }}-heading">
+  <h2 class="section-label" id="{{ key }}-heading">{{ heading }}</h2>
+  <ul class="awards">
+    {%- for item in items %}
+    <li>
+      <span class="award-year">{{ item.year }}</span>
+      <div>
+        <p class="award-title">{% if item.url %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</p>
+        {%- if item.project %}
+        <p class="award-project">{{ item.project | escape }}</p>
+        {%- endif %}
+        {%- capture detail %}{% if item.from %}{{ item.from | escape }}{% endif %}{% if item.from and item.who %} · {% endif %}{% if item.who %}{{ item.who | escape }}{% endif %}{% endcapture %}
+        {%- if detail != "" %}
+        <p class="award-detail">{{ detail }}</p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+{%- endfor %}

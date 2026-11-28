@@ -74,6 +74,7 @@ address { font-style: normal; margin-bottom: 12px; }
 .brand { color: var(--fg); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; padding: 12px 0; }
 .brand:hover { text-decoration: none; }
 .nav { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; }
+@media (max-width: 480px) { .nav { gap: 0; justify-content: space-between; } .nav a { font-size: 14px; } nav[aria-label="Main"] { flex: 1 1 100%; } }
 .nav a {
   display: block; color: var(--muted); font-size: 15px;
   padding: 20px 0 19px; border-bottom: 2px solid transparent;
@@ -115,6 +116,19 @@ main { padding-bottom: 72px; }
 }
 .news li:first-child { padding-top: 0; }
 .news time { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+/* Awards */
+.awards { list-style: none; margin: 0; padding: 0; }
+.awards li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.awards li:first-child { padding-top: 0; }
+.awards li:last-child { border-bottom: 0; padding-bottom: 0; }
+.awards p { margin: 0; }
+.award-year { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.award-title { font-weight: 500; font-size: 15.5px; }
+.award-title a { color: var(--fg); }
+.award-title a:hover { color: var(--accent); }
+.award-project { font-size: 14.5px; margin-top: 2px !important; }
+.award-detail { color: var(--muted); font-size: 14px; margin-top: 2px !important; }
 
 /* Publications */
 .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
@@ -378,6 +392,7 @@ html.xp-film-pending, html.xp-film-open { overflow: hidden; }
   .profile { grid-template-columns: 1fr; gap: 20px; }
   .portrait { max-width: 220px; }
   .news li { grid-template-columns: 1fr; gap: 2px; }
+  .awards li { grid-template-columns: 1fr; gap: 2px; }
   .pub.has-figure { grid-template-columns: minmax(0, 1fr) 92px; gap: 6px 14px; }
   .intro { padding-top: 40px; }
   .page-head { padding-top: 40px; }

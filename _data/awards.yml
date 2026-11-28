@@ -1,0 +1,67 @@
+# Awards, honors and research funding, shown on the Awards page in this order (newest first).
+# To add one, copy an entry and change it. "who" is the recipient; "url" is optional and
+# makes the title a link.
+
+awards:
+  - year: "2026"
+    title: "4th of 805 teams worldwide, 2026 Virtual Cell Challenge"
+    from: Arc Institute
+    who: Obradovic Lab
+    url: https://virtualcellchallenge.org/leaderboard
+  - year: "2025"
+    title: Heaney-Irving Scholars Award
+    from: Columbia NYP Clinician-Scientist Program
+    who: Aleksandar Obradovic
+  - year: "2025"
+    title: John and Joe Warner AACR Scholar-in-Training Award
+    from: American Association for Cancer Research
+    who: Aleksandar Obradovic
+  - year: "2025"
+    title: "USERN Certificate of Achievement: top 5 nominee for the USERN Award in Medical Sciences"
+    who: Aleksandar Obradovic
+  - year: "2024"
+    title: Member, Sigma Xi Scientific Research Honor Society
+    who: Aleksandar Obradovic
+  - year: "2023"
+    title: "Michelson Philanthropies & Science Prize for Immunology, Grand Prize winner"
+    from: "Prize essay published in Science, February 17, 2023"
+    who: Aleksandar Obradovic
+    url: https://doi.org/10.1126/science.adg5585
+  - year: "2023"
+    title: Miriam Berkman Spotnitz Award for excellence in research of neoplastic disease
+    from: Columbia College of Physicians and Surgeons
+    who: Aleksandar Obradovic
+  - year: "2023"
+    title: "Drs. Robert A. Savitt and George H. McCormick Award for medical skill, consideration, understanding, and compassion"
+    from: Columbia College of Physicians and Surgeons
+    who: Aleksandar Obradovic
+  - year: "2021–2023"
+    title: "Trainee Associate Member Paper of the Year (2021, 2022 and 2023)"
+    from: Herbert Irving Comprehensive Cancer Center
+    who: Aleksandar Obradovic
+  - year: "2022"
+    title: Dean’s Award for Excellence in Research
+    from: Columbia Graduate School of Arts and Sciences
+    who: Aleksandar Obradovic
+  - year: "2018"
+    title: Early Career Research Award
+    from: US-Serbia & West Balkan Data Science Workshop
+    who: Aleksandar Obradovic
+
+funding:
+  - year: "2025–2027"
+    title: Chan Zuckerberg Biohub New York Investigator Award
+    project: "Engineering Enhanced Tumor Tropism: Next-Gen CAR-T for Solid Tumors"
+    who: "Aleksandar Obradovic, Co-Investigator"
+  - year: "2021–2024"
+    title: "NIH F30 Fellowship, National Cancer Institute (CA260765)"
+    project: "Discovering Network-Based Drivers of Single-Cell Transcriptional State in Tumor Immune Microenvironment to Reveal Immuno-Therapeutic Targets and Treatment Synergies"
+    who: "Aleksandar Obradovic, Principal Investigator"
+  - year: "2020–2021"
+    title: Columbia Center for Cancer Systems Therapeutics (CaST) Pilot Projects Award
+    project: "Characterizing and Targeting Master Regulators of Tumor-Infiltrating T-regulatory Cells"
+    who: "Aleksandar Obradovic, Co-Principal Investigator with Charles Drake and Andrea Califano"
+  - year: ""
+    title: Translational Therapeutics (TRx) and Accelerating Cancer Therapeutics (ACT) Pilot Award
+    project: "Leveraging Single-Cell Technologies with Advanced Machine Learning and Gene Network-Based Predictive Algorithms to Identify Novel Targets Driving Radiation Therapy Resistance"
+    who: Aleksandar Obradovic
