@@ -5,7 +5,8 @@
  * The scientific statements in the panels come from the lab's publications and
  * are kept together in COPY below so they are easy to review and edit.
  *
- * Levels the visitor can move between:
+ * The page plays a tour by itself (CHAPTERS); the visitor can pause it or take over and explore.
+ * Levels the tour and the visitor move between:
  *   home  the tissue (or the same cells in expression space)
  *   cell  one selected cell, with a panel about its type
  *   net   inside a regulatory T cell's nucleus: the regulatory network
@@ -30,6 +31,11 @@
     help: root.querySelector('.xp-help'),
     segSpace: root.querySelector('[data-seg="space"]'),
     segLook: root.querySelector('[data-seg="look"]'),
+    dock: root.querySelector('.xp-dock'),
+    play: root.querySelector('.xp-play'),
+    playLabel: root.querySelector('.xp-play-label'),
+    chapters: root.querySelector('.xp-chapters'),
+    explore: root.querySelector('.xp-explore'),
   };
   const THREE = window.THREE;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -147,6 +153,59 @@
       kicker: 'Immune synapse · with anti-PD-1',
       title: 'Checkpoint blockade',
       body: '<p>The antibody occupies PD-1 and PD-L1 can no longer bind, so signalling through the TCR and CD28 is restored. Whether that is enough depends on the rest of the microenvironment: which patients respond, and which cells stand in the way, is what the lab’s trial analyses address.</p>' + ref('For example Hawley, Obradovic et al., Cancer Cell 2023.'),
+    },
+  };
+  // Captions for the tour that plays by itself. Short enough to read in about ten seconds.
+  COPY.tour = {
+    tissue: {
+      kicker: 'Tumor microenvironment · schematic',
+      title: 'A tumor is an ecosystem',
+      body: '<p>Malignant cells grow among fibroblasts, vessels and immune cells. Whether immunotherapy works is decided by how these cells interact.</p>',
+    },
+    margin: {
+      kicker: 'Immune exclusion',
+      title: 'T cells arrive, and are held at the margin',
+      body: '<p>CD8⁺ T cells gather in the stroma around the tumor nest, alongside FOXP3⁺ regulatory T cells. Few reach the tumor cells.</p>',
+    },
+    synapse: {
+      kicker: 'Immune synapse · seen from inside the T cell',
+      title: 'Where a T cell meets its target',
+      body: '<p>T cell receptors bound to peptide–MHC cluster at the centre of the contact. Beside them PD-1 engages PD-L1, recruits the phosphatase SHP2, and damps the signal.</p>',
+    },
+    blockade: {
+      kicker: 'Checkpoint blockade',
+      title: 'Anti-PD-1 releases the brake',
+      body: '<p>The antibody occupies PD-1, PD-L1 can no longer bind, and signalling through the TCR and CD28 recovers. Yet many patients still do not respond.</p>',
+    },
+    macrophage: {
+      kicker: 'Myeloid cells · tumor-associated macrophage',
+      title: 'Other cells stand in the way',
+      body: '<p>In clear cell renal carcinoma, a TREM2⁺ APOE⁺ C1Q⁺ macrophage population was enriched in tumors that recurred after surgery. The lines mark this cell’s neighbors.</p>' + ref('Obradovic et al., Cell 2021.'),
+    },
+    profile: {
+      kicker: 'Single-cell profiling · expression space',
+      title: 'Every cell, one at a time',
+      body: '<p>After dissociation and sequencing, cells are placed by molecular similarity. We cluster on protein activity, inferred with VIPER from ARACNe regulatory networks, which resolves states that transcript counts blur.</p>',
+    },
+    treg: {
+      kicker: 'FOXP3⁺ CD4⁺ regulatory T cell',
+      title: 'What makes tumor Tregs different?',
+      body: '<p>Tumor-infiltrating Tregs suppress effector T cells, but depleting Tregs systemically causes autoimmunity. We compared tumor with peripheral Tregs from 36 patients across four malignancies.</p>' + ref('Obradovic et al., Cancer Cell 2023.'),
+    },
+    network: {
+      kicker: 'Inside the nucleus · regulatory network',
+      title: 'Master regulators of the tumor-infiltrating state',
+      body: '<p>Seventeen regulators distinguished tumor-infiltrating from peripheral Tregs. A pooled in vivo CRISPR screen found eight of them essential for Treg recruitment or retention in tumors.</p>',
+    },
+    regulator: {
+      kicker: 'VIPER · regulon enrichment, schematic',
+      title: 'TRPS1',
+      body: '<canvas class="xp-plot" role="img" aria-label="Enrichment plot. The regulator’s activated targets cluster at the tumor-infiltrating end of the ranked signature and its repressed targets at the other end."></canvas><p>A regulator’s activity is read from where its targets fall in the ranked signature. Trps1 knockout reduced tumor growth.</p>',
+    },
+    drug: {
+      kicker: 'Drug prediction',
+      title: 'From master regulators to a combination',
+      body: '<p>Drugs are ranked by how strongly they invert the program. Low-dose gemcitabine ranked first, depleted tumor Tregs in mice, and improved the response to anti-PD-1.</p>' + ref('Obradovic et al., Cancer Cell 2023.'),
     },
   };
   const CRUMB = { home: 'Tumor microenvironment', net: 'Regulatory network', syn: 'Immune synapse' };
@@ -425,7 +484,9 @@
   linkGeometry.setDrawRange(0, 0);
   const linkMaterial = new THREE.LineBasicMaterial({ color: 0x111418, transparent: true, opacity: 0, depthTest: false });
   const linked = new Set();
-  tissue.add(new THREE.LineSegments(linkGeometry, linkMaterial));
+  const linkLines = new THREE.LineSegments(linkGeometry, linkMaterial);
+  linkLines.frustumCulled = false;                     // its vertices change with the selection
+  tissue.add(linkLines);
   let linkCount = 0;
   function setLinks(i) {
     const arr = linkGeometry.attributes.position.array, c = cells[i], found = [];
@@ -550,6 +611,7 @@
     mr: -1, drug: 0, drugGoal: 0,                             // network: open regulator, drug on/off
     block: 0, blockGoal: 0,                                   // synapse: antibody on/off
     link: 0,                                                  // opacity of macrophage neighbor lines
+    highlight: -1,                                            // cell type the tour is pointing out
   };
   const cam = { pos: new V3(), tgt: new V3(), yaw: 0, pitch: 0, fly: null };
   let W = 0, H = 0, aspect = 1.6, pixelRatio = 1;
@@ -562,7 +624,6 @@
     tissue.visible = level === 'home' || level === 'cell';
     net.visible = level === 'net';
     syn.visible = level === 'syn';
-    ui.segSpace.hidden = level !== 'home';
   }
   function setBusy(busy) { S.busy = busy; root.dataset.busy = busy ? 'true' : 'false'; }
 
@@ -573,8 +634,14 @@
     const D = (S.spaceGoal ? 480 : 372) * pullBack() * (narrow() ? 1.22 : 1);
     return { pos: new V3(c[0], c[1] + 12, c[2] - D), tgt: new V3(c[0], c[1], c[2]) };
   }
+  // Where a cell will be once any regrouping in progress has finished.
+  function settled(i, out = new V3()) {
+    const c = cells[i];
+    if (c.t === RBC) return out.set(cur[i * 3], cur[i * 3 + 1], cur[i * 3 + 2]);
+    return S.spaceGoal ? out.set(c.ex, c.ey, c.ez) : out.set(c.x, c.y, c.z);
+  }
   function cellView(i) {
-    const p = new V3(cur[i * 3], cur[i * 3 + 1], cur[i * 3 + 2]), R = curR[i] || cells[i].r;
+    const p = settled(i), R = cells[i].r;
     const d = clearestDirection(i, p, effectivePosition(new V3()).sub(p).normalize(), R * 6.2);
     const side = narrow() ? new V3() : new V3(-d.z, 0, d.x).multiplyScalar(R * 1.5);   // keep the cell clear of the panel
     return { pos: p.clone().addScaledVector(d, R * (narrow() ? 8 : 6.2)).add(new V3(0, R * 0.6, 0)), tgt: p.clone().add(side) };
@@ -582,17 +649,18 @@
   // Of a few directions near the current one, the one from which fewest other cells hide cell i.
   const APPROACHES = [[0, 0], [0.45, 0], [-0.45, 0], [0, 0.45], [0.9, 0.2], [-0.9, 0.2], [0.45, 0.55], [-0.45, 0.55], [1.4, 0.3], [-1.4, 0.3], [0, 0.95]];
   function clearestDirection(i, p, base, reach) {
-    const R = curR[i] || cells[i].r, d = new V3(), best = base.clone();
+    const R = cells[i].r, d = new V3(), q = new V3(), best = base.clone();
     let bestScore = Infinity;
     for (const [yaw, pitch] of APPROACHES) {
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       d.set(base.x * cy + base.z * sy, base.y + pitch, -base.x * sy + base.z * cy).normalize();
       let score = Math.abs(yaw) * 0.5 + pitch * 0.3;
       for (let j = 0; j < N && score < bestScore; j++) {
-        if (j === i || curR[j] < 0.5) continue;
-        const qx = cur[j * 3] - p.x, qy = cur[j * 3 + 1] - p.y, qz = cur[j * 3 + 2] - p.z, along = qx * d.x + qy * d.y + qz * d.z;
+        if (j === i || cells[j].t === RBC) continue;
+        settled(j, q);
+        const qx = q.x - p.x, qy = q.y - p.y, qz = q.z - p.z, along = qx * d.x + qy * d.y + qz * d.z;
         if (along <= 0 || along > reach) continue;
-        const clear = curR[j] * 0.9 + R * 0.6;
+        const clear = cells[j].r * 0.9 + R * 0.6;
         if (qx * qx + qy * qy + qz * qz - along * along < clear * clear) score += 1;
       }
       if (score < bestScore) { bestScore = score; best.copy(d); }
@@ -613,10 +681,16 @@
     return { pos, tgt };
   }
 
-  // Camera position after the visitor's orbit and a slow idle sway are applied.
+  // Camera position after the visitor's orbit, a slow idle sway and the tour's camera move are applied.
   function effectivePosition(out) {
     const t = U.uTime.value, o = out.copy(cam.pos).sub(cam.tgt);
-    const yaw = cam.yaw + (reduceMotion ? 0 : 0.05 * Math.sin(t * 0.23)), pitch = cam.pitch + (reduceMotion ? 0 : 0.02 * Math.sin(t * 0.31));
+    let yaw = cam.yaw + (reduceMotion ? 0 : 0.05 * Math.sin(t * 0.23));
+    const pitch = cam.pitch + (reduceMotion ? 0 : 0.02 * Math.sin(t * 0.31));
+    if (tour.on && !reduceMotion) {
+      const chapter = CHAPTERS[tour.index], p = clamp(tour.elapsed / chapter.seconds, 0, 1);
+      yaw += chapter.drift.yaw * p;
+      o.multiplyScalar(1 - chapter.drift.dolly * p);
+    }
     const cy = Math.cos(yaw), sy = Math.sin(yaw), x = o.x * cy + o.z * sy, z = -o.x * sy + o.z * cy;
     const cp = Math.cos(pitch), sp = Math.sin(pitch), y = o.y * cp - z * sp, z2 = o.y * sp + z * cp;
     return out.set(cam.tgt.x + x, cam.tgt.y + y, cam.tgt.z + z2);
@@ -688,13 +762,14 @@
       node.type = 'button';
       node.innerHTML = '<i aria-hidden="true"></i><span></span>';
       node.lastChild.textContent = typeof label === 'function' ? label() : label;
-      node.addEventListener('click', (ev) => { ev.stopPropagation(); if (!S.busy) onClick(); });
+      node.addEventListener('click', (ev) => { ev.stopPropagation(); if (!S.busy) { explore(); onClick(); } });
     } else node.textContent = label;
     node.hidden = true;
     ui.layer.appendChild(node);
-    marks.push({ node, label, position, visible, button: Boolean(onClick) });
+    marks.push({ node, label, position, visible: onClick ? () => !tour.on && visible() : visible, button: Boolean(onClick) });
   }
   const atCell = (i) => (v) => v.set(cur[i * 3], cur[i * 3 + 1], cur[i * 3 + 2]);
+  const labelLift = new V3(0, 9, 0);
   const atSelection = (v) => v.set(cur[S.sel * 3], cur[S.sel * 3 + 1], cur[S.sel * 3 + 2]);
   const inTissue = () => S.level === 'home' && S.space < 0.02 && !S.spaceGoal;
   const selectedIs = (type) => S.level === 'cell' && S.sel >= 0 && cells[S.sel].t === type && !cam.fly;
@@ -713,57 +788,72 @@
   addMark('Tumor cell membrane', (v) => v.set(-membraneX(86), -30, 80), () => S.level === 'syn', null);
   addMark('TCR–peptide–MHC', (v) => v.set(14, 6, 0), () => S.level === 'syn', null);
   addMark('PD-1–PD-L1', (v) => v.set(14, pd1Pairs[0].y, pd1Pairs[0].z), () => S.level === 'syn', null);
+  // labels the tour shows as it goes
+  addMark('Tumor nest', (v) => v.set(NEST.c[0] - 20, NEST.c[1] + NEST.r[1] * 0.86, NEST.c[2] - NEST.r[2] * 0.5), () => inChapter('tissue') && S.space < 0.02, null);
+  addMark('Capillary', (v) => { const p = vesselCurve.getPoint(0.47); return v.set(p.x + 22, p.y, p.z - VESSEL_R); }, () => inChapter('tissue') && S.space < 0.02, null);
+  addMark('Fibroblasts', (v) => { const p = onNest(norm([0.5, 0.82, -0.3]), 1.5); return v.set(p[0], p[1], p[2]); }, () => inChapter('tissue') && S.space < 0.02, null);
+  addMark('CD8⁺ T cells', (v) => atCell(FEATURED.cd8)(v).add(labelLift), () => inChapter('margin') && !cam.fly, null);
+  addMark('Regulatory T cells', (v) => v.set(aggregates[0][0], aggregates[0][1] + 16, aggregates[0][2]), () => inChapter('margin') && !cam.fly, null);
+  hubs.slice(0, MASTER_COUNT).forEach((h, i) => {
+    addMark(MASTER_NAMES[i], (v) => v.set(h.x, h.y + h.r + 5, h.z), () => inChapter('network', 'regulator', 'drug'), null);
+  });
   function refreshMarkLabels() {
     for (const m of marks) if (typeof m.label === 'function') m.node.lastChild.textContent = m.label();
   }
 
   /* --------------------------------------------------------------- navigation */
 
-  function showHome() {
-    setCrumb([[CRUMB.home]]);
-    setCard(S.spaceGoal ? COPY.expression : COPY.home);
-  }
-  function goHome() {
-    if (S.level === 'net' || S.level === 'syn') { exitInner(goHome); return; }
-    setLevel('home'); S.sel = -1;
-    flyTo(homeView(), 1700);
-    showHome();
-  }
-  function focusCell(i) {
-    const c = cells[i];
-    setLevel('cell'); S.sel = i; S.hover = -1; ui.tip.hidden = true;
-    if (c.t === MAC) setLinks(i);
-    flyTo(cellView(i), 1700);
-    setCard(COPY.cells[c.t]);
-    setCrumb([[CRUMB.home, goHome], [TYPES[c.t].name]]);
-  }
-  function showNetwork(fly) {
-    S.mr = -1;
-    setCrumb([[CRUMB.home, goHome], [TYPES[TREG].name, exitInner], [CRUMB.net]]);
-    setCard(S.drugGoal ? COPY.netDrug : COPY.net);
-    if (fly) flyTo(netView(), 1400);
-  }
-  function openRegulator(i) {
-    S.mr = i;
-    flyTo(regulatorView(i), 1400);
-    setCrumb([[CRUMB.home, goHome], [TYPES[TREG].name, exitInner], [CRUMB.net, () => showNetwork(true)], [MASTER_NAMES[i]]]);
-    setCard(COPY.mr, i === 0 ? 'TRPS1' : 'Candidate master regulator');
-  }
-  function toggleDrug() {
-    S.drugGoal = S.drugGoal ? 0 : 1;
-    refreshMarkLabels();
-    showNetwork(S.mr >= 0);
-  }
-  function showSynapse() {
-    setCrumb([[CRUMB.home, goHome], [TYPES[CD8].name, exitInner], [CRUMB.syn]]);
-    setCard(S.blockGoal ? COPY.synBlocked : COPY.syn);
-  }
-  function toggleBlockade() {
-    S.blockGoal = S.blockGoal ? 0 : 1;
-    refreshMarkLabels();
-    showSynapse();
-  }
+  // Whatever is on screen is described by one small state object,
+  //   { level, sel, space, mr, drug, block }
+  // and navigate() travels from the current state to another: a camera flight within a
+  // scene, or a dive and cross-fade when moving into or out of a cell.
+  const isInner = (level) => level === 'net' || level === 'syn';
 
+  function viewFor(st) {
+    if (st.view) return st.view();
+    if (st.level === 'cell') return cellView(st.sel);
+    if (st.level === 'net') return st.mr >= 0 ? regulatorView(st.mr) : netView();
+    if (st.level === 'syn') return synView();
+    return homeView();
+  }
+  function commit(st, instant) {
+    setLevel(st.level);
+    S.sel = st.sel === undefined ? -1 : st.sel;
+    S.mr = st.mr === undefined ? -1 : st.mr;
+    S.hover = -1; ui.tip.hidden = true;
+    S.drugGoal = st.drug ? 1 : 0; S.blockGoal = st.block ? 1 : 0;
+    if (instant) { S.drug = S.drugGoal; S.block = S.blockGoal; }      // hidden behind the cross-fade
+    const space = st.space ? 1 : 0;
+    if (space !== S.spaceGoal) { S.spaceGoal = space; S.spaceFrom = S.space; S.spaceStart = performance.now(); }
+    root.dataset.space = String(space);
+    setPressed(ui.segSpace, space);
+    if (S.sel >= 0 && cells[S.sel].t === MAC) setLinks(S.sel);
+    refreshMarkLabels();
+    renderPanels();
+  }
+  function navigate(st, opts = {}) {
+    const from = S.level, crossing = from !== st.level && (isInner(from) || isInner(st.level));
+    if (!crossing) {
+      commit(st, false);
+      if (!opts.stay) flyTo(viewFor(st), opts.ms || 1700);
+      return;
+    }
+    setBusy(true);
+    const anchor = st.sel >= 0 ? st.sel : S.sel;                       // the cell being entered or left
+    const swap = () => swapScene(() => {
+      commit(st, true);
+      const view = viewFor(st);
+      if (isInner(st.level)) jumpTo({ pos: view.pos.clone().add(new V3().subVectors(view.pos, view.tgt).setLength(70)), tgt: view.tgt });   // arrive still moving forward
+      else if (anchor >= 0) { const p = settled(anchor); jumpTo({ pos: new V3(p.x, p.y + 2, p.z - cells[anchor].r * 2.2), tgt: p }); }      // pull back out of the cell
+      else jumpTo(view);
+      flyTo(view, 1600);
+    });
+    if (!isInner(from) && anchor >= 0 && !reduceMotion) {              // dive at the cell before the cut
+      const p = settled(anchor), d = effectivePosition(new V3()).sub(p).normalize(), ms = from === 'home' ? 1500 : 900;
+      flyTo({ pos: p.clone().addScaledVector(d, cells[anchor].r * 1.05), tgt: p }, ms);
+      window.setTimeout(swap, ms - 380);
+    } else swap();
+  }
   // Cross-fade used when moving between the tissue and a scene inside a cell.
   function swapScene(change) {
     setBusy(true);
@@ -776,42 +866,51 @@
       });
     }, reduceMotion ? 20 : 400);
   }
-  function enterInner(level) {
-    const i = S.sel, p = new V3(cur[i * 3], cur[i * 3 + 1], cur[i * 3 + 2]);
-    const d = effectivePosition(new V3()).sub(p).normalize();
-    setBusy(true);
-    flyTo({ pos: p.clone().addScaledVector(d, curR[i] * 1.05), tgt: p }, 900);      // dive at the cell
-    window.setTimeout(() => swapScene(() => {
-      setLevel(level);
-      const view = level === 'net' ? netView() : synView();
-      jumpTo({ pos: view.pos.clone().add(new V3(0, 0, -70)), tgt: view.tgt });       // arrive still moving forward
-      flyTo(view, 1600);
-      if (level === 'net') showNetwork(false); else showSynapse();
-    }), reduceMotion ? 20 : 520);
-  }
-  function exitInner(then) {
-    swapScene(() => {
-      const i = S.sel >= 0 ? S.sel : FEATURED.treg;
-      setLevel('cell'); S.sel = i; S.mr = -1;
-      const p = new V3(cur[i * 3], cur[i * 3 + 1], cur[i * 3 + 2]);
-      jumpTo({ pos: new V3(p.x, p.y + 2, p.z - curR[i] * 2.2), tgt: p });
-      if (typeof then === 'function') then(); else focusCell(i);
-    });
-  }
-  function goUp() {
-    if (S.busy) return;
-    if (S.level === 'net') { if (S.mr >= 0) showNetwork(true); else exitInner(); }
-    else if (S.level === 'syn') exitInner();
-    else if (S.level === 'cell') goHome();
+
+  // The panel and location trail for free exploration. During the tour the panel is the chapter caption.
+  function renderPanels() {
+    updateChrome();
+    if (tour.on) { setCard(CHAPTERS[tour.index].caption); return; }
+    const home = [CRUMB.home, goHome];
+    if (S.level === 'home') {
+      setCrumb([[CRUMB.home]]);
+      setCard(S.spaceGoal ? COPY.expression : COPY.home);
+    } else if (S.level === 'cell') {
+      const t = cells[S.sel].t;
+      setCrumb([home, [TYPES[t].name]]);
+      setCard(COPY.cells[t]);
+    } else if (S.level === 'net') {
+      const cell = [TYPES[TREG].name, () => navigate({ level: 'cell', sel: S.sel })];
+      if (S.mr >= 0) {
+        setCrumb([home, cell, [CRUMB.net, () => navigate({ level: 'net', sel: S.sel, drug: S.drugGoal }, { ms: 1400 })], [MASTER_NAMES[S.mr]]]);
+        setCard(COPY.mr, S.mr === 0 ? 'TRPS1' : 'Candidate master regulator');
+      } else {
+        setCrumb([home, cell, [CRUMB.net]]);
+        setCard(S.drugGoal ? COPY.netDrug : COPY.net);
+      }
+    } else if (S.level === 'syn') {
+      setCrumb([home, [TYPES[CD8].name, () => navigate({ level: 'cell', sel: S.sel })], [CRUMB.syn]]);
+      setCard(S.blockGoal ? COPY.synBlocked : COPY.syn);
+    }
   }
 
+  // What the visitor can do. Each of these takes over from the tour.
+  function goHome() { navigate({ level: 'home', space: 0 }); }
+  function focusCell(i) { explore(); navigate({ level: 'cell', sel: i }); }
+  function enterInner(level) { navigate({ level, sel: S.sel }); }
+  function openRegulator(i) { navigate({ level: 'net', sel: S.sel, mr: i, drug: S.drugGoal }, { ms: 1400 }); }
+  function toggleDrug() { navigate({ level: 'net', sel: S.sel, drug: !S.drugGoal }, { ms: 1400 }); }
+  function toggleBlockade() { navigate({ level: 'syn', sel: S.sel, block: !S.blockGoal }, { stay: true }); }
+  function goUp() {
+    if (S.busy || tour.on) return;
+    if (S.level === 'net') navigate(S.mr >= 0 ? { level: 'net', sel: S.sel, drug: S.drugGoal } : { level: 'cell', sel: S.sel }, { ms: 1400 });
+    else if (S.level === 'syn') navigate({ level: 'cell', sel: S.sel });
+    else if (S.level === 'cell') goHome();
+  }
   function setSpace(goal) {
     if (S.busy || S.level !== 'home' || goal === S.spaceGoal) return;
-    S.spaceGoal = goal; S.spaceFrom = S.space; S.spaceStart = performance.now();
-    root.dataset.space = String(goal);
-    setPressed(ui.segSpace, goal);
-    flyTo(homeView(), 2000);
-    showHome();
+    explore();
+    navigate({ level: 'home', space: goal }, { ms: 2000 });
   }
   function setLook(look) {
     S.look = look;
@@ -831,6 +930,131 @@
 
   ui.segSpace.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) setSpace(Number(b.dataset.value)); });
   ui.segLook.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) setLook(b.dataset.value); });
+
+  /* ------------------------------------------------------------------ the tour */
+
+  // The home page plays these chapters by itself, in a loop. A chapter is a state to travel to,
+  // a caption, how long to stay, and a slow camera move while it is on screen. The visitor can
+  // pause, jump to a chapter, or take over and explore; scrolling away pauses it too.
+  function marginView() {
+    const a = aggregates[0], b = aggregates[1], c = cells[FEATURED.cd8];
+    const tgt = new V3((a[0] + b[0] + c.x) / 3, (a[1] + b[1] + c.y) / 3, (a[2] + b[2] + c.z) / 3);
+    tgt.y -= 6;
+    if (!narrow()) tgt.x += 30;                                           // keep the margin clear of the panel
+    return { pos: new V3(tgt.x + 8, tgt.y + 12, tgt.z - 215 * pullBack()), tgt };
+  }
+  const CHAPTERS = [
+    {
+      key: 'tissue', seconds: 8, drift: { yaw: 0.2, dolly: 0.1 },
+      state: () => ({ level: 'home' }),
+      caption: COPY.tour.tissue,
+    }, {
+      key: 'margin', seconds: 9, drift: { yaw: -0.16, dolly: 0.1 }, highlight: CD8,
+      state: () => ({ level: 'home', view: marginView }),
+      caption: COPY.tour.margin,
+    }, {
+      key: 'synapse', seconds: 10, drift: { yaw: 0.14, dolly: 0.08 },
+      state: () => ({ level: 'syn', sel: FEATURED.cd8 }),
+      caption: COPY.tour.synapse,
+    }, {
+      key: 'blockade', seconds: 10, drift: { yaw: 0.14, dolly: 0.08 },
+      state: () => ({ level: 'syn', sel: FEATURED.cd8, block: true }),
+      caption: COPY.tour.blockade,
+    }, {
+      key: 'macrophage', seconds: 10, drift: { yaw: 0.3, dolly: 0.05 },
+      state: () => ({ level: 'cell', sel: FEATURED.mac }),
+      caption: COPY.tour.macrophage,
+    }, {
+      key: 'profile', seconds: 10, drift: { yaw: 0.24, dolly: 0.06 },
+      state: () => ({ level: 'home', space: 1 }),
+      caption: COPY.tour.profile,
+    }, {
+      key: 'treg', seconds: 9, drift: { yaw: 0.24, dolly: 0.12 },
+      state: () => ({ level: 'cell', sel: FEATURED.treg }),
+      caption: COPY.tour.treg,
+    }, {
+      key: 'network', seconds: 10, drift: { yaw: 0.34, dolly: 0.06 },
+      state: () => ({ level: 'net', sel: FEATURED.treg }),
+      caption: COPY.tour.network,
+    }, {
+      key: 'regulator', seconds: 10, drift: { yaw: 0.2, dolly: 0.04 },
+      state: () => ({ level: 'net', sel: FEATURED.treg, mr: 0 }),
+      caption: COPY.tour.regulator,
+    }, {
+      key: 'drug', seconds: 10, drift: { yaw: -0.3, dolly: 0.04 },
+      state: () => ({ level: 'net', sel: FEATURED.treg, drug: true }),
+      caption: COPY.tour.drug,
+    },
+  ];
+  const tour = { on: false, paused: false, index: 0, elapsed: 0 };
+  let inView = true;                                    // enough of the scene is on screen to play
+  const tourPlaying = () => tour.on && !tour.paused && inView && !document.hidden;
+  const inChapter = (...keys) => tour.on && !S.busy && keys.includes(CHAPTERS[tour.index].key);
+
+  function startChapter(index) {
+    effectivePosition(cam.pos); cam.yaw = 0; cam.pitch = 0;               // keep the camera where the last chapter left it
+    tour.index = index; tour.elapsed = 0;
+    const chapter = CHAPTERS[index];
+    S.highlight = chapter.highlight === undefined ? -1 : chapter.highlight;
+    navigate(chapter.state(), { ms: 2200 });
+  }
+  function playTour(index) {                            // start, resume or jump
+    if (S.busy) return;
+    tour.on = true; tour.paused = false;
+    startChapter(index === undefined ? tour.index : index);
+  }
+  function explore() {                                  // the visitor takes over
+    if (!tour.on) return;
+    effectivePosition(cam.pos); cam.yaw = 0; cam.pitch = 0;
+    tour.on = false; tour.paused = false; S.highlight = -1;
+    renderPanels();
+  }
+  function tickTour(dt) {
+    if (!tourPlaying() || S.busy || cam.fly) return;                      // the clock runs once the chapter has arrived
+    tour.elapsed += dt;
+    if (tour.elapsed >= CHAPTERS[tour.index].seconds) startChapter((tour.index + 1) % CHAPTERS.length);
+  }
+
+  // Tour controls: play or pause, one segment per chapter, and a way into free exploration.
+  CHAPTERS.forEach((chapter, i) => {
+    const item = document.createElement('li'), button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Chapter ${i + 1} of ${CHAPTERS.length}: ${chapter.caption.title}`);
+    button.title = chapter.caption.title;
+    button.appendChild(document.createElement('i'));
+    button.addEventListener('click', () => playTour(i));
+    item.appendChild(button);
+    ui.chapters.appendChild(item);
+  });
+  const chapterFills = Array.from(ui.chapters.querySelectorAll('i'));
+  ui.play.addEventListener('click', () => {
+    if (!tour.on) playTour(); else { tour.paused = !tour.paused; updateChrome(); }
+  });
+  ui.explore.addEventListener('click', () => { if (!S.busy) explore(); });
+
+  function updateChrome() {
+    const touring = tour.on, chapter = CHAPTERS[tour.index];
+    root.dataset.mode = touring ? 'tour' : 'explore';
+    root.dataset.chapter = touring ? chapter.key : '';
+    root.dataset.title = S.level === 'home' && !S.spaceGoal && (!touring || chapter.key === 'tissue') ? 'show' : 'hide';
+    ui.segSpace.hidden = touring || S.level !== 'home';
+    ui.crumb.hidden = touring || S.level === 'home';
+    ui.chapters.hidden = !touring;
+    ui.explore.hidden = !touring;
+    ui.card.setAttribute('aria-live', touring ? 'off' : 'polite');        // do not announce every caption of an auto-playing tour
+    const paused = !touring || tour.paused;
+    ui.play.dataset.state = paused ? 'paused' : 'playing';
+    ui.play.setAttribute('aria-label', !touring ? 'Resume the tour' : tour.paused ? 'Play the tour' : 'Pause the tour');
+    ui.playLabel.textContent = touring ? '' : 'Resume the tour';
+    ui.help.textContent = touring ? 'Plays by itself · Drag or select a cell to explore' : 'Drag to look around · Point at a cell · Select a marker';
+    chapterFills.forEach((fill, i) => fill.parentNode.toggleAttribute('aria-current', touring && i === tour.index));
+  }
+  function updateTourProgress() {
+    root.dataset.playing = tourPlaying() ? 'true' : 'false';
+    if (!tour.on) return;
+    const p = clamp(tour.elapsed / CHAPTERS[tour.index].seconds, 0, 1);
+    chapterFills.forEach((fill, i) => { fill.style.transform = `scaleX(${i < tour.index ? 1 : i === tour.index ? p : 0})`; });
+  }
 
   /* --------------------------------- pointer: drag to orbit, point to identify, click to select */
 
@@ -867,14 +1091,14 @@
     if (wasDrag || S.busy || ev.target !== canvas) return;
     const i = pick(ev);
     if (i < 0) return;
-    if (S.level === 'net') { if (i < MASTER_COUNT) openRegulator(i); } else focusCell(i);
+    if (S.level === 'net') { if (i < MASTER_COUNT) { explore(); openRegulator(i); } } else focusCell(i);
   });
   window.addEventListener('pointercancel', () => { drag = null; root.classList.remove('is-dragging'); });
   canvas.addEventListener('pointermove', (ev) => {
     if (drag) {
       const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
       if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
-      if (!drag.moved) { drag.moved = true; root.classList.add('is-dragging'); ui.tip.hidden = true; }
+      if (!drag.moved) { drag.moved = true; root.classList.add('is-dragging'); ui.tip.hidden = true; explore(); }
       else { cam.yaw = clamp(cam.yaw - dx * 0.006, -1.5, 1.5); cam.pitch = clamp(cam.pitch + dy * 0.004, -0.7, 0.7); }
       drag.x = ev.clientX; drag.y = ev.clientY;
       return;
@@ -905,7 +1129,8 @@
   let lastSpace = -1;
 
   function updateTissue(force) {
-    const m = S.space, t = U.uTime.value, glow = cellMesh.userData.glow, moved = force || m !== lastSpace, pulse = 0.35 + 0.3 * Math.sin(t * 3), showFeatured = inTissue();
+    const m = S.space, t = U.uTime.value, glow = cellMesh.userData.glow, moved = force || m !== lastSpace, pulse = 0.35 + 0.3 * Math.sin(t * 3), showFeatured = inTissue() && !tour.on;
+    const crawl = !reduceMotion && m < 1, pointOut = 0.32 + 0.16 * Math.sin(t * 2.2);
     for (let i = 0; i < N; i++) {
       const c = cells[i];
       if (c.t === RBC) {
@@ -913,15 +1138,19 @@
         P.set(pt.x + c.off[0], pt.y + c.off[1], pt.z + c.off[2]);
         cellMesh.setMatrixAt(i, M.compose(P, Q.setFromAxisAngle(c.spin, t * c.w + c.seed * 6), SC.set(c.sx * k, c.sy * k, c.sz * k)));
         cur[i * 3] = P.x; cur[i * 3 + 1] = P.y; cur[i * 3 + 2] = P.z; curR[i] = k > 0.5 ? c.r : 0;
-      } else if (moved) {
+      } else if (moved || (crawl && (c.t === CD8 || c.t === TREG))) {
         const e = ease((m - c.delay * 0.3) / 0.7);
         const shrink = c.t === TUMOR ? 0.72 : c.t === MAC ? 0.6 : 0.2, r = c.r + (3.4 - c.r) * e * shrink, f = r / c.r;
         P.set(c.x + (c.ex - c.x) * e, c.y + (c.ey - c.y) * e, c.z + (c.ez - c.z) * e);
+        if (crawl && (c.t === CD8 || c.t === TREG) && i !== S.sel) {       // lymphocytes are motile: a slow crawl in place
+          const k = 1.5 * (1 - e), s = c.seed * 40;
+          P.x += Math.sin(t * 0.5 + s) * k; P.y += Math.sin(t * 0.43 + s * 1.7) * k; P.z += Math.cos(t * 0.37 + s * 0.6) * k;
+        }
         SC.set(c.sx + (c.r - c.sx) * e, c.sy + (c.r - c.sy) * e, c.sz + (c.r - c.sz) * e).multiplyScalar(f);
         cellMesh.setMatrixAt(i, M.compose(P, Q.copy(Q_IDENTITY).slerp(c.q, 1 - e), SC));
         cur[i * 3] = P.x; cur[i * 3 + 1] = P.y; cur[i * 3 + 2] = P.z; curR[i] = r;
       }
-      glow[i] = i === S.hover ? 1 : i === S.sel ? 0.55 : (showFeatured && (i === FEATURED.treg || i === FEATURED.mac || i === FEATURED.cd8)) ? pulse : (S.link > 0.05 && linked.has(i)) ? 0.5 * S.link : 0;
+      glow[i] = i === S.hover ? 1 : i === S.sel ? 0.55 : c.t === S.highlight ? pointOut : (showFeatured && (i === FEATURED.treg || i === FEATURED.mac || i === FEATURED.cd8)) ? pulse : (S.link > 0.05 && linked.has(i)) ? 0.5 * S.link : 0;
     }
     cellMesh.instanceMatrix.needsUpdate = true;
     cellMesh.geometry.attributes.aGlow.needsUpdate = true;
@@ -955,19 +1184,22 @@
     synMesh.setMatrixAt(index, M.compose(P, Q, SC.set((len / 2 + 0.5) * scale, thickness * scale, thickness * scale)));
   }
   function updateSynapse() {
-    const b = S.block;
+    const b = S.block, t = U.uTime.value, jitter = reduceMotion ? 0 : 0.7;
     pairs.forEach((p, k) => {
       const xm = membraneX(p.rho);
-      lobe(k * 2, A.set(xm, p.y, p.z), B.set(0.4, p.y, p.z).clone(), 2.3, 1);                       // T cell side: TCR or PD-1
+      p.jy = Math.sin(t * 0.9 + p.delay * 40) * jitter; p.jz = Math.cos(t * 0.8 + p.delay * 31) * jitter;   // membrane proteins diffuse
+      const y = p.y + p.jy, z = p.z + p.jz;
+      lobe(k * 2, A.set(xm, y, z), B.set(0.4, y, z).clone(), 2.3, 1);                               // T cell side: TCR or PD-1
       const reach = p.kind === 'pd1' ? 1 - 0.5 * ease((b - p.delay * 0.4) / 0.6) : 1;               // PD-L1 lets go when blocked
-      lobe(k * 2 + 1, A.set(-xm, p.y, p.z), B.set(-xm + (xm - 0.4) * reach, p.y, p.z).clone(), 2.3, 1);
+      lobe(k * 2 + 1, A.set(-xm, y, z), B.set(-xm + (xm - 0.4) * reach, y, z).clone(), 2.3, 1);
     });
     pd1Pairs.forEach((p, j) => {
       const e = ease((b - p.delay * 0.4) / 0.6), base = pairs.length * 2 + j * 3, grow = Math.min(1, e * 2.5);
       for (let a = 0; a < 3; a++) {
         const L = p.lobes[a];
-        A.copy(L.from).addScaledVector(p.approach, 1 - e);
-        lobe(base + a, A, B.copy(L.to).addScaledVector(p.approach, 1 - e).clone(), 1.5, grow);
+        A.copy(L.from).addScaledVector(p.approach, 1 - e); A.y += p.jy; A.z += p.jz;
+        B.copy(L.to).addScaledVector(p.approach, 1 - e); B.y += p.jy; B.z += p.jz;
+        lobe(base + a, A, B.clone(), 1.5, grow);
       }
     });
     synMesh.instanceMatrix.needsUpdate = true;
@@ -1006,6 +1238,7 @@
     }
     approach('drug', 'drugGoal', 1.2, dt);
     approach('block', 'blockGoal', 2.2, dt);
+    tickTour(dt);
     if (cam.fly) {
       const F = cam.fly, k = clamp((now - F.start) / F.ms, 0, 1), e = ease(k);
       cam.pos.lerpVectors(F.p0, F.p1, e); cam.tgt.lerpVectors(F.t0, F.t1, e);
@@ -1024,6 +1257,7 @@
     renderer.render(scene, camera);
     resolveHover();
     placeMarks();
+    updateTourProgress();
 
     if (firstFrame) { firstFrame = false; root.classList.add('is-ready'); }
     // Drop the render resolution if this device cannot keep up.
@@ -1048,24 +1282,31 @@
     renderer.setSize(W, H, false);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    if (S.level === 'home' && !cam.fly) jumpTo(homeView());
+    if (S.level === 'home' && !cam.fly) jumpTo(tour.on ? viewFor(CHAPTERS[tour.index].state()) : homeView());
   }
   let resizeTimer = 0;
   window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(resize, 150); });
-  document.addEventListener('visibilitychange', () => setRunning(visible && !document.hidden));
+  // The scene only runs while most of it is on screen: scrolling down to the news freezes it,
+  // and with it the tour; scrolling back picks up where it stopped.
+  document.addEventListener('visibilitychange', () => setRunning(inView && !document.hidden));
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; setRunning(visible && !document.hidden); }, { threshold: 0 }).observe(stage);
+    new IntersectionObserver((entries) => {
+      inView = entries[0].intersectionRatio >= 0.4; visible = inView;
+      setRunning(inView && !document.hidden);
+      if (!inView) updateTourProgress();
+    }, { threshold: [0, 0.4, 0.6] }).observe(stage);
   }
   canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); setRunning(false); root.classList.remove('is-ready'); useStaticFallback(); });
 
   pixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
-  for (const node of [ui.crumb, ui.tools, ui.card, ui.help]) node.hidden = false;
+  for (const node of [ui.tools, ui.card, ui.dock]) node.hidden = false;
   setLevel('home');
   root.dataset.space = '0';
   setBusy(false);
   setLook('light');
   resize();
-  showHome();
+  tour.on = !reduceMotion;                              // with "reduce motion" set, nothing plays until asked
+  commit(CHAPTERS[0].state(), true);
   updateTissue(true);
   updateNetwork();
   updateSynapse();

@@ -4,7 +4,7 @@ role: member
 status: current
 title: Rotation Medical Student
 order: 5
-photo:
+photo: /assets/images/team/max-garrity-janger.jpg
 author_names:
   - Max Garrity-Janger
 links:

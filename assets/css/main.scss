@@ -180,23 +180,24 @@ main { padding-bottom: 72px; }
 /* Experience (home page): an explorable 3D illustration. Script: assets/js/experience.js */
 .xp {
   --x-bg: #f6f8fa; --x-bg-clear: rgba(246, 248, 250, 0); --x-fg: #111418; --x-mut: #59616b;
-  --x-card: rgba(255, 255, 255, 0.88); --x-line: rgba(17, 20, 24, 0.12); --x-acc: #1d4f91; --x-hot: #c2410c;
+  --x-card: rgba(255, 255, 255, 0.88); --x-line: rgba(17, 20, 24, 0.12); --x-track: rgba(17, 20, 24, 0.2); --x-acc: #1d4f91; --x-hot: #c2410c;
   --x-edge: max(20px, calc(50% - var(--page) / 2 + 20px));   // lines overlays up with the page column
   position: relative; background: var(--x-bg); color: var(--x-fg); border-bottom: 1px solid var(--line);
 }
 .xp[data-look="dark"] {
   --x-bg: #05080d; --x-bg-clear: rgba(5, 8, 13, 0); --x-fg: #eef2f6; --x-mut: #a3adb8;
-  --x-card: rgba(12, 17, 24, 0.82); --x-line: rgba(255, 255, 255, 0.16); --x-acc: #8fbcf5; --x-hot: #ff9a5c;
+  --x-card: rgba(12, 17, 24, 0.82); --x-line: rgba(255, 255, 255, 0.16); --x-track: rgba(255, 255, 255, 0.28); --x-acc: #8fbcf5; --x-hot: #ff9a5c;
 }
 .xp [hidden] { display: none !important; }
 .xp-stage {
   position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
-  height: clamp(540px, calc(100vh - 66px), 860px);
-  height: clamp(540px, calc(100svh - 66px), 860px);
+  // a little short of the full screen, so the text below shows there is more to scroll to
+  height: clamp(520px, calc(100vh - 136px), 860px);
+  height: clamp(520px, calc(100svh - 136px), 860px);
 }
 .xp-gl, .xp-poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .xp-gl { cursor: grab; opacity: 0; transition: opacity 0.7s ease; outline: none; }
-.xp-poster { object-fit: cover; transition: opacity 0.7s ease; }
+.xp-poster { object-fit: cover; transition: opacity 0.7s ease; pointer-events: none; }   // never intercept input meant for the scene
 .xp.is-ready .xp-gl { opacity: 1; }
 .xp.is-ready .xp-poster { opacity: 0; }
 .xp.is-dragging .xp-gl { cursor: grabbing; }
@@ -211,10 +212,9 @@ main { padding-bottom: 72px; }
 .xp-title .affiliation { color: var(--x-mut); }
 .xp-title h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600; margin: 0 0 14px; }
 .xp-title .subtitle { margin: 0; }
-.xp[data-level="cell"], .xp[data-level="net"], .xp[data-level="syn"], .xp[data-space="1"] {
+.xp[data-title="hide"] {
   .xp-title, .xp-scrim { opacity: 0; visibility: hidden; }
 }
-.xp[data-level="home"] .xp-crumb, .xp[data-level="loading"] .xp-crumb { display: none; }
 
 %xp-panel { background: var(--x-card); border: 1px solid var(--x-line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .xp-crumb {
@@ -263,7 +263,29 @@ main { padding-bottom: 72px; }
   background: var(--x-fg); color: var(--x-bg); font-size: 13px; line-height: 1.3; border-radius: 6px; padding: 5px 9px; white-space: nowrap;
   small { display: block; opacity: 0.75; font-size: 12px; }
 }
-.xp-help { @extend %xp-panel; position: absolute; right: var(--x-edge); bottom: 24px; margin: 0; font-size: 13px; color: var(--x-mut); border-radius: 8px; padding: 5px 10px; pointer-events: none; }
+// Tour controls and hint, bottom right.
+.xp-dock { position: absolute; right: var(--x-edge); bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100% - 40px); }
+.xp-tour { @extend %xp-panel; display: flex; align-items: center; gap: 10px; border-radius: 99px; padding: 5px 12px 5px 5px; }
+.xp-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; min-width: 30px; height: 30px; padding: 0 8px;
+  border: 0; border-radius: 99px; background: var(--x-fg); color: var(--x-bg); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  svg { fill: currentColor; display: block; }
+  &[data-state="playing"] .xp-icon-play, &[data-state="paused"] .xp-icon-pause { display: none; }
+}
+.xp-play-label:empty { display: none; }
+.xp-play-label:not(:empty) { padding-right: 6px; }
+.xp-chapters {
+  list-style: none; margin: 0; padding: 0; display: flex; gap: 4px;
+  button { position: relative; display: block; width: 26px; height: 20px; border: 0; background: none; padding: 0; cursor: pointer; }
+  button::before, i { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; }
+  button::before { background: var(--x-track); }
+  i { background: var(--x-fg); transform: scaleX(0); transform-origin: left center; }
+  button:hover::before { background: var(--x-mut); }
+}
+.xp-explore { border: 0; border-left: 1px solid var(--x-line); background: none; color: var(--x-acc); font: inherit; font-size: 13.5px; padding: 2px 0 2px 10px; cursor: pointer; white-space: nowrap; }
+.xp-explore:hover { text-decoration: underline; }
+.xp[data-mode="explore"] .xp-tour { padding-right: 5px; }
+.xp-help { margin: 0; font-size: 12.5px; color: var(--x-mut); text-shadow: 0 0 6px var(--x-bg), 0 0 6px var(--x-bg); pointer-events: none; }
 .xp-fade { position: absolute; inset: 0; background: var(--x-bg); opacity: 0; pointer-events: none; transition: opacity 0.38s ease; }
 .xp-fade.is-on { opacity: 1; }
 @keyframes xp-ring { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
@@ -276,7 +298,13 @@ main { padding-bottom: 72px; }
   .xp-scrim { inset: 0 0 auto 0; width: auto; height: 46%; background: linear-gradient(180deg, var(--x-bg) 0%, var(--x-bg) 35%, var(--x-bg-clear) 100%); }
   .xp-title { top: 22px; }
   .xp-title h1 { margin-bottom: 8px; }
-  .xp-tools { left: 12px; right: 12px; top: auto; bottom: 12px; justify-content: flex-start; }
+  .xp-tools { left: 12px; right: 12px; top: auto; bottom: 60px; justify-content: flex-start; }
+  .xp-dock { left: 12px; right: 12px; bottom: 12px; max-width: none; align-items: stretch; }
+  .xp-tour { gap: 8px; }
+  .xp-chapters { flex: 1; min-width: 0; gap: 3px; li { flex: 1; min-width: 0; } button { width: 100%; } }
+  .xp[data-mode="explore"] .xp-tour { align-self: flex-start; }
+  // captions change every few seconds; a steady height keeps the page below from jumping
+  .xp[data-mode="tour"] .xp-card { min-height: 300px; }
   .xp-seg button { padding: 6px 10px; font-size: 13px; }
   .xp-help { display: none; }
   // the panel moves below the scene so it never covers it

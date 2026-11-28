@@ -28,17 +28,20 @@ after(async () => {
 });
 
 async function openHome(options = {}) {
-  const page = await browser.newPage({ viewport: options.viewport || { width: 1280, height: 860 } });
+  const page = await browser.newPage({ viewport: options.viewport || { width: 1280, height: 860 }, reducedMotion: options.reducedMotion || 'no-preference' });
   const problems = [];
   page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console error: ${msg.text()}`); });
   page.on('response', (res) => { if (res.status() >= 400) problems.push(`${res.status()} ${res.url()}`); });
   if (options.beforeLoad) await page.addInitScript(options.beforeLoad);
   await page.goto(server.url);
+  if (!options.noWait) await page.waitForSelector('#experience.is-ready', { timeout: 60000 });
   return { page, problems };
 }
 const xp = (page) => page.locator('#experience');
-const level = (page) => xp(page).getAttribute('data-level');
+const data = (page, name) => xp(page).getAttribute(`data-${name}`);
+const waitForData = (page, name, value, timeout = 20000) => page.waitForFunction(
+  ([n, v]) => document.getElementById('experience').dataset[n] === v, [name, value], { timeout });
 const waitForLevel = (page, name) => page.waitForFunction((n) => {
   const el = document.getElementById('experience');
   return el.dataset.level === n && el.dataset.busy === 'false';
@@ -46,24 +49,90 @@ const waitForLevel = (page, name) => page.waitForFunction((n) => {
 // Markers drift with the camera, so they are clicked by event rather than by position.
 const selectMarker = (page, label) => page.locator('.xp-mark', { hasText: label }).first().dispatchEvent('click');
 const cardTitle = (page) => page.locator('.xp-card h2').textContent();
-const ready = (page) => page.waitForSelector('#experience.is-ready', { timeout: 60000 });
+const chapterButton = (page, n) => page.locator('.xp-chapters button').nth(n - 1);
+async function startExploring(page) {
+  await page.locator('.xp-explore').click();
+  await waitForData(page, 'mode', 'explore');
+}
 
-test('home page shows the lab name and starts the experience without errors', async () => {
+test('home page shows the lab name and starts the tour by itself', async () => {
   const { page, problems } = await openHome();
-  await ready(page);
+  assert.equal(await page.title(), 'Obradovic Lab');
   assert.equal(await page.locator('h1').textContent(), 'Obradovic Lab');
-  assert.equal(await level(page), 'home');
-  assert.equal(await page.locator('canvas.xp-gl').count(), 1);
-  assert.match(await cardTitle(page), /tumor microenvironment/i);
-  assert.equal(await page.locator('.xp-mark:visible').count(), 3, 'three marked cells in the tissue');
-  assert.ok(await page.locator('#news-heading').isVisible(), 'news follows below the experience');
+  assert.equal(await data(page, 'mode'), 'tour');
+  assert.equal(await data(page, 'chapter'), 'tissue');
+  await waitForData(page, 'playing', 'true');
+  assert.equal(await cardTitle(page), 'A tumor is an ecosystem');
+  assert.equal(await page.locator('.xp-chapters button').count(), 10);
+  assert.equal(await page.locator('.xp-mark:visible').count(), 0, 'no markers to click during the tour');
+  assert.ok(await page.locator('#news-heading').count(), 'news follows below the experience');
   assert.deepEqual(problems, []);
   await page.close();
 });
 
-test('regulatory T cell route: cell, nucleus, master regulator, drug, and back', async () => {
+test('the tour advances by itself, and can be paused and resumed', async () => {
   const { page, problems } = await openHome();
-  await ready(page);
+  await waitForData(page, 'chapter', 'margin', 45000);
+  assert.match(await cardTitle(page), /held at the margin/);
+  await page.locator('.xp-play').click();
+  await waitForData(page, 'playing', 'false');
+  assert.equal(await page.locator('.xp-play').getAttribute('aria-label'), 'Play the tour');
+  await page.waitForTimeout(2500);
+  assert.equal(await data(page, 'chapter'), 'margin', 'stays on the chapter while paused');
+  await page.locator('.xp-play').click();
+  await waitForData(page, 'playing', 'true');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('chapters can be jumped to: synapse, then the master regulator', async () => {
+  const { page, problems } = await openHome();
+  await chapterButton(page, 3).click();
+  await waitForLevel(page, 'syn');
+  assert.equal(await cardTitle(page), 'Where a T cell meets its target');
+  assert.equal(await data(page, 'title'), 'hide', 'lab name steps aside away from the opening view');
+  await chapterButton(page, 9).click();
+  await waitForLevel(page, 'net');
+  assert.equal(await cardTitle(page), 'TRPS1');
+  assert.equal(await page.locator('.xp-card canvas.xp-plot').count(), 1, 'enrichment plot is drawn');
+  await chapterButton(page, 1).click();
+  await waitForLevel(page, 'home');
+  assert.equal(await data(page, 'title'), 'show');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('scrolling down to the news freezes the tour; scrolling back resumes it', async () => {
+  const { page, problems } = await openHome();
+  await waitForData(page, 'playing', 'true');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await waitForData(page, 'playing', 'false');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await waitForData(page, 'playing', 'true');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('dragging the scene takes over from the tour, and the tour can be resumed', async () => {
+  const { page, problems } = await openHome();
+  const box = await page.locator('.xp-stage').boundingBox();
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.4);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.42, { steps: 6 });
+  await page.mouse.up();
+  await waitForData(page, 'mode', 'explore');
+  assert.equal(await page.locator('.xp-play').getAttribute('aria-label'), 'Resume the tour');
+  await page.locator('.xp-mark', { hasText: 'Regulatory T cell' }).waitFor({ state: 'visible', timeout: 15000 });
+  await page.locator('.xp-play').click();
+  await waitForData(page, 'mode', 'tour');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('exploring: regulatory T cell, nucleus, master regulator, drug, and back', async () => {
+  const { page, problems } = await openHome();
+  await startExploring(page);
+  assert.equal(await page.locator('.xp-mark:visible').count(), 3, 'three marked cells in the tissue');
   await selectMarker(page, 'Regulatory T cell');
   await waitForLevel(page, 'cell');
   assert.match(await cardTitle(page), /TI-Tregs/);
@@ -76,7 +145,7 @@ test('regulatory T cell route: cell, nucleus, master regulator, drug, and back',
 
   await selectMarker(page, 'TRPS1');
   assert.equal(await cardTitle(page), 'TRPS1');
-  assert.equal(await page.locator('.xp-card canvas.xp-plot').count(), 1, 'enrichment plot is drawn');
+  assert.equal(await page.locator('.xp-card canvas.xp-plot').count(), 1);
 
   await selectMarker(page, 'Apply the top-ranked drug');
   assert.match(await cardTitle(page), /Inverting/);
@@ -89,9 +158,9 @@ test('regulatory T cell route: cell, nucleus, master regulator, drug, and back',
   await page.close();
 });
 
-test('CD8 T cell route: synapse and checkpoint blockade', async () => {
+test('exploring: CD8 T cell, synapse and checkpoint blockade', async () => {
   const { page, problems } = await openHome();
-  await ready(page);
+  await startExploring(page);
   await selectMarker(page, 'CD8');
   await waitForLevel(page, 'cell');
   await page.locator('.xp-mark', { hasText: 'See the synapse' }).waitFor({ state: 'visible', timeout: 15000 });
@@ -106,9 +175,9 @@ test('CD8 T cell route: synapse and checkpoint blockade', async () => {
   await page.close();
 });
 
-test('macrophage panel, expression space and the fluorescence look', async () => {
+test('exploring: macrophage panel, expression space and the fluorescence look', async () => {
   const { page, problems } = await openHome();
-  await ready(page);
+  await startExploring(page);
   await selectMarker(page, 'Macrophage');
   await waitForLevel(page, 'cell');
   assert.match(await cardTitle(page), /TREM2/);
@@ -116,28 +185,39 @@ test('macrophage panel, expression space and the fluorescence look', async () =>
   await waitForLevel(page, 'home');
 
   await page.locator('[data-seg="space"] button', { hasText: 'Expression space' }).click();
-  assert.equal(await xp(page).getAttribute('data-space'), '1');
+  assert.equal(await data(page, 'space'), '1');
   assert.match(await cardTitle(page), /dissociation and sequencing/);
   await page.locator('.xp-label', { hasText: 'Tregs' }).waitFor({ state: 'visible', timeout: 15000 });
 
   await page.locator('[data-seg="look"] button', { hasText: 'Fluorescence' }).click();
-  assert.equal(await xp(page).getAttribute('data-look'), 'dark');
+  assert.equal(await data(page, 'look'), 'dark');
   assert.deepEqual(problems, []);
   await page.close();
 });
 
-test('phone layout: no sideways scrolling, panel sits below the scene', async () => {
+test('phone layout: no sideways scrolling, caption sits below the scene', async () => {
   const { page, problems } = await openHome({ viewport: { width: 390, height: 844 } });
-  await ready(page);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   const stage = await page.locator('.xp-stage').boundingBox(), card = await page.locator('.xp-card').boundingBox();
-  assert.ok(card.y >= stage.y + stage.height - 1, 'panel starts after the scene ends');
+  assert.ok(card.y >= stage.y + stage.height - 1, 'caption starts after the scene ends');
+  assert.ok(await page.locator('.xp-play').isVisible());
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('with "reduce motion" set, nothing plays until asked', async () => {
+  const { page, problems } = await openHome({ reducedMotion: 'reduce' });
+  assert.equal(await data(page, 'mode'), 'explore');
+  assert.equal(await data(page, 'playing'), 'false');
+  assert.equal(await page.locator('.xp-play').getAttribute('aria-label'), 'Resume the tour');
+  assert.match(await cardTitle(page), /tumor microenvironment/i);
   assert.deepEqual(problems, []);
   await page.close();
 });
 
 test('without WebGL the still image and the lab name remain, with no errors', async () => {
   const { page, problems } = await openHome({
+    noWait: true,
     beforeLoad: () => {
       const original = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function getContext(type, ...rest) {
@@ -146,10 +226,11 @@ test('without WebGL the still image and the lab name remain, with no errors', as
     },
   });
   await page.waitForSelector('#experience.is-static');
-  assert.equal(await level(page), 'static');
+  assert.equal(await data(page, 'level'), 'static');
   assert.ok(await page.locator('.xp-poster').isVisible());
   assert.ok(await page.locator('h1').isVisible());
   assert.equal(await page.locator('.xp-card').isVisible(), false);
+  assert.equal(await page.locator('.xp-dock').isVisible(), false);
   assert.deepEqual(problems.filter((p) => !/WebGL/i.test(p)), []);
   await page.close();
 });

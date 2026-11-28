@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% seo %}
+  {%- comment %} The home page tab reads just the lab name; other pages lead with their own name. {% endcomment %}
+  {%- if page.layout == "member" %}{% assign tab_title = page.name %}{% else %}{% assign tab_title = page.title %}{% endif %}
+  <title>{% if tab_title and page.url != "/" %}{{ tab_title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  {% seo title=false %}
   <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">

@@ -18,7 +18,7 @@ const OVERLAYS = '.xp-title,.xp-scrim,.xp-tools,.xp-card,.xp-help,.xp-layer,.xp-
 (async () => {
   const server = await serve(SITE_DIR);
   const browser = await chromium.launch({ args: WEBGL_ARGS });
-  const page = await browser.newPage({ viewport: { width: 1600, height: 926 } });   // stage is 1600 x 860
+  const page = await browser.newPage({ viewport: { width: 1600, height: 996 } });   // stage is 1600 x 860
   await page.goto(server.url);
   await page.waitForSelector('#experience.is-ready', { timeout: 30000 });
   await page.addStyleTag({ content: `${OVERLAYS}{display:none!important}` });

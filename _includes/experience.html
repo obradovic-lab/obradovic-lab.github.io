@@ -25,7 +25,18 @@
     </div>
     <div class="xp-layer"></div>
     <div class="xp-tip" hidden></div>
-    <p class="xp-help" hidden>Drag to look around · Point at a cell · Select a marker</p>
+    <div class="xp-dock" hidden>
+      <div class="xp-tour">
+        <button type="button" class="xp-play" data-state="playing" aria-label="Pause the tour">
+          <svg class="xp-icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2.5" width="3.6" height="11" rx="1"/><rect x="9.4" y="2.5" width="3.6" height="11" rx="1"/></svg>
+          <svg class="xp-icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+          <span class="xp-play-label"></span>
+        </button>
+        <ol class="xp-chapters" aria-label="Chapters of the tour"></ol>
+        <button type="button" class="xp-explore">Explore yourself</button>
+      </div>
+      <p class="xp-help"></p>
+    </div>
     <div class="xp-fade" aria-hidden="true"></div>
   </div>
   <div class="xp-card" aria-live="polite" hidden></div>
