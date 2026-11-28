@@ -17,6 +17,9 @@ baseurl: ""
 publications:
   orcid:
     - 0000-0002-8009-0186
+  # Papers whose Creative Commons license a person has confirmed on the article's own page.
+  # Only needed when scripts/update_figures.py reports "license unclear" for a paper.
+  open_license_confirmed: []
   # Papers that are not on the ORCID record (carried over from the previous site).
   extra_dois:
     - "10.1200/PO-26-00138"

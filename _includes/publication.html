@@ -18,7 +18,7 @@
     {%- endif %}
   </div>
   {%- if fig %}
-  <a class="pub-figure" href="{{ fig.image | relative_url }}" data-figure data-label="{{ fig_label | escape }}" data-title="{{ pub.title | escape }}" data-paper="{{ pub.url }}" data-credit="{% if fig.credit %}{{ fig.credit | escape }}{% elsif fig.license %}{{ fig.license | escape }}{% endif %}"{% if fig.license_url and fig.credit == nil %} data-license-url="{{ fig.license_url }}"{% endif %} aria-label="{{ fig_label | escape }} from: {{ pub.title | escape }}">
+  <a class="pub-figure" href="{{ fig.image | relative_url }}" data-figure data-label="{{ fig_label | escape }}" data-title="{{ pub.title | escape }}" data-paper="{{ pub.url }}" data-credit="{% if fig.credit %}{{ fig.credit | escape }}{% elsif fig.license %}{{ fig.license | escape }}{% endif %}"{% if fig.license_url and fig.credit == nil %} data-license-url="{{ fig.license_url }}"{% endif %} {% if fig.width %} data-width="{{ fig.width }}"{% endif %} aria-label="{{ fig_label | escape }} from: {{ pub.title | escape }}">
     <img src="{{ fig.thumb | default: fig.image | relative_url }}" alt="" loading="lazy"{% if fig.thumb_width %} width="{{ fig.thumb_width }}" height="{{ fig.thumb_height }}"{% endif %}>
   </a>
   {%- endif %}

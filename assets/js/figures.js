@@ -13,6 +13,10 @@
   var image = dialog.querySelector("img"), title = dialog.querySelector(".figure-title"), credit = dialog.querySelector(".figure-credit");
 
   function show(link) {
+    // Never show the figure larger than its own pixels: enlarging only blurs it.
+    var width = link.getAttribute("data-width");
+    if (width) image.style.setProperty("--natural-width", width + "px");
+    else image.style.removeProperty("--natural-width");
     image.src = link.href;
     image.alt = link.getAttribute("aria-label") || "";
     title.textContent = "";
@@ -33,6 +37,12 @@
       credit.appendChild(license);
       credit.appendChild(document.createTextNode("."));
     } else if (text) credit.textContent = text;
+    var full = document.createElement("a");
+    full.className = "figure-full";
+    full.href = link.href; full.target = "_blank"; full.rel = "noopener";
+    full.textContent = "Open full size";
+    credit.appendChild(document.createTextNode(" "));
+    credit.appendChild(full);
     dialog.showModal();
   }
 
