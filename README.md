@@ -11,7 +11,7 @@ Most of it updates itself. The table below says what needs a person.
 | Paper types | Each paper is sorted into journal article, preprint or conference abstract from its DOI and Crossref data. Supplementary files, corrections and preprints that were later published are left out. | Nothing, unless a paper is wrong: see *Fixing a paper* below. |
 | News: new papers | When the nightly run finds a new journal article from the last six months, it posts "New paper in *Journal*: …" on the home page. | Nothing. |
 | News: everything else | Posted from a short form on GitHub. | Open [a new issue → News item](../../issues/new/choose), fill in the date and one or two sentences, and submit. |
-| Paper figures | For each paper the nightly run looks for a Creative Commons license, first in Europe PMC's open-access copy, then in the publisher's own record at Crossref. Where there is one, it saves the graphical abstract or Figure 1 and shows it beside the paper with the license credited. It fetches the publisher's full-size original where one is served (Springer Nature, Elsevier), after checking it is the same picture. | Nothing for openly licensed papers. For the others see *Papers without a figure* below. |
+| Paper figures | The nightly run saves the graphical abstract or Figure 1 of each paper and shows it beside the paper. It first looks for a Creative Commons license (in Europe PMC's open-access copy, then in the publisher's record at Crossref) and credits it. For papers without one it takes the figure from the publishers whose image servers it can reach (Elsevier, Springer Nature, JCI), because the lab has decided to show a figure from each of its own papers. Figures are fetched at the publisher's full size where one is served. | Nothing for those. Other publishers refuse automated downloads: see *Papers without a figure* below. |
 | Lab members in bold | Author names are matched against `author_names` in each person's file. | Add a new spelling to `author_names` if one is missed. |
 | Each person's papers | Their profile page lists every paper with their name on it, using the same matching. | Nothing. |
 | Broken links | Every build checks all internal links and images. If something is broken, the build fails and the live site stays as it was. | Fix what the failed run reports. |
@@ -59,13 +59,14 @@ Alumni are listed by name on the Team page. Their name links to `link`, and they
 
 **Fixing a paper.** Add an entry to `_data/publication_overrides.yml`, keyed by DOI, to hide a paper or correct its type, title, venue or date. If a paper is missing from ORCID, add its DOI under `publications.extra_dois` in `_config.yml`. Then run the workflow by hand (Actions → Build and deploy site → Run workflow), ticking *Re-fetch all paper details* if you changed a title, venue or date.
 
-**Papers without a figure.** `_data/figures.json` records, for every paper, either the figure or the reason there is none:
+**Papers without a figure.** `_data/figures.json` records, for every paper, either the figure or the reason there is none. Almost always the reason is that the publisher's site refuses automated downloads (AACR, Science, Wiley, ASCO, bioRxiv and medRxiv all do). Add the figure by hand:
 
-- *no open license*: a subscription journal that keeps the rights to the figures. The paper is listed text-only unless a figure is added by hand (next paragraph).
-- *license unclear*: the publisher's record gives a Creative Commons license but also says "all rights reserved". Open the article page; if it shows the Creative Commons license, add the DOI to `publications.open_license_confirmed` in `_config.yml` and the figure is fetched on the next run.
-- *open license, but … no figure file this script can fetch*: the figure may be used, but has to be added by hand.
+1. Save Figure 1 or the graphical abstract from the article page, as large as the site offers, into `assets/images/papers/manual/`.
+2. Add the paper to `_data/figures_manual.yml` with a label and a credit line. The file has an example.
 
-**Adding a figure by hand.** For preprints the authors keep the copyright, and many journals let authors show their own figures on a lab website (check the author agreement or ask the journal). Put the image in `assets/images/papers/manual/` and add the paper to `_data/figures_manual.yml` with a credit line. The file has an example. A figure added by hand replaces the automatic one, so this is also the way to supply a sharper original.
+A figure added by hand replaces the automatic one, so this is also the way to supply a sharper original.
+
+**Which papers get a figure.** `publications.figures_without_open_license` in `_config.yml` is on: the lab shows a figure from each of its own papers, credited to the article. Turn it off to show figures only where a Creative Commons license allows it; the others are then listed text-only. If a paper is reported as *license unclear* (the publisher's record gives a Creative Commons license but also says "all rights reserved"), its figure is shown without a license credit; to credit the license, check the article page and add the DOI to `publications.open_license_confirmed`.
 
 To fetch every figure again (for example after changing the stored size), run `python scripts/update_figures.py --refresh`.
 

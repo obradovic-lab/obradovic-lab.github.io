@@ -14,11 +14,11 @@
     <p class="pub-meta"><span class="pub-venue">{{ pub.venue | escape }}</span>{% if type_label != "" %} · {{ type_label }}{% endif %} · <time datetime="{{ pub.date }}">{% if include.full_date %}{{ pub.date | date: "%b %Y" }}{% else %}{{ pub.year }}{% endif %}</time></p>
     {%- if fig %}
     {%- assign fig_label = fig.label | default: "Figure" %}
-    <p class="pub-credit">{% if fig.credit %}{{ fig.credit | escape }}{% else %}{{ fig_label | escape }} from the article{% if fig.license %} · <a href="{{ fig.license_url }}" rel="license">{{ fig.license | escape }}</a>{% endif %}{% endif %}</p>
+    <p class="pub-credit">{% if fig.credit %}{{ fig.credit | escape }}{% else %}{{ fig_label | escape }} from the article{% if fig.license %} · <a href="{{ fig.license_url }}" rel="license">{{ fig.license | escape }}</a>{% elsif fig.copyright %} · {{ fig.copyright | escape }}{% endif %}{% endif %}</p>
     {%- endif %}
   </div>
   {%- if fig %}
-  <a class="pub-figure" href="{{ fig.image | relative_url }}" data-figure data-label="{{ fig_label | escape }}" data-title="{{ pub.title | escape }}" data-paper="{{ pub.url }}" data-credit="{% if fig.credit %}{{ fig.credit | escape }}{% elsif fig.license %}{{ fig.license | escape }}{% endif %}"{% if fig.license_url and fig.credit == nil %} data-license-url="{{ fig.license_url }}"{% endif %} {% if fig.width %} data-width="{{ fig.width }}"{% endif %} aria-label="{{ fig_label | escape }} from: {{ pub.title | escape }}">
+  <a class="pub-figure" href="{{ fig.image | relative_url }}" data-figure data-label="{{ fig_label | escape }}" data-title="{{ pub.title | escape }}" data-paper="{{ pub.url }}" data-credit="{% if fig.credit %}{{ fig.credit | escape }}{% elsif fig.license %}{{ fig.license | escape }}{% elsif fig.copyright %}From the article. {{ fig.copyright | escape }}{% else %}From the article.{% endif %}"{% if fig.license_url and fig.credit == nil %} data-license-url="{{ fig.license_url }}"{% endif %} {% if fig.width %} data-width="{{ fig.width }}"{% endif %} aria-label="{{ fig_label | escape }} from: {{ pub.title | escape }}">
     <img src="{{ fig.thumb | default: fig.image | relative_url }}" alt="" loading="lazy"{% if fig.thumb_width %} width="{{ fig.thumb_width }}" height="{{ fig.thumb_height }}"{% endif %}>
   </a>
   {%- endif %}

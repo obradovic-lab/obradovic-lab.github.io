@@ -16,16 +16,21 @@ a Creative Commons license in one of two ways, and uses nothing else:
      reserved", the paper is skipped until a person confirms the license (see
      publications.open_license_confirmed in _config.yml).
 
-It takes the graphical abstract if the open-access copy has one, otherwise Figure 1. Europe
-PMC only keeps web-sized copies, so where the publisher serves the original (Springer
-Nature, Elsevier) the script fetches that instead, after checking that it is the same
-picture. The figure is saved under assets/images/papers/ (full size and thumbnail) and its
-label, license and source are recorded in _data/figures.json. Images are resized but never
+It takes the graphical abstract if the paper has one, otherwise Figure 1. Europe PMC only
+keeps web-sized copies, so where the publisher serves the original (Springer Nature,
+Elsevier) the script fetches that instead, after checking that it is the same picture. The
+figure is saved under assets/images/papers/ (full size and thumbnail) and its label,
+license and source are recorded in _data/figures.json. Images are resized but never
 cropped or altered, which keeps "no derivatives" licenses satisfied.
 
-Papers without an open license are recorded as having no figure and are shown text-only.
-To show a figure for one of those (with the publisher's permission), add it to
-_data/figures_manual.yml instead; this script leaves that file alone.
+Papers without an open license are handled according to publications.figures_without_open_license
+in _config.yml. If it is off, they are recorded as having no figure and shown text-only.
+If it is on (the lab has decided to show a figure from each of its own papers), the script
+also takes the figure from the publishers whose image servers it can reach (Elsevier,
+Springer Nature, JCI) and credits it to the article without a license.
+
+Where the script cannot reach a figure, add one to _data/figures_manual.yml instead; this
+script leaves that file alone.
 """
 
 from __future__ import annotations
@@ -54,6 +59,13 @@ API = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 CROSSREF = "https://api.crossref.org/works/"
 SPRINGER_IMAGES = "https://media.springernature.com/full/springer-static/image/"
 ELSEVIER_IMAGES = "https://ars.els-cdn.com/content/image/"
+JCI_IMAGES = {"jci": "https://dm5migu4zj3pb.cloudfront.net/manuscripts/", "jci.insight.": "https://df6sxcketz7bb.cloudfront.net/manuscripts/"}
+# Cell Press journals, where the file Elsevier calls "fx1" is the (square) graphical abstract.
+CELL_PRESS = {
+    "cell", "cancer cell", "cell stem cell", "cell reports", "cell reports medicine", "cell metabolism", "cell systems",
+    "cell genomics", "cell host & microbe", "cell chemical biology", "molecular cell", "developmental cell", "immunity",
+    "neuron", "med", "structure", "current biology", "iscience", "patterns", "cell reports methods",
+}
 USER_AGENT = "lab-website-figure-sync/1.0 (+https://pages.github.com)"
 MAX_ARCHIVE_BYTES = 250 * 1024 * 1024      # skip papers whose file archive is larger than this
 MAX_IMAGE_BYTES = 60 * 1024 * 1024
@@ -261,8 +273,16 @@ def original_candidates(doi: str, work: dict, href: str | None) -> list[tuple[st
     pii = elsevier_pii(work)
     if pii:
         same = stem.lower() if re.fullmatch(r"(gr|fx|ga)\d+", stem.lower()) else None
-        name, label = (same, None) if same else ("gr1", "Figure 1")      # Elsevier calls Figure 1 "gr1"
-        found += [(f"{ELSEVIER_IMAGES}1-s2.0-{pii}-{name}_lrg.jpg", label), (f"{ELSEVIER_IMAGES}1-s2.0-{pii}-{name}.jpg", label)]
+        names = [(same, None)] if same else [("gr1", "Figure 1")]        # Elsevier calls Figure 1 "gr1"
+        if not same and any(title.lower() in CELL_PRESS for title in work.get("container-title") or []):
+            names.insert(0, ("fx1", "Graphical abstract"))
+        for name, label in names:
+            found += [(f"{ELSEVIER_IMAGES}1-s2.0-{pii}-{name}_lrg.jpg", label), (f"{ELSEVIER_IMAGES}1-s2.0-{pii}-{name}.jpg", label)]
+    jci = re.fullmatch(r"10\.1172/(jci\.insight\.|jci)(\d+)", doi.lower())
+    if jci:
+        journal, number = jci.group(1), int(jci.group(2))
+        base = f"{JCI_IMAGES[journal]}{number // 1000 * 1000}/{number}/large/{'JCI' if journal == 'jci' else journal}{number}"
+        found += [(base + ".ga.jpg", "Graphical abstract"), (base + ".f1.jpg", "Figure 1")]
     return found
 
 
@@ -273,8 +293,12 @@ def fetch_original(doi: str, work: dict, href: str | None) -> dict | None:
             data = fetch(url, accept="image/*", limit=MAX_IMAGE_BYTES, retries=2)
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             continue                       # blocked or unreachable: carry on with what we have
-        if data and image_size(data):
-            return {"data": data, "label": label}
+        size = image_size(data) if data else None
+        if not size:
+            continue
+        if url.startswith(ELSEVIER_IMAGES) and label == "Graphical abstract" and size[0] != size[1]:
+            continue                       # Cell Press graphical abstracts are square; this "fx1" is some other picture
+        return {"data": data, "label": label}
     return None
 
 
@@ -393,7 +417,18 @@ def crossref_work(doi: str) -> dict:
     return json.loads(raw).get("message", {}) if raw else {}
 
 
-def figure_for(doi: str, today: dt.date, confirmed: frozenset[str] = frozenset()) -> dict:
+def copyright_line(work: dict) -> str | None:
+    """The copyright holder as the publisher's record states it, e.g. "© 2021 Elsevier Inc."."""
+    for item in work.get("assertion") or []:
+        if item.get("name") == "copyright" and item.get("value"):
+            first = re.split(r"\.\s+(?=Published|All rights)", item["value"].strip())[0].rstrip(".")
+            first = re.sub(r"^Copyright\s+(?=©)", "", first)
+            return first + "." if re.search(r"\b(Inc|Ltd|B\.V)$", first) else first
+    return None
+
+
+def figure_for(doi: str, today: dt.date, confirmed: frozenset[str] = frozenset(), all_papers: bool = False) -> dict:
+    """The figure for one paper. `all_papers` also covers papers without an open license (see the top of this file)."""
     found, reason = from_europe_pmc(doi)
     work = crossref_work(doi)
     published = license_from_crossref(work, today)          # license on the publisher's own copy
@@ -416,14 +451,25 @@ def figure_for(doi: str, today: dt.date, confirmed: frozenset[str] = frozenset()
             reason = f"open license ({published[0]}), but the publisher serves no figure file this script can fetch"
     elif reason == "no open-access copy":
         reason = "no open license"
+    if chosen is None and all_papers and not published:
+        # No open license: shown on the lab's own decision, credited to the article.
+        original = fetch_original(doi, work, None)
+        if original:
+            chosen = {"data": original["data"], "label": original["label"] or "Figure 1", "license": (None, None),
+                      "source": f"https://doi.org/{doi}", "copyright": copyright_line(work)}
+        else:
+            reason += "; no figure file this script can fetch"
     if chosen is None:
         return none(reason, today)
 
     saved = save_images(chosen["data"], slug_for(doi))
-    return {
+    entry = {
         "status": "ok", **saved, "label": chosen["label"], "license": chosen["license"][0], "license_url": chosen["license"][1],
         "source": chosen["source"], "checked": today.isoformat(),
     }
+    if chosen.get("copyright"):
+        entry["copyright"] = chosen["copyright"]
+    return entry
 
 
 def needs_check(entry: dict | None, today: dt.date, recheck: bool, refresh: bool = False) -> bool:
@@ -439,12 +485,12 @@ def needs_check(entry: dict | None, today: dt.date, recheck: bool, refresh: bool
         return True
 
 
-def confirmed_licenses() -> frozenset[str]:
-    """DOIs whose open license a person has confirmed on the article's own page (see _config.yml)."""
+def settings() -> dict:
+    """The publications block of _config.yml."""
     import yaml
 
     config = yaml.safe_load(CONFIG_FILE.read_text(encoding="utf-8")) or {}
-    return frozenset(str(d).lower() for d in (config.get("publications") or {}).get("open_license_confirmed") or [])
+    return config.get("publications") or {}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -457,18 +503,20 @@ def main(argv: list[str] | None = None) -> int:
     publications = json.loads(PUBLICATIONS_FILE.read_text(encoding="utf-8"))
     figures = json.loads(FIGURES_FILE.read_text(encoding="utf-8")) if FIGURES_FILE.exists() else {}
     wanted = [p["doi"] for p in publications if p["type"] in ("journal", "preprint")]
-    confirmed = confirmed_licenses()
+    config = settings()
+    confirmed = frozenset(str(d).lower() for d in config.get("open_license_confirmed") or [])
+    all_papers = bool(config.get("figures_without_open_license"))
 
     for doi in wanted:
         if not needs_check(figures.get(doi), today, args.recheck, args.refresh):
             continue
         try:
-            figures[doi] = figure_for(doi, today, confirmed)
+            figures[doi] = figure_for(doi, today, confirmed, all_papers)
         except Exception as err:   # one paper's network trouble should not stop the rest
             log(f"  ! {doi}: {err}")
             continue
         entry = figures[doi]
-        log(f"  {doi}: " + (f"{entry['label']}, {entry['license']}, {entry['width']}x{entry['height']}" if entry["status"] == "ok" else entry["reason"]))
+        log(f"  {doi}: " + (f"{entry['label']}, {entry['license'] or 'no open license'}, {entry['width']}x{entry['height']}" if entry["status"] == "ok" else entry["reason"]))
         time.sleep(0.3)
 
     # Forget papers that are no longer listed, and their images.

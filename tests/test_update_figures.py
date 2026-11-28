@@ -111,6 +111,48 @@ class PublisherOriginals(unittest.TestCase):
         self.assertTrue(urls[0][0].endswith("/41588_2026_2550_Fig1_HTML.png"))
         self.assertEqual(urls[0][1], "Figure 1")
 
+    def test_cell_press_graphical_abstract_is_tried_first(self):
+        work = {"alternative-id": ["S0092867421005730"], "container-title": ["Cell"]}
+        urls = uf.original_candidates("10.1016/j.cell.2021.04.038", work, None)
+        self.assertEqual(urls[0], ("https://ars.els-cdn.com/content/image/1-s2.0-S0092867421005730-fx1_lrg.jpg", "Graphical abstract"))
+        self.assertIn(("https://ars.els-cdn.com/content/image/1-s2.0-S0092867421005730-gr1_lrg.jpg", "Figure 1"), urls)
+        other = {"alternative-id": ["S2665963821000580"], "container-title": ["Software Impacts"]}
+        self.assertEqual(uf.original_candidates("10.1016/j.simpa.2021.100142", other, None)[0][1], "Figure 1")
+
+    def test_an_fx1_that_is_not_square_is_not_a_graphical_abstract(self):
+        wide, square = picture((900, 300), FIGURE_A), picture((996, 996), FIGURE_A)
+        work = {"alternative-id": ["S0092867421005730"], "container-title": ["Cell"]}
+        with mock.patch.object(uf, "fetch", side_effect=lambda url, **kw: wide if "fx1" in url else square):
+            self.assertEqual(uf.fetch_original("10.1016/j.cell.2021.04.038", work, None)["label"], "Figure 1")
+        with mock.patch.object(uf, "fetch", return_value=square):
+            self.assertEqual(uf.fetch_original("10.1016/j.cell.2021.04.038", work, None)["label"], "Graphical abstract")
+
+    def test_jci(self):
+        urls = uf.original_candidates("10.1172/jci124358", {}, None)
+        self.assertEqual(urls, [("https://dm5migu4zj3pb.cloudfront.net/manuscripts/124000/124358/large/JCI124358.ga.jpg", "Graphical abstract"),
+                                ("https://dm5migu4zj3pb.cloudfront.net/manuscripts/124000/124358/large/JCI124358.f1.jpg", "Figure 1")])
+        urls = uf.original_candidates("10.1172/jci.insight.121256", {}, None)
+        self.assertEqual(urls[1], ("https://df6sxcketz7bb.cloudfront.net/manuscripts/121000/121256/large/jci.insight.121256.f1.jpg", "Figure 1"))
+
+    def test_a_refused_request_moves_on_to_the_next_address(self):
+        import urllib.error
+        good = picture((800, 600), FIGURE_A)
+
+        def answer(url, **kw):
+            if ".ga." in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+            return good
+
+        with mock.patch.object(uf, "fetch", side_effect=answer):
+            self.assertEqual(uf.fetch_original("10.1172/jci124358", {}, None), {"data": good, "label": "Figure 1"})
+
+    def test_copyright_line(self):
+        line = lambda value: uf.copyright_line({"assertion": [{"name": "copyright", "value": value}]})
+        self.assertEqual(line("© 2021 Elsevier Inc."), "© 2021 Elsevier Inc.")
+        self.assertEqual(line("© 2023 The Authors. Published by Elsevier Inc."), "© 2023 The Authors")
+        self.assertEqual(line("Copyright © 2021 A Society & Another Society. Published by Elsevier Inc. All rights reserved."), "© 2021 A Society & Another Society")
+        self.assertIsNone(uf.copyright_line({}))
+
     def test_publishers_without_a_known_address(self):
         self.assertEqual(uf.original_candidates("10.1084/jem.20230930", {"alternative-id": ["10.1084/jem.20230930"]}, "JEM_20230930_Fig1.jpg"), [])
 
@@ -206,7 +248,7 @@ class Decision(unittest.TestCase):
     OPEN_COPY = {"href": "gr1.jpg", "label": "Graphical abstract", "license": ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
                  "source": "https://europepmc.org/article/PMC/PMC1"}
 
-    def decide(self, open_copy, work, original, confirmed=frozenset()):
+    def decide(self, open_copy, work, original, confirmed=frozenset(), all_papers=False):
         found = ({**self.OPEN_COPY, "data": open_copy}, "") if open_copy else (None, "no open-access copy")
         self.saved = None
 
@@ -216,7 +258,7 @@ class Decision(unittest.TestCase):
 
         with mock.patch.object(uf, "from_europe_pmc", return_value=found), mock.patch.object(uf, "crossref_work", return_value=work), \
              mock.patch.object(uf, "fetch_original", return_value=original) as self.asked, mock.patch.object(uf, "save_images", side_effect=save):
-            return uf.figure_for("10.1016/j.x.2024.01.001", TODAY, confirmed)
+            return uf.figure_for("10.1016/j.x.2024.01.001", TODAY, confirmed, all_papers)
 
     def test_larger_copy_of_the_same_figure_replaces_the_small_one(self):
         entry = self.decide(self.SMALL, {}, {"data": self.LARGE, "label": None})
@@ -251,6 +293,21 @@ class Decision(unittest.TestCase):
         self.asked.assert_not_called()
         entry = self.decide(None, work, {"data": self.LARGE, "label": "Figure 1"}, confirmed=frozenset({"10.1016/j.x.2024.01.001"}))
         self.assertEqual(entry["status"], "ok")
+
+    def test_lab_permission_covers_papers_without_an_open_license(self):
+        work = crossref(("vor", "http://www.elsevier.com/open-access/userlicense/1.0/", (2022, 1, 1)), copyright_line="© 2021 Elsevier Inc.")
+        entry = self.decide(None, work, {"data": self.LARGE, "label": "Graphical abstract"}, all_papers=True)
+        self.assertEqual((entry["status"], entry["label"], entry["license"], entry["license_url"]), ("ok", "Graphical abstract", None, None))
+        self.assertEqual((entry["copyright"], entry["source"]), ("© 2021 Elsevier Inc.", "https://doi.org/10.1016/j.x.2024.01.001"))
+
+    def test_lab_permission_does_not_invent_a_license_for_an_unclear_record(self):
+        work = crossref(("vor", CC, (2022, 11, 9)), copyright_line="Copyright © 2021 A Society. All rights reserved.")
+        entry = self.decide(None, work, {"data": self.LARGE, "label": "Figure 1"}, all_papers=True)
+        self.assertEqual((entry["status"], entry["license"]), ("ok", None))
+
+    def test_lab_permission_with_nothing_to_fetch(self):
+        entry = self.decide(None, {}, None, all_papers=True)
+        self.assertEqual((entry["status"], entry["reason"]), ("none", "no open license; no figure file this script can fetch"))
 
     def test_open_license_but_nothing_to_fetch(self):
         entry = self.decide(None, crossref(("vor", CC, (2024, 1, 1))), None)

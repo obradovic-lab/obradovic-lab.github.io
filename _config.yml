@@ -17,8 +17,12 @@ baseurl: ""
 publications:
   orcid:
     - 0000-0002-8009-0186
-  # Papers whose Creative Commons license a person has confirmed on the article's own page.
-  # Only needed when scripts/update_figures.py reports "license unclear" for a paper.
+  # Show a figure from every paper, including papers without an open license. The lab decided
+  # this for its own papers in November 2026. Set to false to show figures only where a
+  # Creative Commons license allows it.
+  figures_without_open_license: true
+  # Papers whose Creative Commons license a person has confirmed on the article's own page,
+  # so that the license is credited. See "license unclear" in the README.
   open_license_confirmed: []
   # Papers that are not on the ORCID record (carried over from the previous site).
   extra_dois:

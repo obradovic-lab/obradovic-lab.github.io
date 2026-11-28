@@ -1,10 +1,10 @@
-# Figures added by hand, keyed by DOI. Use this for papers whose license does not
-# let the site fetch a figure automatically, once the publisher allows showing it.
+# Figures added by hand, keyed by DOI. Use this for papers whose publisher refuses
+# automated downloads, or to replace an automatic figure with a sharper original.
 # An entry here takes priority over the automatic figure for the same paper.
 #
-#   "10.1016/j.cell.2021.04.038":
-#     image: /assets/images/papers/manual/cell-2021.jpg     # put the file there yourself
-#     thumb: /assets/images/papers/manual/cell-2021-thumb.jpg   # optional smaller copy
-#     label: Graphical abstract                             # or "Figure 1"
-#     credit: "Graphical abstract · © 2021 Elsevier Inc., shown with permission"
+#   "10.1126/science.adg5585":
+#     image: /assets/images/papers/manual/science-2023.jpg         # put the file there yourself
+#     thumb: /assets/images/papers/manual/science-2023-thumb.jpg   # optional smaller copy, about 480 px wide
+#     label: Figure 1                                              # or "Graphical abstract"
+#     credit: "Figure 1 from the article · © 2023 The Authors"
 {}
