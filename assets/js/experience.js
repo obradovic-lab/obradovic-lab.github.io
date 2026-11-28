@@ -5,7 +5,9 @@
  * The scientific statements in the panels come from the lab's publications and
  * are kept together in COPY below so they are easy to review and edit.
  *
- * The page plays a tour by itself (CHAPTERS); the visitor can pause it or take over and explore.
+ * A first visit opens with a full-screen film (FILM) that tells the story by itself, then settles
+ * into the page. There the same story runs as a captioned tour (CHAPTERS), which the visitor can
+ * pause, or take over and explore.
  * Levels the tour and the visitor move between:
  *   home  the tissue (or the same cells in expression space)
  *   cell  one selected cell, with a panel about its type
@@ -36,13 +38,23 @@
     playLabel: root.querySelector('.xp-play-label'),
     chapters: root.querySelector('.xp-chapters'),
     explore: root.querySelector('.xp-explore'),
+    watch: root.querySelector('.xp-watch'),
+    film: root.querySelector('.xp-film'),
+    filmText: root.querySelector('.xp-film-text'),
+    filmLine: root.querySelector('.xp-film-line'),
+    filmSub: root.querySelector('.xp-film-sub'),
+    filmProgress: root.querySelector('.xp-film-progress i'),
+    skip: root.querySelector('.xp-skip'),
   };
   const THREE = window.THREE;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const docEl = document.documentElement;
   function useStaticFallback() {
     root.classList.add('is-static');
     root.dataset.level = 'static';
+    docEl.classList.remove('xp-film-pending', 'xp-film-open');
+    root.classList.remove('is-film');
   }
   if (!THREE) { useStaticFallback(); return; }
   let renderer;
@@ -368,8 +380,9 @@
         vec3 s = vCol * (0.80 + 0.20 * lit); s = mix(s, vCol * 0.62, rim * 0.75); a = mix(a, s, vNucR > 0.0 ? 0.0 : 1.0);
         a = mix(a, uAccent, vGlow * (0.18 + 0.7 * rim));
         // fluorescence
-        vec3 b = vCol * 0.06 + vCol * (pow(rim, 1.15) * 1.35) + vCol * 0.10 * lit;
-        b = mix(b, vec3(0.22, 0.42, 1.0) * (0.45 + 0.6 * h), nuc * 0.92);
+        vec3 b = vCol * 0.10 + vCol * (pow(rim, 1.1) * 1.6) + vCol * 0.12 * lit;
+        b = mix(b, vec3(0.16, 0.30, 0.82) * (0.28 + 0.5 * h), nuc * 0.9);                       // DAPI-like nuclei
+        b = mix(b, vCol * (0.55 + 0.45 * lit) + vCol * rim * 0.9, vNucR > 0.0 ? 0.0 : 1.0);     // molecules and nodes are lit through
         b += vec3(1.0, 0.75, 0.5) * vGlow * (0.10 + 0.9 * rim);
         vec3 col = mix(a, b, uMode);
         float f = smoothstep(uFog.x, uFog.y, length(vW - ro));
@@ -415,7 +428,7 @@
           float st = 0.5 + 0.5 * sin(vW.y * 1.9) * sin(vW.z * 1.9 + vW.y * 0.6);
           vec3 a = mix(mix(vec3(1.0), uCol, 0.5), uCol * 0.78, k) * (0.94 + 0.06 * st);
           a = mix(a, uAccent, uGlow * 0.22 * (0.35 + k));
-          vec3 b = uCol * 0.10 + uCol * k * 1.2 + uCol * 0.06 * st + vec3(1.0, 0.75, 0.5) * uGlow * 0.22 * (0.3 + k);
+          vec3 b = uCol * 0.17 + uCol * k * 1.1 + uCol * 0.07 * st + vec3(1.0, 0.75, 0.5) * uGlow * 0.22 * (0.3 + k);
           float f = smoothstep(uFog.x, uFog.y, length(vW - cameraPosition));
           gl_FragColor = vec4(mix(mix(a, b, uMode), uBg, f), uOp + (1.0 - uOp) * uGlow * 0.25);
         }`,
@@ -445,11 +458,75 @@
     return material;
   }
 
+  /* --------------------------------------------------- glow for the fluorescence look */
+
+  // In the dark look the picture is drawn to a texture, its bright parts are blurred, and the
+  // blur is added back: stained membranes and nuclei glow the way they do under a microscope.
+  const post = (() => {
+    const quadCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quadScene = new THREE.Scene();
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+    quad.frustumCulled = false;
+    quadScene.add(quad);
+    const vertexShader = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const blur = new THREE.ShaderMaterial({
+      uniforms: { tMap: { value: null }, uStep: { value: new THREE.Vector2() }, uCut: { value: 0 } },
+      vertexShader, depthTest: false, depthWrite: false,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D tMap; uniform vec2 uStep; uniform float uCut; varying vec2 vUv;
+        vec3 tap(vec2 uv) { vec3 c = texture2D(tMap, uv).rgb; float l = max(c.r, max(c.g, c.b)); return c * mix(1.0, smoothstep(0.5, 0.95, l), uCut); }
+        void main() {
+          vec3 c = tap(vUv) * 0.227;
+          c += (tap(vUv + uStep * 1.385) + tap(vUv - uStep * 1.385)) * 0.316;
+          c += (tap(vUv + uStep * 3.231) + tap(vUv - uStep * 3.231)) * 0.070;
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+    });
+    const combine = new THREE.ShaderMaterial({
+      uniforms: { tScene: { value: null }, tGlow: { value: null }, uGlow: { value: 0.8 }, uVignette: { value: 0 } },
+      vertexShader, depthTest: false, depthWrite: false,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D tScene; uniform sampler2D tGlow; uniform float uGlow; uniform float uVignette; varying vec2 vUv;
+        void main() {
+          vec3 c = texture2D(tScene, vUv).rgb + texture2D(tGlow, vUv).rgb * uGlow;
+          float v = smoothstep(0.95, 0.3, length((vUv - 0.5) * vec2(1.0, 0.9)));
+          gl_FragColor = vec4(c * mix(1.0, 0.3 + 0.7 * v, uVignette), 1.0);
+        }`,
+    });
+    let full = null, a = null, b = null;
+    function size() {
+      for (const target of [full, a, b]) if (target) target.dispose();
+      const w = Math.max(2, Math.round(W * pixelRatio)), h = Math.max(2, Math.round(H * pixelRatio));
+      full = renderer.capabilities.isWebGL2 ? new THREE.WebGLMultisampleRenderTarget(w, h) : new THREE.WebGLRenderTarget(w, h);
+      a = new THREE.WebGLRenderTarget(Math.max(2, w >> 2), Math.max(2, h >> 2), { depthBuffer: false });
+      b = a.clone();
+    }
+    function pass(source, target, x, y, cut) {
+      blur.uniforms.tMap.value = source.texture; blur.uniforms.uStep.value.set(x, y); blur.uniforms.uCut.value = cut;
+      renderer.setRenderTarget(target);
+      renderer.render(quadScene, quadCamera);
+    }
+    function render(vignette) {
+      renderer.setRenderTarget(full);
+      renderer.render(scene, camera);
+      quad.material = blur;
+      pass(full, a, 1 / a.width, 0, 1); pass(a, b, 0, 1 / a.height, 0);            // bright parts, blurred
+      pass(b, a, 2.2 / a.width, 0, 0); pass(a, b, 0, 2.2 / a.height, 0);           // and blurred wider
+      quad.material = combine;
+      combine.uniforms.tScene.value = full.texture; combine.uniforms.tGlow.value = b.texture; combine.uniforms.uVignette.value = vignette;
+      renderer.setRenderTarget(null);
+      renderer.render(quadScene, quadCamera);
+    }
+    return { size, render };
+  })();
+
   /* -------------------------------------------------------------- scene: tissue */
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xf6f8fa, 100, 700);
-  const camera = new THREE.PerspectiveCamera(42, 1.6, 0.5, 3000);
+  const BASE_FOV = 42;
+  const camera = new THREE.PerspectiveCamera(BASE_FOV, 1.6, 0.5, 3000);
 
   const tissue = new THREE.Group();
   scene.add(tissue);
@@ -616,7 +693,8 @@
   const cam = { pos: new V3(), tgt: new V3(), yaw: 0, pitch: 0, fly: null };
   let W = 0, H = 0, aspect = 1.6, pixelRatio = 1;
   const narrow = () => aspect < 1.15;
-  const pullBack = () => Math.max(1, 1.3 / aspect);            // step back on tall, narrow screens
+  // Step back on tall, narrow screens. The full-screen film steps back less and lets the sides crop.
+  const pullBack = () => (film.on ? Math.min(1.5, Math.max(1, 1.3 / aspect)) : Math.max(1, 1.3 / aspect));
 
   function setLevel(level) {
     S.level = level;
@@ -687,7 +765,7 @@
     let yaw = cam.yaw + (reduceMotion ? 0 : 0.05 * Math.sin(t * 0.23));
     const pitch = cam.pitch + (reduceMotion ? 0 : 0.02 * Math.sin(t * 0.31));
     if (tour.on && !reduceMotion) {
-      const chapter = CHAPTERS[tour.index], p = clamp(tour.elapsed / chapter.seconds, 0, 1);
+      const chapter = tour.list[tour.index], p = clamp(tour.elapsed / chapter.seconds, 0, 1);
       yaw += chapter.drift.yaw * p;
       o.multiplyScalar(1 - chapter.drift.dolly * p);
     }
@@ -870,7 +948,8 @@
   // The panel and location trail for free exploration. During the tour the panel is the chapter caption.
   function renderPanels() {
     updateChrome();
-    if (tour.on) { setCard(CHAPTERS[tour.index].caption); return; }
+    if (film.on) { setFilmText(tour.list[tour.index]); return; }
+    if (tour.on) { setCard(tour.list[tour.index].caption); return; }
     const home = [CRUMB.home, goHome];
     if (S.level === 'home') {
       setCrumb([[CRUMB.home]]);
@@ -986,17 +1065,17 @@
       caption: COPY.tour.drug,
     },
   ];
-  const tour = { on: false, paused: false, index: 0, elapsed: 0 };
+  const tour = { on: false, paused: false, index: 0, elapsed: 0, list: CHAPTERS };
   let inView = true;                                    // enough of the scene is on screen to play
   const tourPlaying = () => tour.on && !tour.paused && inView && !document.hidden;
-  const inChapter = (...keys) => tour.on && !S.busy && keys.includes(CHAPTERS[tour.index].key);
+  const inChapter = (...keys) => tour.on && !S.busy && keys.includes(tour.list[tour.index].key);
 
   function startChapter(index) {
     effectivePosition(cam.pos); cam.yaw = 0; cam.pitch = 0;               // keep the camera where the last chapter left it
     tour.index = index; tour.elapsed = 0;
-    const chapter = CHAPTERS[index];
+    const chapter = tour.list[index];
     S.highlight = chapter.highlight === undefined ? -1 : chapter.highlight;
-    navigate(chapter.state(), { ms: 2200 });
+    navigate(chapter.state(), { ms: film.on ? 1500 : 2200 });
   }
   function playTour(index) {                            // start, resume or jump
     if (S.busy) return;
@@ -1011,9 +1090,93 @@
   }
   function tickTour(dt) {
     if (!tourPlaying() || S.busy || cam.fly) return;                      // the clock runs once the chapter has arrived
-    tour.elapsed += dt;
-    if (tour.elapsed >= CHAPTERS[tour.index].seconds) startChapter((tour.index + 1) % CHAPTERS.length);
+    tour.elapsed += dt * (Number(root.dataset.speed) || 1);             // data-speed lets the tests fast-forward
+    const chapter = tour.list[tour.index];
+    if (film.on && tour.elapsed >= chapter.seconds - 0.5) ui.filmText.classList.remove('is-in');   // words leave just before the cut
+    if (tour.elapsed < chapter.seconds) return;
+    if (film.on && tour.index === tour.list.length - 1) exitFilm(true);
+    else startChapter((tour.index + 1) % tour.list.length);
   }
+
+  /* ------------------------------------------------------------------ the film */
+
+  // A first visit opens with the story full screen: no panels, no controls beyond Skip, the words
+  // set into the picture. It ends by settling into the page. Skipping, scrolling or Escape does the same.
+  const FILM = [
+    { key: 'tissue', seconds: 5.5, drift: { yaw: 0.3, dolly: 0.22 }, state: () => ({ level: 'home' }),
+      line: 'A tumor is an ecosystem.', sub: 'Cancer cells, fibroblasts, blood vessels and immune cells share one tissue.' },
+    { key: 'margin', seconds: 5.5, drift: { yaw: -0.26, dolly: 0.2 }, highlight: CD8, state: () => ({ level: 'home', view: marginView }),
+      line: 'T cells arrive, and are held at the edge.', sub: 'CD8⁺ T cells wait in the stroma, beside FOXP3⁺ regulatory T cells.' },
+    { key: 'synapse', seconds: 6, drift: { yaw: 0.22, dolly: 0.16 }, state: () => ({ level: 'syn', sel: FEATURED.cd8 }),
+      line: 'Where a T cell meets its target, PD-1 applies the brake.', sub: 'PD-1 binds PD-L1 beside the T cell receptor and damps its signal.' },
+    { key: 'blockade', seconds: 6, drift: { yaw: 0.22, dolly: 0.14 }, state: () => ({ level: 'syn', sel: FEATURED.cd8, block: true }),
+      line: 'Checkpoint blockade releases it.', sub: 'Anti-PD-1 occupies PD-1. Yet many patients still do not respond.' },
+    { key: 'macrophage', seconds: 5.5, drift: { yaw: 0.4, dolly: 0.1 }, state: () => ({ level: 'cell', sel: FEATURED.mac }),
+      line: 'Other cells stand in the way.', sub: 'TREM2⁺ APOE⁺ C1Q⁺ macrophages mark kidney tumors that recur. Cell, 2021.' },
+    { key: 'profile', seconds: 6, drift: { yaw: 0.3, dolly: 0.12 }, state: () => ({ level: 'home', space: 1 }),
+      line: 'So we read every cell, one at a time.', sub: 'Single-cell RNA, T cell receptor and spatial data from clinical trials.' },
+    { key: 'network', seconds: 6.5, drift: { yaw: 0.42, dolly: 0.12 }, state: () => ({ level: 'net', sel: FEATURED.treg }),
+      line: 'Inside tumor regulatory T cells, a few proteins run the program.', sub: 'Seventeen candidate master regulators, found with ARACNe and VIPER. Cancer Cell, 2023.' },
+    { key: 'regulator', seconds: 5.5, drift: { yaw: 0.26, dolly: 0.08 }, state: () => ({ level: 'net', sel: FEATURED.treg, mr: 0 }),
+      line: 'Remove one, and tumors grow more slowly.', sub: 'TRPS1, confirmed by CRISPR screening in vivo.' },
+    { key: 'drug', seconds: 6, drift: { yaw: -0.36, dolly: 0.08 }, state: () => ({ level: 'net', sel: FEATURED.treg, drug: true }),
+      line: 'Then we find the drug that switches them off.', sub: 'Low-dose gemcitabine improved the response to anti-PD-1 in mice.' },
+    { key: 'finale', seconds: 4.5, drift: { yaw: 0.2, dolly: -0.1 }, state: () => ({ level: 'home' }),
+      line: 'Obradovic Lab', sub: 'Systems Biology and Precision Immuno-Oncology · Columbia University' },
+  ];
+  const film = { on: false, leaving: false, lookBefore: 'light' };
+
+  function setFilmText(shot) {
+    ui.filmText.classList.remove('is-in');
+    ui.filmLine.textContent = shot.line;
+    ui.filmSub.textContent = shot.sub;
+    ui.filmText.classList.toggle('is-final', shot.key === 'finale');
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => { if (film.on) ui.filmText.classList.add('is-in'); }));
+  }
+  function enterFilm() {
+    film.on = true; film.leaving = false; film.lookBefore = S.look;
+    window.xpFilmStarted = true;
+    try { window.sessionStorage.setItem('xp-film-seen', '1'); } catch (err) { /* private mode */ }
+    docEl.classList.remove('xp-film-pending'); docEl.classList.add('xp-film-open');
+    root.classList.add('is-film');
+    setLook('dark');
+    tour.list = FILM; tour.on = true; tour.paused = false; tour.index = 0; tour.elapsed = 0; S.highlight = -1;
+    resize();
+    commit(FILM[0].state(), true);
+    jumpTo(viewFor(FILM[0].state()));
+  }
+  // Leave the film for the page. `ended` is true when it ran to the end; then nothing more plays by itself.
+  function exitFilm(ended) {
+    if (!film.on || film.leaving) return;
+    film.leaving = true;
+    setBusy(true);
+    ui.filmText.classList.remove('is-in');
+    ui.fade.classList.add('is-on');
+    window.setTimeout(() => {
+      film.on = false; film.leaving = false;
+      root.classList.remove('is-film'); docEl.classList.remove('xp-film-open');
+      setLook(film.lookBefore);
+      tour.list = CHAPTERS; tour.index = 0; tour.elapsed = 0; tour.paused = false; S.highlight = -1;
+      tour.on = !ended && !reduceMotion;
+      resize();
+      commit(CHAPTERS[0].state(), true);
+      jumpTo(homeView());
+      window.requestAnimationFrame(() => {
+        ui.fade.classList.remove('is-on');
+        window.setTimeout(() => setBusy(false), 420);
+      });
+    }, 520);
+  }
+  ui.skip.addEventListener('click', () => exitFilm(false));
+  ui.watch.addEventListener('click', () => { if (!S.busy && !film.on) swapScene(enterFilm); });
+  // Anything that reads as "let me get to the page" skips the film.
+  window.addEventListener('wheel', (ev) => { if (film.on && ev.deltaY > 4) exitFilm(false); }, { passive: true });
+  let touchY = null;
+  window.addEventListener('touchstart', (ev) => { touchY = film.on ? ev.touches[0].clientY : null; }, { passive: true });
+  window.addEventListener('touchmove', (ev) => { if (film.on && touchY !== null && touchY - ev.touches[0].clientY > 28) exitFilm(false); }, { passive: true });
+  window.addEventListener('keydown', (ev) => {
+    if (film.on && ['Escape', 'ArrowDown', 'PageDown', 'End', ' '].includes(ev.key)) { ev.preventDefault(); exitFilm(false); }
+  });
 
   // Tour controls: play or pause, one segment per chapter, and a way into free exploration.
   CHAPTERS.forEach((chapter, i) => {
@@ -1033,8 +1196,9 @@
   ui.explore.addEventListener('click', () => { if (!S.busy) explore(); });
 
   function updateChrome() {
-    const touring = tour.on, chapter = CHAPTERS[tour.index];
-    root.dataset.mode = touring ? 'tour' : 'explore';
+    const touring = tour.on, chapter = tour.list[tour.index];
+    root.dataset.mode = film.on ? 'film' : touring ? 'tour' : 'explore';
+    ui.film.hidden = !film.on;
     root.dataset.chapter = touring ? chapter.key : '';
     root.dataset.title = S.level === 'home' && !S.spaceGoal && (!touring || chapter.key === 'tissue') ? 'show' : 'hide';
     ui.segSpace.hidden = touring || S.level !== 'home';
@@ -1052,7 +1216,8 @@
   function updateTourProgress() {
     root.dataset.playing = tourPlaying() ? 'true' : 'false';
     if (!tour.on) return;
-    const p = clamp(tour.elapsed / CHAPTERS[tour.index].seconds, 0, 1);
+    const p = clamp(tour.elapsed / tour.list[tour.index].seconds, 0, 1);
+    if (film.on) { ui.filmProgress.style.transform = `scaleX(${(tour.index + p) / tour.list.length})`; return; }
     chapterFills.forEach((fill, i) => { fill.style.transform = `scaleX(${i < tour.index ? 1 : i === tour.index ? p : 0})`; });
   }
 
@@ -1082,7 +1247,7 @@
     return [TYPES[cells[i].t].name, TYPES[cells[i].t].sub];
   }
   let drag = null, hoverEvent = null;
-  canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, moved: false }; });
+  canvas.addEventListener('pointerdown', (ev) => { if (!film.on) drag = { x: ev.clientX, y: ev.clientY, moved: false }; });
   window.addEventListener('pointerup', (ev) => {
     if (!drag) return;
     const wasDrag = drag.moved;
@@ -1103,7 +1268,7 @@
       drag.x = ev.clientX; drag.y = ev.clientY;
       return;
     }
-    if (ev.pointerType !== 'touch') hoverEvent = ev;      // resolved once per frame
+    if (ev.pointerType !== 'touch' && !film.on) hoverEvent = ev;      // resolved once per frame
   });
   canvas.addEventListener('pointerleave', () => { hoverEvent = null; S.hover = -1; ui.tip.hidden = true; root.classList.remove('is-hovering'); });
   function resolveHover() {
@@ -1254,7 +1419,7 @@
     const D = eye.distanceTo(cam.tgt), inner = S.level === 'net' || S.level === 'syn';
     const near = inner ? D * 0.85 : D * 0.5, far = S.level === 'net' ? D + 430 : S.level === 'syn' ? D + 300 : D + (S.level === 'cell' ? 210 : 340);
     U.uFog.value.set(near, far); scene.fog.near = near; scene.fog.far = far;
-    renderer.render(scene, camera);
+    if (S.look === 'dark') post.render(film.on ? 0.75 : 0); else renderer.render(scene, camera);
     resolveHover();
     placeMarks();
     updateTourProgress();
@@ -1263,7 +1428,7 @@
     // Drop the render resolution if this device cannot keep up.
     frameAverage += (dt * 1000 - frameAverage) * 0.05;
     slowFrames = frameAverage > 30 ? slowFrames + 1 : 0;
-    if (slowFrames > 90 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio - 0.5); renderer.setPixelRatio(pixelRatio); renderer.setSize(W, H, false); slowFrames = 0; }
+    if (slowFrames > 90 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio - 0.5); renderer.setPixelRatio(pixelRatio); renderer.setSize(W, H, false); post.size(); slowFrames = 0; }
     window.requestAnimationFrame(frame);
   }
   function setRunning(shouldRun) {
@@ -1281,8 +1446,14 @@
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(W, H, false);
     camera.aspect = aspect;
+    if (film.on) {                                      // in the film the picture sits higher, clear of the words
+      const lift = narrow() ? 0.3 : 0.2;
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((1 + lift) * Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2))));
+      camera.setViewOffset(W, H * (1 + lift), 0, H * lift, W, H);
+    } else { camera.fov = BASE_FOV; camera.clearViewOffset(); }
     camera.updateProjectionMatrix();
-    if (S.level === 'home' && !cam.fly) jumpTo(tour.on ? viewFor(CHAPTERS[tour.index].state()) : homeView());
+    post.size();
+    if (S.level === 'home' && !cam.fly) jumpTo(tour.on ? viewFor(tour.list[tour.index].state()) : homeView());
   }
   let resizeTimer = 0;
   window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(resize, 150); });
@@ -1305,8 +1476,13 @@
   setBusy(false);
   setLook('light');
   resize();
-  tour.on = !reduceMotion;                              // with "reduce motion" set, nothing plays until asked
-  commit(CHAPTERS[0].state(), true);
+  ui.watch.hidden = reduceMotion;
+  if (docEl.classList.contains('xp-film-pending') && !reduceMotion) enterFilm();     // a first visit opens with the film
+  else {
+    docEl.classList.remove('xp-film-pending');
+    tour.on = !reduceMotion;                            // with "reduce motion" set, nothing plays until asked
+    commit(CHAPTERS[0].state(), true);
+  }
   updateTissue(true);
   updateNetwork();
   updateSynapse();

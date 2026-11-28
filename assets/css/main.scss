@@ -282,8 +282,9 @@ main { padding-bottom: 72px; }
   small { display: block; opacity: 0.75; font-size: 12px; }
 }
 // Tour controls and hint, bottom right.
-.xp-dock { position: absolute; right: var(--x-edge); bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100% - 40px); }
-.xp-tour { @extend %xp-panel; display: flex; align-items: center; gap: 10px; border-radius: 99px; padding: 5px 12px 5px 5px; }
+// It keeps to the space beside the caption panel, and its chapter segments shrink to fit.
+.xp-dock { position: absolute; right: var(--x-edge); bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: max-content; max-width: calc(100% - 2 * var(--x-edge) - 430px); }
+.xp-tour { @extend %xp-panel; display: flex; align-items: center; gap: 10px; border-radius: 99px; padding: 5px 12px 5px 5px; max-width: 100%; min-width: 0; }
 .xp-play {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; min-width: 30px; height: 30px; padding: 0 8px;
   border: 0; border-radius: 99px; background: var(--x-fg); color: var(--x-bg); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
@@ -293,8 +294,9 @@ main { padding-bottom: 72px; }
 .xp-play-label:empty { display: none; }
 .xp-play-label:not(:empty) { padding-right: 6px; }
 .xp-chapters {
-  list-style: none; margin: 0; padding: 0; display: flex; gap: 4px;
-  button { position: relative; display: block; width: 26px; height: 20px; border: 0; background: none; padding: 0; cursor: pointer; }
+  list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex: 1 1 auto; min-width: 0;
+  li { flex: 0 1 26px; width: 26px; min-width: 6px; }
+  button { position: relative; display: block; width: 100%; height: 20px; border: 0; background: none; padding: 0; cursor: pointer; }
   button::before, i { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; border-radius: 2px; }
   button::before { background: var(--x-track); }
   i { background: var(--x-fg); transform: scaleX(0); transform-origin: left center; }
@@ -303,13 +305,50 @@ main { padding-bottom: 72px; }
 .xp-explore { border: 0; border-left: 1px solid var(--x-line); background: none; color: var(--x-acc); font: inherit; font-size: 13.5px; padding: 2px 0 2px 10px; cursor: pointer; white-space: nowrap; }
 .xp-explore:hover { text-decoration: underline; }
 .xp[data-mode="explore"] .xp-tour { padding-right: 5px; }
-.xp-help { margin: 0; font-size: 12.5px; color: var(--x-mut); text-shadow: 0 0 6px var(--x-bg), 0 0 6px var(--x-bg); pointer-events: none; }
-.xp-fade { position: absolute; inset: 0; background: var(--x-bg); opacity: 0; pointer-events: none; transition: opacity 0.38s ease; }
+.xp-hint { margin: 0; font-size: 12.5px; color: var(--x-mut); text-align: right; text-shadow: 0 0 6px var(--x-bg), 0 0 6px var(--x-bg); }
+.xp-help { pointer-events: none; }
+.xp-watch::before { content: "· "; color: var(--x-mut); }
+.xp-fade { position: absolute; inset: 0; background: var(--x-bg); opacity: 0; pointer-events: none; transition: opacity 0.38s ease, background-color 0.5s ease; }
 .xp-fade.is-on { opacity: 1; }
+// The film: a first visit opens with the scene full screen and the story set into the picture.
+html.xp-film-pending, html.xp-film-open { overflow: hidden; }
+.xp-film-pending .xp, .xp.is-film { position: fixed; inset: 0; z-index: 60; border: 0; }
+.xp-film-pending .xp { background: #05080d; }
+.xp-film-pending .xp-stage, .xp.is-film .xp-stage { height: 100vh; height: 100dvh; }
+.xp-film-pending .xp-poster, .xp-film-pending .xp-title, .xp-film-pending .xp-scrim { display: none; }
+.xp[data-mode="film"] {
+  .xp-card, .xp-dock, .xp-tools, .xp-title, .xp-scrim, .xp-crumb, .xp-tip { display: none !important; }
+  .xp-gl { cursor: default; }
+  .xp-label { font-size: clamp(13px, 1.1vw, 16px); }
+}
+.xp-film { position: absolute; inset: 0; pointer-events: none; color: #fff; }
+.xp-film::before {                                   // darkens the foot of the picture so the words read
+  content: ""; position: absolute; inset: 45% 0 0 0;
+  background: linear-gradient(180deg, rgba(5, 8, 13, 0) 0%, rgba(5, 8, 13, 0.72) 78%, rgba(5, 8, 13, 0.86) 100%);
+}
+.xp-film-brand { position: absolute; left: clamp(20px, 4vw, 56px); top: clamp(18px, 3.4vh, 38px); margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.xp-skip {
+  pointer-events: auto; position: absolute; right: clamp(20px, 4vw, 56px); top: clamp(12px, 2.8vh, 32px);
+  font: inherit; font-size: 14px; color: #fff; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 99px; padding: 7px 16px;
+  background: rgba(5, 8, 13, 0.4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.xp-skip:hover { background: #fff; color: #05080d; }
+.xp-film-text {
+  position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: clamp(44px, 10vh, 112px); max-width: 1040px;
+  opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.xp-film-text.is-in { opacity: 1; transform: none; transition: opacity 0.8s ease 0.15s, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s; }
+.xp-film-line { margin: 0 0 0.32em; font-size: clamp(30px, 5.2vw, 76px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance; text-shadow: 0 2px 28px rgba(5, 8, 13, 0.7); }
+.xp-film-sub { margin: 0; max-width: 60ch; font-size: clamp(15px, 1.45vw, 21px); line-height: 1.4; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 12px rgba(5, 8, 13, 0.8); }
+.xp-film-text.is-final .xp-film-line { font-size: clamp(44px, 8vw, 120px); }
+.xp-film-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.16); }
+.xp-film-progress i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left center; }
+.xp-watch { border: 0; background: none; color: var(--x-acc); font: inherit; padding: 0; cursor: pointer; white-space: nowrap; text-shadow: none; }
+.xp-watch:hover { text-decoration: underline; }
 @keyframes xp-ring { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .xp-mark i::after { animation: none; opacity: 0.5; }
-  .xp-gl, .xp-poster, .xp-fade, .xp-title, .xp-scrim { transition: none; }
+  .xp-gl, .xp-poster, .xp-fade, .xp-title, .xp-scrim, .xp-film-text { transition: none; }
 }
 @media (max-width: 720px) {
   .xp-stage { height: clamp(420px, 66vh, 620px); height: clamp(420px, 66svh, 620px); }
@@ -317,14 +356,14 @@ main { padding-bottom: 72px; }
   .xp-title { top: 22px; }
   .xp-title h1 { margin-bottom: 8px; }
   .xp-tools { left: 12px; right: 12px; top: auto; bottom: 60px; justify-content: flex-start; }
-  .xp-dock { left: 12px; right: 12px; bottom: 12px; max-width: none; align-items: stretch; }
+  .xp-dock { left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; align-items: stretch; }
+  .xp-hint { display: none; }
   .xp-tour { gap: 8px; }
-  .xp-chapters { flex: 1; min-width: 0; gap: 3px; li { flex: 1; min-width: 0; } button { width: 100%; } }
+  .xp-chapters { gap: 3px; li { flex: 1 1 0; width: auto; } }
   .xp[data-mode="explore"] .xp-tour { align-self: flex-start; }
   // captions change every few seconds; a steady height keeps the page below from jumping
   .xp[data-mode="tour"] .xp-card { min-height: 300px; }
   .xp-seg button { padding: 6px 10px; font-size: 13px; }
-  .xp-help { display: none; }
   // the panel moves below the scene so it never covers it
   .xp-card { position: static; width: auto; border: 0; border-top: 1px solid var(--x-line); border-radius: 0; padding: 18px 20px; background: var(--x-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

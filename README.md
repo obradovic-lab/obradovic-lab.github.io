@@ -63,11 +63,14 @@ Alumni are listed by name on the Team page. Their name links to `link`, and they
 
 ## The home page experience
 
-The home page opens with a 3D illustration of a tumor that plays by itself: a ten-chapter tour from the tissue, to the synapse between a CD8⁺ T cell and a tumor cell, to a macrophage and its neighbors, to the same cells in expression space, and into a regulatory T cell's regulatory network. It loops. The visitor can pause it, jump to any chapter, or take over and explore freely; scrolling down the page freezes it, and scrolling back resumes it. It is drawn entirely in code. No patient data is involved.
+A first visit to the home page opens with a full-screen film: about a minute, no controls but Skip, the story told in large titles set into the picture. It ends by settling into the page; Skip, Escape or scrolling does the same at any time. It plays once per browser session, and "Watch full screen" on the page replays it.
+
+On the page itself the same 3D illustration of a tumor plays by itself: a ten-chapter tour from the tissue, to the synapse between a CD8⁺ T cell and a tumor cell, to a macrophage and its neighbors, to the same cells in expression space, and into a regulatory T cell's regulatory network. It loops. The visitor can pause it, jump to any chapter, or take over and explore freely; scrolling down the page freezes it, and scrolling back resumes it. It is drawn entirely in code. No patient data is involved.
 
 | To change | Edit |
 |---|---|
 | The wording in the captions and panels | `COPY` near the top of `assets/js/experience.js` (`COPY.tour` for the tour's captions). Every scientific statement is there, with its citation. |
+| The film: its shots, their order, timing and titles | `FILM` in the same file |
 | The tour: its chapters, their order, and how long each stays | `CHAPTERS` in the same file |
 | Cell types, their colors, sizes and counts | `TYPES` and the `place(...)` calls in the same file |
 | Layout and styling of the overlays | The "Experience" section of `assets/css/main.scss` |
@@ -80,7 +83,7 @@ npm ci && npx playwright install chromium   # first time only
 bundle exec jekyll build && npm run poster
 ```
 
-With the "reduce motion" system setting on, nothing plays until the visitor asks, and there is no camera drift. The experience stops when scrolled out of view or in a background tab, and lowers its resolution on devices that cannot keep up. Browser tests in `tests/e2e/` cover the tour (auto-advance, pause, jumping, freezing on scroll), taking over by dragging, every route in free exploration, the phone layout, reduced motion and the no-WebGL fallback; they run on every push.
+With the "reduce motion" system setting on, there is no film, nothing plays until the visitor asks, and there is no camera drift. The experience stops when scrolled out of view or in a background tab, and lowers its resolution on devices that cannot keep up. Browser tests in `tests/e2e/` cover the film (full screen, skipping, running to its end, replay), the tour (auto-advance, pause, jumping, freezing on scroll), taking over by dragging, every route in free exploration, the phone layout, reduced motion and the no-WebGL fallback; they run on every push.
 
 ## Setup (once)
 

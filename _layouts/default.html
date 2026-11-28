@@ -9,6 +9,19 @@
   {% seo title=false %}
   <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  {%- if page.experience %}
+  {%- comment %} A first visit opens with the full-screen film. Deciding that here, before the page is drawn, avoids a flash of the normal page. If the experience script never starts, the page is restored. {% endcomment %}
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("xp-film-seen") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        root.classList.add("xp-film-pending");
+        window.setTimeout(function () { if (!window.xpFilmStarted) root.classList.remove("xp-film-pending"); }, 7000);
+      } catch (err) {}
+    })();
+  </script>
+  {%- endif %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 </head>
 <body>

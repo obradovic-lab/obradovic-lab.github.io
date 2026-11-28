@@ -35,7 +35,13 @@
         <ol class="xp-chapters" aria-label="Chapters of the tour"></ol>
         <button type="button" class="xp-explore">Explore yourself</button>
       </div>
-      <p class="xp-help"></p>
+      <p class="xp-hint"><span class="xp-help"></span><button type="button" class="xp-watch" hidden>Watch full screen</button></p>
+    </div>
+    <div class="xp-film" hidden>
+      <p class="xp-film-brand">{{ site.title }}</p>
+      <button type="button" class="xp-skip">Skip <span aria-hidden="true">→</span></button>
+      <div class="xp-film-text"><p class="xp-film-line"></p><p class="xp-film-sub"></p></div>
+      <div class="xp-film-progress" aria-hidden="true"><i></i></div>
     </div>
     <div class="xp-fade" aria-hidden="true"></div>
   </div>

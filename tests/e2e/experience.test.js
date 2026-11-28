@@ -33,6 +33,8 @@ async function openHome(options = {}) {
   page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console error: ${msg.text()}`); });
   page.on('response', (res) => { if (res.status() >= 400) problems.push(`${res.status()} ${res.url()}`); });
+  // A first visit opens with the full-screen film. Most tests start as a returning visitor instead.
+  if (!options.firstVisit) await page.addInitScript(() => window.sessionStorage.setItem('xp-film-seen', '1'));
   if (options.beforeLoad) await page.addInitScript(options.beforeLoad);
   await page.goto(server.url);
   if (!options.noWait) await page.waitForSelector('#experience.is-ready', { timeout: 60000 });
@@ -55,7 +57,68 @@ async function startExploring(page) {
   await waitForData(page, 'mode', 'explore');
 }
 
-test('home page shows the lab name and starts the tour by itself', async () => {
+const setSpeed = (page, speed) => page.evaluate((s) => { document.getElementById('experience').dataset.speed = String(s); }, speed);
+
+test('a first visit opens with the film, full screen, with the story set into the picture', async () => {
+  const { page, problems } = await openHome({ firstVisit: true });
+  assert.equal(await data(page, 'mode'), 'film');
+  assert.equal(await data(page, 'look'), 'dark');
+  const stage = await page.locator('.xp-stage').boundingBox();
+  assert.deepEqual([stage.x, stage.y, stage.width, stage.height], [0, 0, 1280, 860], 'the scene fills the window');
+  await page.locator('.xp-film-text.is-in').waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('.xp-film-line').textContent(), 'A tumor is an ecosystem.');
+  assert.ok(await page.locator('.xp-skip').isVisible());
+  assert.equal(await page.locator('.xp-card').isVisible(), false, 'no caption panel during the film');
+  assert.equal(await page.locator('.xp-dock').isVisible(), false);
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('xp-film-open')), true);
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('the film moves on by itself, and Skip settles it into the page', async () => {
+  const { page, problems } = await openHome({ firstVisit: true });
+  await setSpeed(page, 6);
+  await waitForData(page, 'chapter', 'margin', 60000);
+  assert.match(await page.locator('.xp-film-line').textContent(), /held at the edge/);
+  await page.locator('.xp-skip').click();
+  await waitForData(page, 'mode', 'tour');
+  await waitForData(page, 'busy', 'false');
+  assert.equal(await data(page, 'look'), 'light');
+  const stage = await page.locator('.xp-stage').boundingBox();
+  assert.ok(stage.y > 0 && stage.height < 860, 'the scene is back inside the page, under the menu');
+  assert.ok(await page.locator('.site-header .brand').isVisible());
+  assert.equal(await cardTitle(page), 'A tumor is an ecosystem');
+  assert.equal(await page.evaluate(() => document.documentElement.className), '', 'the page scrolls again');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('scrolling during the film skips it', async () => {
+  const { page, problems } = await openHome({ firstVisit: true });
+  await page.mouse.move(600, 400);
+  await page.mouse.wheel(0, 240);
+  await waitForData(page, 'mode', 'tour');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('the film runs to its end, settles into the page, and can be watched again', async () => {
+  const { page, problems } = await openHome({ firstVisit: true });
+  await setSpeed(page, 14);
+  await waitForData(page, 'chapter', 'finale', 150000);
+  assert.equal(await page.locator('.xp-film-line').textContent(), 'Obradovic Lab');
+  await waitForData(page, 'mode', 'explore', 60000);
+  await waitForData(page, 'busy', 'false');
+  assert.equal(await data(page, 'title'), 'show');
+  assert.equal(await data(page, 'playing'), 'false', 'nothing more plays by itself after the film');
+  await setSpeed(page, 1);
+  await page.locator('.xp-watch').click();
+  await waitForData(page, 'mode', 'film');
+  assert.deepEqual(problems, []);
+  await page.close();
+});
+
+test('a returning visit shows the lab name and starts the tour by itself', async () => {
   const { page, problems } = await openHome();
   assert.equal(await page.title(), 'Obradovic Lab');
   assert.equal(await page.locator('h1').textContent(), 'Obradovic Lab');
@@ -217,7 +280,7 @@ test('with "reduce motion" set, nothing plays until asked', async () => {
 
 test('without WebGL the still image and the lab name remain, with no errors', async () => {
   const { page, problems } = await openHome({
-    noWait: true,
+    noWait: true, firstVisit: true,
     beforeLoad: () => {
       const original = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function getContext(type, ...rest) {
@@ -231,6 +294,7 @@ test('without WebGL the still image and the lab name remain, with no errors', as
   assert.ok(await page.locator('h1').isVisible());
   assert.equal(await page.locator('.xp-card').isVisible(), false);
   assert.equal(await page.locator('.xp-dock').isVisible(), false);
+  assert.equal(await page.evaluate(() => document.documentElement.className), '', 'no film is left pending');
   assert.deepEqual(problems.filter((p) => !/WebGL/i.test(p)), []);
   await page.close();
 });
