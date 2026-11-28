@@ -1,10 +1,171 @@
-# Figures added by hand, keyed by DOI. Use this for papers whose publisher refuses
-# automated downloads, or to replace an automatic figure with a sharper original.
-# An entry here takes priority over the automatic figure for the same paper.
+# Figures added by hand, keyed by DOI. An entry here takes priority over the automatic
+# figure for the same paper. Do not edit by hand: use scripts/add_figure.py, which also
+# makes the web-sized image and the thumbnail.
 #
-#   "10.1126/science.adg5585":
-#     image: /assets/images/papers/manual/science-2023.jpg         # put the file there yourself
-#     thumb: /assets/images/papers/manual/science-2023-thumb.jpg   # optional smaller copy, about 480 px wide
-#     label: Figure 1                                              # or "Graphical abstract"
-#     credit: "Figure 1 from the article · © 2023 The Authors"
-{}
+#   python scripts/add_figure.py DOI path/to/figure.png [--label "Figure 1"] [--license "CC BY 4.0"]
+#   python scripts/add_figure.py DOI --remove
+10.1002/path.5830:
+  height: 1392
+  image: /assets/images/papers/manual/10-1002-path-5830.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1002-path-5830-thumb.jpg
+  thumb_height: 342
+  thumb_width: 480
+  width: 1953
+10.1084/jem.20230930:
+  height: 2223
+  image: /assets/images/papers/manual/10-1084-jem-20230930.jpg
+  label: Figure 1
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  thumb: /assets/images/papers/manual/10-1084-jem-20230930-thumb.jpg
+  thumb_height: 546
+  thumb_width: 480
+  width: 1953
+10.1101/2021.05.20.445002:
+  height: 2400
+  image: /assets/images/papers/manual/10-1101-2021-05-20-445002.jpg
+  label: Figure 1
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  thumb: /assets/images/papers/manual/10-1101-2021-05-20-445002-thumb.jpg
+  thumb_height: 551
+  thumb_width: 480
+  width: 2090
+10.1101/2022.02.28.482410:
+  height: 2400
+  image: /assets/images/papers/manual/10-1101-2022-02-28-482410.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1101-2022-02-28-482410-thumb.jpg
+  thumb_height: 598
+  thumb_width: 480
+  width: 1927
+10.1101/2022.05.06.490968:
+  height: 1892
+  image: /assets/images/papers/manual/10-1101-2022-05-06-490968.jpg
+  label: Figure 1
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  thumb: /assets/images/papers/manual/10-1101-2022-05-06-490968-thumb.jpg
+  thumb_height: 378
+  thumb_width: 480
+  width: 2400
+10.1101/2024.09.09.24313308:
+  height: 2361
+  image: /assets/images/papers/manual/10-1101-2024-09-09-24313308.jpg
+  label: Figure 1
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  thumb: /assets/images/papers/manual/10-1101-2024-09-09-24313308-thumb.jpg
+  thumb_height: 508
+  thumb_width: 480
+  width: 2233
+10.1126/science.adg5585:
+  credit: Image from the article · Aleksandar Obradovic and Young Kim
+  height: 505
+  image: /assets/images/papers/manual/10-1126-science-adg5585.jpg
+  label: Image
+  thumb: /assets/images/papers/manual/10-1126-science-adg5585-thumb.jpg
+  thumb_height: 362
+  thumb_width: 480
+  width: 670
+10.1126/sciimmunol.aah3732:
+  height: 1065
+  image: /assets/images/papers/manual/10-1126-sciimmunol-aah3732.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1126-sciimmunol-aah3732-thumb.jpg
+  thumb_height: 359
+  thumb_width: 480
+  width: 1424
+10.1136/jitc-2020-001649:
+  height: 2008
+  image: /assets/images/papers/manual/10-1136-jitc-2020-001649.jpg
+  label: Figure 1
+  license: CC BY-NC 4.0
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/
+  thumb: /assets/images/papers/manual/10-1136-jitc-2020-001649-thumb.jpg
+  thumb_height: 633
+  thumb_width: 480
+  width: 1523
+10.1136/jitc-2023-006782:
+  height: 1846
+  image: /assets/images/papers/manual/10-1136-jitc-2023-006782.jpg
+  label: Figure 1
+  license: CC BY-NC 4.0
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/
+  thumb: /assets/images/papers/manual/10-1136-jitc-2023-006782-thumb.jpg
+  thumb_height: 430
+  thumb_width: 480
+  width: 2059
+10.1158/1078-0432.ccr-19-3372:
+  height: 1674
+  image: /assets/images/papers/manual/10-1158-1078-0432-ccr-19-3372.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1158-1078-0432-ccr-19-3372-thumb.jpg
+  thumb_height: 394
+  thumb_width: 480
+  width: 2040
+10.1158/1078-0432.ccr-20-1610:
+  height: 1500
+  image: /assets/images/papers/manual/10-1158-1078-0432-ccr-20-1610.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1158-1078-0432-ccr-20-1610-thumb.jpg
+  thumb_height: 748
+  thumb_width: 480
+  width: 962
+10.1158/1078-0432.ccr-21-3570:
+  height: 2040
+  image: /assets/images/papers/manual/10-1158-1078-0432-ccr-21-3570.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1158-1078-0432-ccr-21-3570-thumb.jpg
+  thumb_height: 586
+  thumb_width: 480
+  width: 1670
+10.1158/1078-0432.ccr-24-0060:
+  height: 2100
+  image: /assets/images/papers/manual/10-1158-1078-0432-ccr-24-0060.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1158-1078-0432-ccr-24-0060-thumb.jpg
+  thumb_height: 624
+  thumb_width: 480
+  width: 1616
+10.1158/2159-8290.cd-22-0882:
+  height: 2100
+  image: /assets/images/papers/manual/10-1158-2159-8290-cd-22-0882.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1158-2159-8290-cd-22-0882-thumb.jpg
+  thumb_height: 554
+  thumb_width: 480
+  width: 1820
+10.1158/2326-6066.cir-20-0637:
+  height: 1391
+  image: /assets/images/papers/manual/10-1158-2326-6066-cir-20-0637.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1158-2326-6066-cir-20-0637-thumb.jpg
+  thumb_height: 371
+  thumb_width: 480
+  width: 1800
+10.1200/po-26-00138:
+  height: 1337
+  image: /assets/images/papers/manual/10-1200-po-26-00138.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-1200-po-26-00138-thumb.jpg
+  thumb_height: 308
+  thumb_width: 480
+  width: 2086
+10.64898/2025.12.27.696673:
+  height: 1854
+  image: /assets/images/papers/manual/10-64898-2025-12-27-696673.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-64898-2025-12-27-696673-thumb.jpg
+  thumb_height: 601
+  thumb_width: 480
+  width: 1481
+10.64898/2026.03.04.26347529:
+  height: 727
+  image: /assets/images/papers/manual/10-64898-2026-03-04-26347529.jpg
+  label: Figure 1
+  thumb: /assets/images/papers/manual/10-64898-2026-03-04-26347529-thumb.jpg
+  thumb_height: 175
+  thumb_width: 480
+  width: 1996

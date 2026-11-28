@@ -61,10 +61,11 @@ Alumni are listed by name on the Team page. Their name links to `link`, and they
 
 **Papers without a figure.** `_data/figures.json` records, for every paper, either the figure or the reason there is none. Almost always the reason is that the publisher's site refuses automated downloads (AACR, Science, Wiley, ASCO, bioRxiv and medRxiv all do). Add the figure by hand:
 
-1. Save Figure 1 or the graphical abstract from the article page, as large as the site offers, into `assets/images/papers/manual/`.
-2. Add the paper to `_data/figures_manual.yml` with a label and a credit line. The file has an example.
+1. Get Figure 1 or the graphical abstract as an image file, as large as you can: save it from the article page, or take it out of the PDF.
+2. Run `python scripts/add_figure.py DOI path/to/figure.png`. Add `--label "Graphical abstract"` if it is not Figure 1, and `--license "CC BY 4.0"` if the paper has a Creative Commons license.
+3. Commit the changes it makes (`_data/figures_manual.yml` and two images in `assets/images/papers/manual/`).
 
-A figure added by hand replaces the automatic one, so this is also the way to supply a sharper original.
+A figure added by hand replaces the automatic one, so this is also the way to supply a sharper original; if it is the same picture, the automatic figure's license is kept. `python scripts/add_figure.py DOI --remove` undoes it.
 
 **Which papers get a figure.** `publications.figures_without_open_license` in `_config.yml` is on: the lab shows a figure from each of its own papers, credited to the article. Turn it off to show figures only where a Creative Commons license allows it; the others are then listed text-only. If a paper is reported as *license unclear* (the publisher's record gives a Creative Commons license but also says "all rights reserved"), its figure is shown without a license credit; to credit the license, check the article page and add the DOI to `publications.open_license_confirmed`.
 
@@ -127,7 +128,7 @@ bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --c
 | `_data/publications.json` | Generated nightly. Do not edit by hand; use the overrides file |
 | `_data/publication_overrides.yml` | Manual fixes for individual papers |
 | `_data/figures.json`, `assets/images/papers/` | Generated: one figure per openly licensed paper. Do not edit by hand |
-| `_data/figures_manual.yml` | Figures added by hand, with their credit |
+| `_data/figures_manual.yml`, `assets/images/papers/manual/` | Figures added by hand with `scripts/add_figure.py` |
 | `_plugins/lab.rb` | Bolding lab members, shortening long author lists, alumni handling |
 | `scripts/` | Publication sync and news-form scripts (with tests in `tests/`) |
 | `.github/workflows/site.yml` | Nightly sync, news posting, build checks and deployment |

@@ -31,7 +31,7 @@
     credit.textContent = "";
     var text = link.getAttribute("data-credit"), licenseUrl = link.getAttribute("data-license-url");
     if (licenseUrl) {
-      credit.appendChild(document.createTextNode("Reproduced from the article under "));
+      credit.appendChild(document.createTextNode("Reproduced under "));
       var license = document.createElement("a");
       license.href = licenseUrl; license.rel = "license"; license.textContent = text;
       credit.appendChild(license);

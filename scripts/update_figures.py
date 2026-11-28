@@ -344,7 +344,7 @@ def same_picture(first: bytes, second: bytes) -> bool:
     return sum((p - mean_x) * (q - mean_y) for p, q in zip(x, y)) / spread >= SAME_PICTURE_CORRELATION
 
 
-def save_images(data: bytes, slug: str, image_dir: Path = IMAGE_DIR) -> dict:
+def save_images(data: bytes, slug: str, image_dir: Path = IMAGE_DIR, url_base: str = "/assets/images/papers") -> dict:
     from PIL import Image
 
     image = open_image(data)
@@ -356,7 +356,7 @@ def save_images(data: bytes, slug: str, image_dir: Path = IMAGE_DIR) -> dict:
     thumb.thumbnail((THUMB_WIDTH, THUMB_WIDTH * 4), Image.LANCZOS)
     thumb.save(image_dir / f"{slug}-thumb.jpg", "JPEG", quality=84, subsampling=0, optimize=True, progressive=True)
     return {
-        "image": f"/assets/images/papers/{slug}.jpg", "thumb": f"/assets/images/papers/{slug}-thumb.jpg",
+        "image": f"{url_base}/{slug}.jpg", "thumb": f"{url_base}/{slug}-thumb.jpg",
         "width": full.width, "height": full.height, "thumb_width": thumb.width, "thumb_height": thumb.height,
     }
 
