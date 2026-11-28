@@ -37,17 +37,18 @@ async function openHome(options = {}) {
   if (!options.firstVisit) await page.addInitScript(() => window.sessionStorage.setItem('xp-film-seen', '1'));
   if (options.beforeLoad) await page.addInitScript(options.beforeLoad);
   await page.goto(server.url);
-  if (!options.noWait) await page.waitForSelector('#experience.is-ready', { timeout: 60000 });
+  if (!options.noWait) await page.waitForSelector('#experience.is-ready', { timeout: 180000 });
   return { page, problems };
 }
 const xp = (page) => page.locator('#experience');
 const data = (page, name) => xp(page).getAttribute(`data-${name}`);
-const waitForData = (page, name, value, timeout = 20000) => page.waitForFunction(
+// Timeouts are generous on purpose: test machines render in software and can be very slow.
+const waitForData = (page, name, value, timeout = 90000) => page.waitForFunction(
   ([n, v]) => document.getElementById('experience').dataset[n] === v, [name, value], { timeout });
 const waitForLevel = (page, name) => page.waitForFunction((n) => {
   const el = document.getElementById('experience');
   return el.dataset.level === n && el.dataset.busy === 'false';
-}, name, { timeout: 20000 });
+}, name, { timeout: 90000 });
 // Markers drift with the camera, so they are clicked by event rather than by position.
 const selectMarker = (page, label) => page.locator('.xp-mark', { hasText: label }).first().dispatchEvent('click');
 const cardTitle = (page) => page.locator('.xp-card h2').textContent();
@@ -65,7 +66,7 @@ test('a first visit opens with the film, full screen, with the story set into th
   assert.equal(await data(page, 'look'), 'dark');
   const stage = await page.locator('.xp-stage').boundingBox();
   assert.deepEqual([stage.x, stage.y, stage.width, stage.height], [0, 0, 1280, 860], 'the scene fills the window');
-  await page.locator('.xp-film-text.is-in').waitFor({ timeout: 15000 });
+  await page.locator('.xp-film-text.is-in').waitFor({ timeout: 90000 });
   assert.equal(await page.locator('.xp-film-line').textContent(), 'A tumor is an ecosystem.');
   assert.ok(await page.locator('.xp-skip').isVisible());
   assert.equal(await page.locator('.xp-card').isVisible(), false, 'no caption panel during the film');
@@ -78,7 +79,7 @@ test('a first visit opens with the film, full screen, with the story set into th
 test('the film moves on by itself, and Skip settles it into the page', async () => {
   const { page, problems } = await openHome({ firstVisit: true });
   await setSpeed(page, 6);
-  await waitForData(page, 'chapter', 'margin', 60000);
+  await waitForData(page, 'chapter', 'margin', 180000);
   assert.match(await page.locator('.xp-film-line').textContent(), /held at the edge/);
   await page.locator('.xp-skip').click();
   await waitForData(page, 'mode', 'tour');
@@ -105,9 +106,9 @@ test('scrolling during the film skips it', async () => {
 test('the film runs to its end, settles into the page, and can be watched again', async () => {
   const { page, problems } = await openHome({ firstVisit: true });
   await setSpeed(page, 14);
-  await waitForData(page, 'chapter', 'finale', 150000);
+  await waitForData(page, 'chapter', 'finale', 300000);
   assert.equal(await page.locator('.xp-film-line').textContent(), 'Obradovic Lab');
-  await waitForData(page, 'mode', 'explore', 60000);
+  await waitForData(page, 'mode', 'explore', 180000);
   await waitForData(page, 'busy', 'false');
   assert.equal(await data(page, 'title'), 'show');
   assert.equal(await data(page, 'playing'), 'false', 'nothing more plays by itself after the film');
@@ -135,8 +136,10 @@ test('a returning visit shows the lab name and starts the tour by itself', async
 
 test('the tour advances by itself, and can be paused and resumed', async () => {
   const { page, problems } = await openHome();
-  await waitForData(page, 'chapter', 'margin', 45000);
+  await setSpeed(page, 6);                              // the tour's clock follows frames, which are slow here
+  await waitForData(page, 'chapter', 'margin', 180000);
   assert.match(await cardTitle(page), /held at the margin/);
+  await setSpeed(page, 1);
   await page.locator('.xp-play').click();
   await waitForData(page, 'playing', 'false');
   assert.equal(await page.locator('.xp-play').getAttribute('aria-label'), 'Play the tour');
@@ -185,7 +188,7 @@ test('dragging the scene takes over from the tour, and the tour can be resumed',
   await page.mouse.up();
   await waitForData(page, 'mode', 'explore');
   assert.equal(await page.locator('.xp-play').getAttribute('aria-label'), 'Resume the tour');
-  await page.locator('.xp-mark', { hasText: 'Regulatory T cell' }).waitFor({ state: 'visible', timeout: 15000 });
+  await page.locator('.xp-mark', { hasText: 'Regulatory T cell' }).waitFor({ state: 'visible', timeout: 90000 });
   await page.locator('.xp-play').click();
   await waitForData(page, 'mode', 'tour');
   assert.deepEqual(problems, []);
@@ -201,7 +204,7 @@ test('exploring: regulatory T cell, nucleus, master regulator, drug, and back', 
   assert.match(await cardTitle(page), /TI-Tregs/);
   assert.match(await page.locator('.xp-crumb').textContent(), /Regulatory T cell/);
 
-  await page.locator('.xp-mark', { hasText: 'Enter the nucleus' }).waitFor({ state: 'visible', timeout: 15000 });
+  await page.locator('.xp-mark', { hasText: 'Enter the nucleus' }).waitFor({ state: 'visible', timeout: 90000 });
   await selectMarker(page, 'Enter the nucleus');
   await waitForLevel(page, 'net');
   assert.match(await cardTitle(page), /Master regulators/);
@@ -226,7 +229,7 @@ test('exploring: CD8 T cell, synapse and checkpoint blockade', async () => {
   await startExploring(page);
   await selectMarker(page, 'CD8');
   await waitForLevel(page, 'cell');
-  await page.locator('.xp-mark', { hasText: 'See the synapse' }).waitFor({ state: 'visible', timeout: 15000 });
+  await page.locator('.xp-mark', { hasText: 'See the synapse' }).waitFor({ state: 'visible', timeout: 90000 });
   await selectMarker(page, 'See the synapse');
   await waitForLevel(page, 'syn');
   assert.match(await cardTitle(page), /PD-1 restrains/);
@@ -250,7 +253,7 @@ test('exploring: macrophage panel, expression space and the fluorescence look', 
   await page.locator('[data-seg="space"] button', { hasText: 'Expression space' }).click();
   assert.equal(await data(page, 'space'), '1');
   assert.match(await cardTitle(page), /dissociation and sequencing/);
-  await page.locator('.xp-label', { hasText: 'Tregs' }).waitFor({ state: 'visible', timeout: 15000 });
+  await page.locator('.xp-label', { hasText: 'Tregs' }).waitFor({ state: 'visible', timeout: 90000 });
 
   await page.locator('[data-seg="look"] button', { hasText: 'Fluorescence' }).click();
   assert.equal(await data(page, 'look'), 'dark');

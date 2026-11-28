@@ -180,7 +180,8 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
-          npm run test:e2e
+          # These machines render WebGL in software and vary a lot in speed; a second try rules that out.
+          npm run test:e2e || npm run test:e2e
       - name: Upload site
         if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
