@@ -233,6 +233,8 @@ main { padding-bottom: 72px; }
 .xp-gl { cursor: grab; opacity: 0; transition: opacity 0.7s ease; outline: none; }
 .xp-poster { object-fit: cover; transition: opacity 0.7s ease; pointer-events: none; }   // never intercept input meant for the scene
 .xp.is-ready .xp-gl { opacity: 1; }
+.xp-layer { opacity: 0; transition: opacity 0.7s ease; }      // labels arrive with the picture, not before it
+.xp.is-ready .xp-layer { opacity: 1; }
 .xp.is-ready .xp-poster { opacity: 0; }
 .xp.is-dragging .xp-gl { cursor: grabbing; }
 .xp.is-hovering .xp-gl { cursor: pointer; }
@@ -332,6 +334,8 @@ html.xp-film-pending, html.xp-film-open { overflow: hidden; }
 .xp-film-pending .xp { background: #05080d; }
 .xp-film-pending .xp-stage, .xp.is-film .xp-stage { height: 100vh; height: 100dvh; }
 .xp-film-pending .xp-poster, .xp-film-pending .xp-title, .xp-film-pending .xp-scrim { display: none; }
+.xp.is-film { background: #05080d; }
+.xp.is-film .xp-poster { display: none; }                // or the light still image shows through as the film opens
 .xp[data-mode="film"] {
   .xp-card, .xp-dock, .xp-tools, .xp-title, .xp-scrim, .xp-crumb, .xp-tip { display: none !important; }
   .xp-gl { cursor: default; }

@@ -4,7 +4,8 @@
   "description": "Browser tests and tooling for the lab website. The site itself is built with Jekyll.",
   "scripts": {
     "test:e2e": "node --test tests/e2e/*.test.js",
-    "poster": "node scripts/make-poster.js"
+    "poster": "node scripts/make-poster.js",
+    "film": "node scripts/record-film.js"
   },
   "devDependencies": {
     "playwright": "1.63.0"

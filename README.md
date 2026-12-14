@@ -96,6 +96,14 @@ npm ci && npx playwright install chromium   # first time only
 bundle exec jekyll build && npm run poster
 ```
 
+To get the film as a video file (for press, talks or social media), record it frame by frame; this needs ffmpeg and takes about 25 minutes:
+
+```sh
+bundle exec jekyll build && npm run film -- film.mp4        # 1920×1080 at 60 frames per second
+```
+
+It writes `film.mp4` (a near-lossless master) and `film-final.mp4` (fades to black at the end, sized to share). Add `--scale 2` for 3840×2160 or `--clean` to leave out the titles. The Skip button and progress line are not recorded.
+
 With the "reduce motion" system setting on, there is no film, nothing plays until the visitor asks, and there is no camera drift. The experience stops when scrolled out of view or in a background tab, and lowers its resolution on devices that cannot keep up. Browser tests in `tests/e2e/` cover the film (full screen, skipping, running to its end, replay), the tour (auto-advance, pause, jumping, freezing on scroll), taking over by dragging, every route in free exploration, the phone layout, reduced motion and the no-WebGL fallback; they run on every push.
 
 ## Setup (once)
