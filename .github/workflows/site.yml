@@ -22,6 +22,10 @@ on:
         description: "Re-fetch all paper details from Crossref"
         type: boolean
         default: false
+      redeploy:
+        description: "Set by the workflow itself when it repeats an incomplete deployment"
+        type: boolean
+        default: false
   issues:
     types: [opened, reopened]
 
@@ -186,6 +190,16 @@ jobs:
       - name: Upload site
         if: steps.pages.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
+      - name: List the built files and their sizes
+        if: steps.pages.outcome == 'success'
+        run: (cd _site && find . -type f -printf '%s %P\n' | sort -k2) > site-manifest.txt
+      - name: Upload the list
+        if: steps.pages.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-manifest
+          path: site-manifest.txt
+          retention-days: 3
 
   deploy:
     needs: build
@@ -196,9 +210,35 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      contents: read
+      actions: write     # to start one repeat run if the deployment comes out incomplete
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # A deployment can report success while some files are served empty (this happened
+      # on 13 December 2026: the home page was blank for a day). So compare the live site
+      # with the build, file by file. If it is incomplete, build and deploy once more;
+      # if that is incomplete too, this run fails and GitHub emails the repository owner.
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-manifest
+      - name: Check that the live site serves every file in full
+        id: verify
+        continue-on-error: true
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/check_live_site.py "$SITE" site-manifest.txt
+      - name: Build and deploy once more
+        if: steps.verify.outcome == 'failure' && inputs.redeploy != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f redeploy=true
+      - name: Report the incomplete deployment
+        if: steps.verify.outcome == 'failure'
+        run: |
+          echo "::error::The live site does not serve every file in full (see the check above)."
+          exit 1

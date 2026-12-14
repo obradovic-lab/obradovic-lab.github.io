@@ -14,6 +14,7 @@ Most of it updates itself. The table below says what needs a person.
 | Paper figures | The nightly run saves the graphical abstract or Figure 1 of each paper and shows it beside the paper. It first looks for a Creative Commons license (in Europe PMC's open-access copy, then in the publisher's record at Crossref) and credits it. For papers without one it takes the figure from the publishers whose image servers it can reach (Elsevier, Springer Nature, JCI), because the lab has decided to show a figure from each of its own papers. Figures are fetched at the publisher's full size where one is served. | Nothing for those. Other publishers refuse automated downloads: see *Papers without a figure* below. |
 | Lab members in bold | Author names are matched against `author_names` in each person's file. | Add a new spelling to `author_names` if one is missed. |
 | Each person's papers | Their profile page lists every paper with their name on it, using the same matching. | Nothing. |
+| Incomplete deployments | After every deployment the live site is compared with the build, file by file. If any file is missing or served empty, the site is built and deployed once more; if that fails too, the run fails and GitHub emails the repository owner. | Nothing, unless you get that email: open Actions → Build and deploy site → Run workflow. |
 | Broken links | Every build checks all internal links and images. If something is broken, the build fails and the live site stays as it was. | Fix what the failed run reports. |
 
 ## Everyday tasks
