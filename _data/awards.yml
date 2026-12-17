@@ -8,19 +8,20 @@ awards:
     from: Arc Institute
     who: Obradovic Lab
     url: https://virtualcellchallenge.org/leaderboard
-  - year: "2025"
-    title: Heaney-Irving Scholars Award
-    from: Columbia NYP Clinician-Scientist Program
+  - year: "2026"
+    title: "America's Got Research" 1st Place Award "Advanced Computational Tools Toward Improved Cancer Immunotherapy"
+    from: American Junior Investigator Association 
     who: Aleksandar Obradovic
-  - year: "2025"
-    title: John and Joe Warner AACR Scholar-in-Training Award
+  - year: "2025-2026"
+    title: AACR Scholar-in-Training Award, Awarded 2025 and 2026
     from: American Association for Cancer Research
     who: Aleksandar Obradovic
   - year: "2025"
-    title: "USERN Certificate of Achievement: top 5 nominee for the USERN Award in Medical Sciences"
+    title: "USERN Certificate of Achievement: Top 5 nominee for USERN Award in Medical Sciences"
     who: Aleksandar Obradovic
   - year: "2024"
-    title: Member, Sigma Xi Scientific Research Honor Society
+    title: Heaney-Irving Scholars Award
+    from: Columbia University Irving Medical Center
     who: Aleksandar Obradovic
   - year: "2023"
     title: "Michelson Philanthropies & Science Prize for Immunology, Grand Prize winner"
@@ -49,10 +50,30 @@ awards:
     who: Aleksandar Obradovic
 
 funding:
+  - year: "2026"
+    title: Investigator-Initiated Clinical Trial Award
+    project: "BRIGHT-PC trial: neoadjuvant Botensilimab and Balstilimab with Reduced-dose Immunomodulatory Gemcitabine for High-risk Tumors in localized Prostate Cancer"
+    who: "Aleksandar Obradovic, Principal Investigator"
+  - year: "2026"
+    title: Investigator-Initiated Clinical Trial Award
+    project: "IMPACT-iNKT: Internally controlled trial of Metastatic Prostate cancer Adoptive Cell Therapy with iNKT"
+    who: "Aleksandar Obradovic, Co-Investigator with Dr. Mark Stein and Dr. Ezra Bernstein"
+  - year: "2026–2031"
+    title: NCI R01 Sub-award 1R01CA311117-01 
+    project: "Elucidating roles of TRPS1 in regulating antitumor immunity"
+    who: "Aleksandar Obradovic, Co-Investigator with Dr. Casey Ager"
+  - year: "2026–2027"
+    title: CICET-HICCC Joint Cancer Research Pilot Award 
+    project: "Identifying Factors Driving CAR-T Activity in Leukemia and Lymphoma Using Machine Learning"
+    who: "Aleksandar Obradovic, Co-Investigator with Dr. Maxim Mamonkin"
+  - year: "2025–2027"
+    title: CICET Exploratory Cell Engineering Award
+    project: "Engineering iPSC-derived CAR-T Cells for “Off-the-Shelf” Cancer Immunotherapy"
+    who: "Aleksandar Obradovic, Co-Investigator with Dr. Andrea Califano"
   - year: "2025–2027"
     title: Chan Zuckerberg Biohub New York Investigator Award
     project: "Engineering Enhanced Tumor Tropism: Next-Gen CAR-T for Solid Tumors"
-    who: "Aleksandar Obradovic, Co-Investigator"
+    who: "Aleksandar Obradovic, Co-Investigator with Dr. Jeremy Worley and Dr. Catherine Spina"
   - year: "2021–2024"
     title: "NIH F30 Fellowship, National Cancer Institute (CA260765)"
     project: "Discovering Network-Based Drivers of Single-Cell Transcriptional State in Tumor Immune Microenvironment to Reveal Immuno-Therapeutic Targets and Treatment Synergies"
@@ -61,7 +82,7 @@ funding:
     title: Columbia Center for Cancer Systems Therapeutics (CaST) Pilot Projects Award
     project: "Characterizing and Targeting Master Regulators of Tumor-Infiltrating T-regulatory Cells"
     who: "Aleksandar Obradovic, Co-Principal Investigator with Charles Drake and Andrea Califano"
-  - year: ""
+  - year: "2022-2024"
     title: Translational Therapeutics (TRx) and Accelerating Cancer Therapeutics (ACT) Pilot Award
     project: "Leveraging Single-Cell Technologies with Advanced Machine Learning and Gene Network-Based Predictive Algorithms to Identify Novel Targets Driving Radiation Therapy Resistance"
-    who: Aleksandar Obradovic
+    who: "Aleksandar Obradovic, Co-Principal Investigator with Dr. Catherine Spina"
