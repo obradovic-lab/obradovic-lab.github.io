@@ -4,7 +4,7 @@ degrees: MD, PhD
 role: pi
 status: current
 title: Principal Investigator
-position: Associate Research Scientist, Department of Medicine
+position: Associate Research Scientist, Department of Medicine, Division of Experimental Therapeutics; Hematology-Oncology Fellow, Department of Medicine; Translational Immunology Fellow, NY BioHub 
 order: 1
 photo: /assets/images/team/aleksandar-obradovic.jpg
 # Spellings of this person's name in author lists, used to bold them in publications
@@ -23,4 +23,4 @@ links:
   linkedin: https://www.linkedin.com/in/aleksandar-obradovic-6510ab121/
   website:
 ---
-Aleksandar Obradovic received his MD/PhD from Columbia University in 2023, graduating in the Department of Systems Biology under the joint mentorship of Dr. Andrea Califano and Dr. Charles Drake. Dr. Obradovic is currently an associate research scientist in the Columbia Department of Medicine, Division of Experimental Therapeutics, and a Fellow in the Division of Hematology/Oncology at NewYork-Presbyterian Hospital.
+Aleksandar Obradovic received his MD/PhD from Columbia University in 2023, graduating in the Department of Systems Biology under the joint mentorship of Dr. Andrea Califano and Dr. Charles Drake. Dr. Obradovic is currently an associate research scientist in the Columbia Department of Medicine, Division of Experimental Therapeutics, a Fellow in the Division of Hematology/Oncology at NewYork-Presbyterian Hospital, and a Translational Immunology Fellow in the NY BioHub.
