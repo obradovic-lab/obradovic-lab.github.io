@@ -341,6 +341,16 @@
   "reason": "no open license; no figure file this script can fetch",
   "checked": "2026-12-12"
  },
+ "10.1158/2159-8290.22645249.v1": {
+  "status": "none",
+  "reason": "not in Europe PMC; no figure file this script can fetch",
+  "checked": "2026-12-23"
+ },
+ "10.1158/2159-8290.c.6603190.v1": {
+  "status": "none",
+  "reason": "not in Europe PMC; no figure file this script can fetch",
+  "checked": "2026-12-23"
+ },
  "10.1158/2159-8290.cd-22-0882": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
