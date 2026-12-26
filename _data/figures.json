@@ -2,7 +2,7 @@
  "10.1002/path.5830": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1016/j.ccell.2023.04.003": {
   "status": "ok",
@@ -206,22 +206,22 @@
  "10.1101/2021.05.20.445002": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1101/2022.02.28.482410": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1101/2022.05.06.490968": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1101/2024.09.09.24313308": {
   "status": "none",
   "reason": "open license (CC BY-NC-ND 4.0), but the publisher serves no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1111/ajt.14251": {
   "status": "ok",
@@ -286,12 +286,12 @@
  "10.1126/science.adg5585": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1126/sciimmunol.aah3732": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1136/jitc-2020-001649": {
   "status": "ok",
@@ -324,22 +324,22 @@
  "10.1158/1078-0432.ccr-19-3372": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1158/1078-0432.ccr-20-1610": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1158/1078-0432.ccr-21-3570": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1158/1078-0432.ccr-24-0060": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1158/2159-8290.22645249.v1": {
   "status": "none",
@@ -354,12 +354,12 @@
  "10.1158/2159-8290.cd-22-0882": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1158/2326-6066.cir-20-0637": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.1172/jci.insight.121256": {
   "status": "ok",
@@ -434,21 +434,21 @@
  "10.1200/po-26-00138": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.25251/skin.5.3.3": {
   "status": "none",
   "reason": "not in Europe PMC; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.64898/2025.12.27.696673": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  },
  "10.64898/2026.03.04.26347529": {
   "status": "none",
   "reason": "no open license; no figure file this script can fetch",
-  "checked": "2026-12-12"
+  "checked": "2026-12-26"
  }
 }
